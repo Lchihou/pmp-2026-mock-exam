@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026–2027 最新版 PMP® 全真預測模擬測驗系統（100題）</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --primary-border: #93c5fd;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --warn-border: #fcd34d;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --danger-border: #fca5a5;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --success-border: #86efac;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    --radius: 12px;
+    --font: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #293548;
+    --border-strong: #3b4b63;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --text-light: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --primary-border: #2563eb;
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45, 212, 191, 0.12);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.15);
+    --warn-border: #b45309;
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --danger-border: #991b1b;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.13);
+    --success-border: #166534;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; }
+  button { font-family: inherit; cursor: pointer; }
+  .hidden { display: none !important; }
+
+  /* Top Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    color: #fff; font-weight: 700; font-size: 13px;
+    padding: 4px 10px; border-radius: 999px; letter-spacing: 0.4px;
+  }
+  .brand-title { font-size: 16px; font-weight: 700; }
+  .topbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text);
+    padding: 7px 13px; font-size: 13.5px; font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-success:hover:not(:disabled) { filter: brightness(0.95); }
+  .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .btn-ghost { border-color: transparent; background: transparent; color: var(--text-muted); }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+  .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+
+  .timer-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    padding: 5px 12px; border-radius: 999px; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px;
+  }
+  .timer-pill.warning { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+
+  /* Landing / Mode Selector */
+  .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 60px; }
+  .hero {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px 32px; box-shadow: var(--shadow); margin-bottom: 24px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+  .hero p { margin: 0; color: var(--text-muted); font-size: 15px; }
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px; margin-top: 20px;
+  }
+  .stat-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .stat-card .k { font-size: 12px; color: var(--text-light); font-weight: 600; }
+  .stat-card .v { font-size: 20px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+  .mode-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 24px;
+  }
+  .mode-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .mode-card:hover { transform: translateY(-2px); border-color: var(--primary-border); }
+  .mode-card h3 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  .mode-card p { margin: 0; font-size: 14px; color: var(--text-muted); }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
+  }
+  .tag-green { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+  .tag-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .tag-teal { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+  .topic-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+  /* Quiz Layout */
+  .quiz-shell {
+    display: grid; grid-template-columns: 1fr 290px; gap: 20px; align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .quiz-shell { grid-template-columns: 1fr; }
+  }
+
+  .main-pane { min-width: 0; }
+  .split-case-layout {
+    display: grid; grid-template-columns: 42% 1fr; gap: 16px; align-items: start;
+  }
+  @media (max-width: 900px) {
+    .split-case-layout { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm); padding: 22px 24px;
+  }
+  .case-pane {
+    position: sticky; top: 74px; max-height: calc(100vh - 96px); overflow-y: auto;
+    border-left: 4px solid var(--accent); background: var(--surface);
+  }
+  @media (max-width: 900px) {
+    .case-pane { position: static; max-height: none; }
+  }
+  .case-pane h4 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+  .case-pane p { margin: 0 0 10px; font-size: 14px; color: var(--text-muted); }
+
+  .q-header {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .q-num { font-size: 18px; font-weight: 800; color: var(--primary); }
+  .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .q-stem { font-size: 16px; line-height: 1.75; margin-bottom: 18px; }
+  .q-stem p { margin: 0 0 12px; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; }
+  .q-stem table {
+    width: 100%; min-width: 420px; border-collapse: collapse; margin: 0; font-size: 14px;
+    background: var(--surface-2); border-radius: 8px; overflow: hidden;
+  }
+  .q-stem th, .q-stem td {
+    border: 1px solid var(--border-strong); padding: 8px 10px; text-align: center;
+  }
+  .q-stem th { background: var(--primary-soft); color: var(--text); font-weight: 700; }
+  .q-stem ul, .q-stem ol { margin: 8px 0 12px 20px; padding: 0; }
+  .q-stem li { margin-bottom: 4px; }
+
+  .chart-box {
+    margin: 14px 0 18px; padding: 14px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border); overflow-x: auto;
+  }
+  .chart-caption { font-size: 12.5px; color: var(--text-light); font-weight: 600; margin-bottom: 8px; }
+
+  /* Options */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-row {
+    display: flex; align-items: stretch; gap: 8px;
+    border: 1.5px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); transition: all 0.12s ease; overflow: hidden;
+  }
+  .option-row:hover { border-color: var(--primary); background: var(--surface-2); }
+  .option-row.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option-row.correct { border-color: var(--success); background: var(--success-soft); }
+  .option-row.wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .option-row.missed { border-color: var(--success); border-style: dashed; background: var(--success-soft); }
+
+  .option-main {
+    flex: 1; display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 14px; cursor: pointer; text-align: left; background: transparent; border: none; color: inherit;
+    font-size: 15px; line-height: 1.55;
+  }
+  .opt-key {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13.5px;
+    background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text);
+    margin-top: 1px;
+  }
+  .option-row.selected .opt-key { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .option-row.correct .opt-key { background: var(--success); border-color: var(--success); color: #fff; }
+  .option-row.wrong .opt-key { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+  .option-row.struck .opt-text { text-decoration: line-through; opacity: 0.45; }
+  .strike-btn {
+    flex-shrink: 0; border: none; border-left: 1px solid var(--border);
+    background: transparent; color: var(--text-light); padding: 0 12px; font-size: 12px; font-weight: 600;
+  }
+  .strike-btn:hover { background: var(--surface-2); color: var(--text); }
+  .option-row.struck .strike-btn { color: var(--warn); }
+
+  /* Explanation Box */
+  .expl-box {
+    margin-top: 20px; padding: 18px 20px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border-strong); border-left: 4px solid var(--primary);
+  }
+  .expl-box.is-correct { border-left-color: var(--success); }
+  .expl-box.is-wrong { border-left-color: var(--danger); }
+  .expl-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .expl-status { font-weight: 800; font-size: 15px; }
+  .expl-status.ok { color: var(--success); }
+  .expl-status.bad { color: var(--danger); }
+  .expl-meta { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .expl-body { font-size: 14.5px; line-height: 1.7; }
+  .expl-body p { margin: 6px 0; }
+
+  /* Footer Nav */
+  .q-footer {
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  /* Sidebar Navigator */
+  .nav-card {
+    position: sticky; top: 74px; max-height: calc(100vh - 96px); overflow-y: auto;
+    padding: 16px;
+  }
+  @media (max-width: 1024px) {
+    .nav-card { position: static; max-height: none; }
+  }
+  .progress-bar-wrap { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0 12px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #0f766e); transition: width 0.2s ease; }
+
+  .nav-filter { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+  .nav-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+  }
+  .nav-dot {
+    position: relative; height: 34px; border-radius: 7px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text-muted); font-size: 12.5px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-dot:hover { border-color: var(--primary); }
+  .nav-dot.answered { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+  .nav-dot.current { outline: 2px solid var(--primary); outline-offset: 1px; color: var(--text); }
+  .nav-dot.res-ok { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+  .nav-dot.res-bad { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+  .nav-dot.flagged::after {
+    content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--warn);
+  }
+
+  /* Results Dashboard */
+  .score-hero {
+    display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+  @media (max-width: 760px) { .score-hero { grid-template-columns: 1fr; text-align: center; } }
+  .score-ring {
+    width: 190px; height: 190px; margin: 0 auto; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: conic-gradient(var(--primary) var(--pct, 0%), var(--surface-2) 0);
+    position: relative;
+  }
+  .score-ring::before {
+    content: ""; position: absolute; inset: 16px; border-radius: 50%; background: var(--surface);
+  }
+  .score-ring > div { position: relative; z-index: 1; text-align: center; }
+  .score-big { font-size: 36px; font-weight: 900; line-height: 1.1; }
+  .score-sub { font-size: 13px; color: var(--text-light); font-weight: 700; }
+
+  .domain-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+  .d-row { display: grid; grid-template-columns: 190px 1fr 110px; gap: 12px; align-items: center; font-size: 14px; }
+  @media (max-width: 640px) { .d-row { grid-template-columns: 1fr; gap: 4px; } }
+  .d-track { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .d-fill { height: 100%; border-radius: 999px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 60;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    max-width: 820px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px 28px;
+    box-shadow: var(--shadow);
+  }
+  .modal h2 { margin-top: 0; font-size: 20px; }
+  .shortcut-bar { font-size: 12px; color: var(--text-light); margin-top: 12px; text-align: center; }
+  .mobile-bar { display: none; }
+  .case-toggle-btn { display: none; }
+  @media (max-width: 900px) {
+    .case-toggle-btn { display: inline-flex; margin-bottom: 8px; }
+    .case-body.collapsed { display: none; }
+  }
+  @media (max-width: 1024px) {
+    .shortcut-bar { display: none; }
+    body.has-quiz-mobile { padding-bottom: 72px; }
+    .mobile-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: var(--surface); border-top: 1px solid var(--border-strong);
+      padding: 10px 14px; box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.09);
+    }
+    .mobile-bar .btn { flex: 1; min-height: 42px; font-size: 13.5px; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 14px 12px 76px; }
+    .card { padding: 16px 14px; }
+    .hero { padding: 20px 16px; }
+    .hero h1 { font-size: 21px; }
+    .option-main { padding: 13px 10px; font-size: 14.5px; }
+    .strike-btn { padding: 0 9px; font-size: 11.5px; }
+    .brand-title { font-size: 14px; }
+  }
+  kbd {
+    background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 4px;
+    padding: 1px 5px; font-size: 11px; font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">2026–2027 PMP®</span>
+    <span class="brand-title">最新考綱全真模擬測驗系統</span>
+  </div>
+  <div class="topbar-controls">
+    <div id="timerPill" class="timer-pill hidden" title="點擊可切換顯示/隱藏剩餘時間">
+      <span id="timerIcon">⏱</span>
+      <span id="timerText">135:00</span>
+      <button id="pauseBtn" class="btn btn-sm btn-ghost" style="padding:2px 6px;">暫停</button>
+    </div>
+    <button id="guideBtn" class="btn btn-sm">📘 2026 考綱心法</button>
+    <button id="themeBtn" class="btn btn-sm" title="切換深色／淺色模式">🌓 主題</button>
+    <button id="homeBtn" class="btn btn-sm hidden">🏠 回首頁</button>
+  </div>
+</header>
+
+<!-- LANDING VIEW -->
+<main id="landingView" class="container">
+  <section class="hero">
+    <h1>2026–2027 最新版 PMP® 全真預測模擬試題卷</h1>
+    <p>依據 PMI <strong>2026 年 7 月 9 日</strong>正式啟用之最新考試內容大綱（2026 ECO）與 <strong>PMBOK® 第八版</strong>編製。支援真實機考雙欄個案題、SVG 視覺化圖表、選項刪除線排除、插旗複查與完整領域診斷。</p>
+    <div class="stat-strip">
+      <div class="stat-card"><div class="k">總題數（等比例模擬）</div><div class="v">100 題</div></div>
+      <div class="stat-card"><div class="k">人員 / 過程 / 商業環境</div><div class="v">33 / 41 / 26</div></div>
+      <div class="stat-card"><div class="k">敏捷混合式 / 預測式</div><div class="v">60% / 40%</div></div>
+      <div class="stat-card"><div class="k">建議實戰限時</div><div class="v">135 分鐘</div></div>
+    </div>
+    <div id="resumeBanner" class="hidden" style="margin-top:18px; padding:14px 18px; border-radius:10px; background:var(--primary-soft); border:1px solid var(--primary-border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong>📌 偵測到未完成的作答紀錄：</strong>
+        <span id="resumeSummary"></span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="resumeBtn" class="btn btn-primary btn-sm">繼續作答</button>
+        <button id="discardSaveBtn" class="btn btn-sm">清除紀錄重新開始</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mode-grid">
+    <div class="mode-card">
+      <div>
+        <span class="tag">推薦考前全真演練</span>
+        <h3>⏱ 實戰計時模式（100 題）</h3>
+        <p>模擬 Pearson VUE 真實考試節奏，計時 135 分鐘，第 35 與 70 題貼心提示休息。作答過程中不顯示答案，交卷後統一產出領域成績診斷與完整詳解。</p>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz('exam', 'all')">開始實戰計時測驗</button>
+    </div>
+
+    <div class="mode-card">
+      <div>
+        <span class="tag tag-green">日常刷題學習</span>
+        <h3>💡 練習解析模式（100 題）</h3>
+        <p>不限時間壓力，每題作答後可立即點擊「檢查答案」，馬上檢視正解、2026 ECO 對應任務、PMBOK 第八版觀念與誘答選項排除分析。</p>
+      </div>
+      <button class="btn btn-success" onclick="startQuiz('practice', 'all')">開始邊寫邊看詳解</button>
+    </div>
+
+    <div class="mode-card">
+      <div>
+        <span class="tag tag-warn">針對弱點高效率突破</span>
+        <h3>🎯 主題專項訓練</h3>
+        <p>針對 2026 改版後佔比大增的「商業環境（26題）」、高難度「個案／圖表／複選配對」或特定領域分科刷題（採練習解析模式）。</p>
+        <div class="topic-pills">
+          <button class="btn btn-sm" onclick="startQuiz('practice', 'BE')">商業環境 (26)</button>
+          <button class="btn btn-sm" onclick="startQuiz('practice', 'PPL')">人員領域 (33)</button>
+          <button class="btn btn-sm" onclick="startQuiz('practice', 'PRC')">過程領域 (41)</button>
+          <button class="btn btn-sm" onclick="startQuiz('practice', 'SPECIAL')">個案＋圖表＋複選配對 (25)</button>
+          <button class="btn btn-sm" onclick="startQuiz('practice', 'AGILE')">敏捷與混合式 (60)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- QUIZ VIEW -->
+<main id="quizView" class="container hidden">
+  <div class="quiz-shell">
+    <div class="main-pane">
+      <div id="questionHost"></div>
+      <div class="shortcut-bar">
+        快捷鍵：<kbd>←</kbd> 上一題 · <kbd>→</kbd> 下一題 · <kbd>F</kbd> 插旗標記 · <kbd>1</kbd>–<kbd>5</kbd> 選取選項 · 對選項按 <strong>右鍵</strong> 可切換刪除線排除
+      </div>
+    </div>
+
+    <aside id="navCard" class="card nav-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <strong style="font-size:14px;">答題進度</strong>
+        <span id="progressLabel" style="font-size:13px; color:var(--text-muted); font-weight:700;">0 / 100</span>
+      </div>
+      <div class="progress-bar-wrap"><div id="progressBar" class="progress-bar-fill" style="width:0%"></div></div>
+
+      <div class="nav-filter">
+        <button class="btn btn-sm" data-filter="all" onclick="setNavFilter('all')">全部</button>
+        <button class="btn btn-sm" data-filter="unanswered" onclick="setNavFilter('unanswered')">未答</button>
+        <button class="btn btn-sm" data-filter="flagged" onclick="setNavFilter('flagged')">已標記</button>
+        <button id="filterWrongBtn" class="btn btn-sm hidden" data-filter="wrong" onclick="setNavFilter('wrong')">錯題</button>
+      </div>
+
+      <div id="navGrid" class="nav-grid"></div>
+
+      <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+        <button id="submitExamBtn" class="btn btn-primary" onclick="confirmSubmit()">交卷並產出診斷報告</button>
+        <button id="viewReportBtn" class="btn btn-success hidden" onclick="showResultView()">返回成績診斷報告</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- RESULT VIEW -->
+<main id="resultView" class="container hidden">
+  <section class="score-hero">
+    <div class="score-ring" id="scoreRing">
+      <div>
+        <div class="score-big" id="scorePercent">0%</div>
+        <div class="score-sub" id="scoreFraction">0 / 100</div>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+        <h2 style="margin:0; font-size:24px;">模擬測驗成績診斷報告</h2>
+        <span id="pmiTierBadge" class="tag">Target</span>
+      </div>
+      <p id="scoreSummaryText" style="margin:0 0 12px; color:var(--text-muted); font-size:14.5px;"></p>
+      <div class="domain-bars" id="domainBars"></div>
+      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="reviewQuestions('wrong')">檢視所有錯題詳解</button>
+        <button class="btn" onclick="reviewQuestions('all')">從頭檢視全卷詳解</button>
+        <button id="retryWrongBtn" class="btn btn-warn" onclick="startWrongRetry()">將錯題組成新練習</button>
+        <button class="btn" onclick="goHome()">回測驗首頁</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-top:0;">方法論與高頻新題型正確率分析</h3>
+    <div id="extraStatsGrid" class="stat-strip"></div>
+  </section>
+</main>
+
+<!-- GUIDE MODAL -->
+<div id="guideModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeGuide()">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="margin:0;">📘 2026–2027 最新 PMP 考綱與搶分心法速查</h2>
+      <button class="btn btn-sm" onclick="closeGuide()">關閉 ✕</button>
+    </div>
+    <div style="font-size:14px; line-height:1.75; color:var(--text-muted);">
+      <p><strong>1. 最新三大領域配比（2026/07 改版）</strong>：人員（People）<strong>33%</strong>、過程（Process）<strong>41%</strong>、商業環境（Business Environment）<strong>26%</strong>（大幅提高逾 3 倍！）。敏捷／混合式佔約 <strong>60%</strong>、預測式約 <strong>40%</strong>。</p>
+      <p><strong>2. PMBOK® 第八版六大核心原則</strong>：① 採取整體系統觀 ② 聚焦於價值 ③ 將品質內建於過程與交付物 ④ 成為負責任的領導者 ⑤ 在所有專案領域整合永續性 ⑥ 建立賦權文化。</p>
+      <p><strong>3. 黃金答題心法（PMI Mindset）</strong>：</p>
+      <ul>
+        <li><strong>AI 與新科技題</strong>：不全面禁用、也不盲信 AI 產出；先檢視企業 AI 治理、資安隱私與合規，並落實「人類監督（Human-in-the-loop）」與品管驗證。</li>
+        <li><strong>ESG 與永續題</strong>：永續是專案核心價值與合規約束，不為短期省預算犧牲全生命週期減碳目標，須呈報商業論證權衡。</li>
+        <li><strong>商業價值動搖</strong>：外部環境或市場變化使商業論證失效時，檢討沉沒成本迷思，上報發起人／治理層評估轉向或提前止血終止。</li>
+        <li><strong>衝突與團隊賦權</strong>：先傾聽、私下對事不對人、建立心理安全感（不指責文化），遇跨部門系統性障礙由 PM 主動升級移除。</li>
+        <li><strong>變革管理（OCM）</strong>：技術測試通過不等於成功；必須透過培訓、種子教師與流程融合促成終端使用者真正採納。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE STICKY BOTTOM BAR -->
+<div id="mobileBar" class="mobile-bar hidden">
+  <button id="mPrevBtn" type="button" class="btn" onclick="moveQuestion(-1)">← 上題</button>
+  <button id="mNavBtn" type="button" class="btn btn-ghost" onclick="scrollToNav()" style="flex:0.85; border:1px solid var(--border-strong);">📋 題號</button>
+  <button id="mNextBtn" type="button" class="btn btn-primary" onclick="moveQuestion(1)">下題 →</button>
+</div>
+
+<!-- BREAK MODAL -->
+<div id="breakModal" class="modal-backdrop hidden">
+  <div class="modal" style="max-width:480px; text-align:center;">
+    <h2>☕ 模擬考場休息提示</h2>
+    <p id="breakText" style="color:var(--text-muted); font-size:14.5px;"></p>
+    <p style="font-size:13px; color:var(--text-light);">真實 2026 年 PMP 機考共有兩次 10 分鐘官方休息（前段常出現大量個案題）。建議喝口水放鬆眼睛 1–2 分鐘再繼續！</p>
+    <div style="display:flex; justify-content:center; gap:10px; margin-top:16px;">
+      <button class="btn btn-primary" onclick="closeBreakModal()">繼續作答</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EXAM_DATA = {"meta":{"title":"2026–2027 最新版 PMP® 全真預測模擬測驗系統","subtitle":"依據 PMI 2026 年 7 月 9 日新版 ECO（33% 人員 / 41% 過程 / 26% 商業環境）與 PMBOK® 第八版編製","totalQuestions":100,"recommendedMinutes":135},"caseStudies":{"CS1":{"id":"CS1","title":"【個案一】跨國醫療集團「AI 輔助影像診療系統」數位轉型專案（第 1–5 題）","tag":"混合式（Hybrid）｜AI 治理 × 變革管理","bodyMd":"**專案背景**：  \n某大型跨國連鎖醫療集團啟動一項為期 14 個月的數位轉型專案，目標是導入「AI 輔助肺部影像判讀系統」，協助放射科醫師提高早期病灶檢出率。專案採用**混合式（Hybrid）方法**：核心雲端運算架構與醫療法規驗證採階段性預測里程碑控管，而臨床輔助介面與 AI 判讀工作流則採用兩週為一期的敏捷迭代（Scrum）開發。  \n目前專案進入第 5 個月。研發團隊希望加快模型微調速度，部分資深醫師對 AI 系統抱持強烈懷疑態度，同時公司正準備在三個不同國家的分院同步試點。"},"CS2":{"id":"CS2","title":"【個案二】亞太區「淨零智慧製造園區」建置與碳排優化專案（第 6–10 題）","tag":"預測式（Predictive）｜ESG 永續 × 治理合規","bodyMd":"**專案背景**：  \n某跨國精密製造企業投資新台幣 18 億元，於東南亞建立一座「淨零智慧製造園區」，目標是在 24 個月內完成廠房新建、太陽能微電網、智慧能源管理系統（EMS）與自動化產線建置，並取得國際 LEED 黃金級綠建築與碳中和認證。專案主要採用**預測式（Predictive）生命週期**進行工程與採購控管，由企業內的工程建設部、ESG 永續辦公室、資訊處及外部 EPC 統包商共同協作。"}},"questions":[{"num":1,"id":"Q001","badge":"","caseStudyId":"CS1","stemMd":"在第 3 次迭代規劃期間，資料科學團隊提出為了大幅提升模型準確度，想將過去五年累積的未去識別化病患 X 光片與診療紀錄直接上傳至某第三方公開大型雲端模型服務進行微調。身為專案經理，你**首先**應該採取哪項行動？","options":[{"key":"A","text":"要求團隊立即停止使用任何 AI 輔助工具，改以傳統演算法手動開發以確保零風險"},{"key":"B","text":"審查該作法是否符合組織的資料治理政策、醫療隱私法規（如 GDPR／HIPAA）及 AI 合規要求，並與法務／資安合規團隊確認許可範圍"},{"key":"C","text":"將此技術需求提交至產品待辦清單（Product Backlog），請產品負責人（PO）依開發速度重新排列優先順序"},{"key":"D","text":"通知專案發起人（Sponsor）這能縮短兩個月時程，並請求核准追加雲端算力採購預算"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 2（規劃與管理專案合規）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：新版考綱高頻考點之一是「AI 導入的合規與治理」。未去識別化的病患醫療影像受極高強度的隱私法規（GDPR/HIPAA）與企業 AI 資料治理限制。**B** 正確遵循「先查核法規合規與組織治理政策」的最高原則。  \n- **排除誤區**：A 過度極端且扼殺價值創新；C 與 D 未確認法律紅線就推進排程或請預算，會導致嚴重違法風險。"},{"num":2,"id":"Q002","badge":"","caseStudyId":"CS1","stemMd":"試點分院的兩位權威資深放射科主任多次缺席迭代檢視會議（Sprint Review），並在內部公開質疑「AI 系統只是為了裁減醫師人力，且誤診責任誰來扛？」，導致年輕醫師也不敢配合臨床測試。專案經理應優先採取哪項行動？","options":[{"key":"A","text":"向醫療集團院長報告該兩位主任抗拒公司數位轉型策略，請求高層強制要求其配合出席"},{"key":"B","text":"更新溝通管理計畫，改以每週寄送純文字進度報告給醫師團隊，避免占用其門診時間"},{"key":"C","text":"主動與兩位主任進行一對一深度對談，傾聽其對臨床責任與專業價值的擔憂，並共同確認 AI 僅作為輔助決策且保有「人類醫師最終覆核權（Human-in-the-loop）」的共同期望"},{"key":"D","text":"指示敏捷團隊先完成不需要醫師參與的後端模組，等系統完全成熟後再交由護理部統一教育訓練"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 5（對齊利害關係人期望）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：關鍵利害關係人抗拒往往源於恐懼與誤解（擔憂失業與誤診責任）。PM 應主動一對一傾聽根因，釐清 AI 是「輔助」且人類醫師保有最終決定權（Human-in-the-loop），進而建立信任與參與。  \n- **排除誤區**：A 強壓告狀只會加深對立；B 單向寄信無法化解抗拒；D 繞過核心終端使用者會導致產品上線無人使用（參考 Q004）。"},{"num":3,"id":"Q003","badge":"","caseStudyId":"CS1","stemMd":"在規劃第 6 個衝刺（Sprint 6）時，產品負責人（PO）面臨資源取捨：資訊長希望優先開發給高層看的「全院 AI 使用率美觀儀表板」，而臨床代表則強烈建議優先驗證「極早期微細結節的敏感度警示機制」。身為專案經理，你應該如何引導團隊做出決策？","options":[{"key":"A","text":"直接以預算掌控者資訊長的需求為優先，將儀表板排入本次衝刺頂端"},{"key":"B","text":"協助 PO 與利害關係人從商業價值、病患安全風險降低與最小可行性產品（MVP）驗證的角度評估，依據價值最大化原則排列待辦清單優先順序"},{"key":"C","text":"讓開發團隊投票決定先做技術難度較低的儀表板，以維持穩定的衝刺速率（Velocity）"},{"key":"D","text":"將兩項需求各拆一半同時納入本次衝刺，以滿足雙方利害關係人的要求"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 3（協助確保價值導向交付）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：依據 PMBOK 第八版「聚焦於價值（Focus on Value）」原則，敏捷待辦清單優先序應由 PO 綜合商業價值、關鍵風險降低（病患安全即最大臨床價值）與 MVP 驗證來決定。PM 的角色是引導對齊價值評估框架，而非替 PO 擅自決定。  \n- **排除誤區**：A 盲從單一高層職位；C 逃避高價值難題只挑軟柿子；D 各做一半導致無法交付完整可用的 MVP。"},{"num":4,"id":"Q004","badge":"","caseStudyId":"CS1","stemMd":"軟體核心介面已通過測試並於 A 分院正式上線，但兩個月後發現系統實際使用率不到 20%。訪談後得知，門診護理人員與醫師仍習慣舊有工作動線，認為切換系統極度繁瑣且沒有人在現場協助解決操作卡關。這顯示專案最可能缺乏哪項關鍵工作？","options":[{"key":"A","text":"技術驗收測試（UAT）階段的壓力測試覆蓋率不足"},{"key":"B","text":"在專案早期規劃並執行的組織變革管理（OCM）、臨床流程整合設計與過渡期現場支援機制"},{"key":"C","text":"專案章程（Project Charter）中未明訂系統最低上線使用率 KPI"},{"key":"D","text":"供應商服務水準協議（SLA）中未約定現場駐點罰則"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 7（支持組織變革）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：技術上線成功但實際採用率低落，是典型的「缺少組織變革管理（OCM）」症狀。系統轉換不只是交付程式碼，還需同步重塑臨床動線、提供教育訓練與上線陪跑支援，效益才會真正實現。  \n- **排除誤區**：A 屬技術測試問題，題幹已說明通過技術測試；C、D 屬事後追責手段，不能解決醫護不會用或不願用的根本障礙。"},{"num":5,"id":"Q005","badge":"圖表與數據分析題","caseStudyId":"CS1","stemMd":"專案進行至第 5 個衝刺結束時，敏捷團隊產出以下交付與品質趨勢表：\n\n| 衝刺週期 | 計畫故事點 | 實際完成故事點 | 累積未修復高嚴重度缺陷（High-Severity Bugs） | 臨床試用誤報率 |\n| :---: | :---: | :---: | :---: | :---: |\n| Sprint 1 | 30 | 28 | 1 | 8.5% |\n| Sprint 2 | 32 | 32 | 3 | 7.2% |\n| Sprint 3 | 35 | 36 | 6 | 6.8% |\n| Sprint 4 | 38 | 40 | 11 | 9.4% |\n| Sprint 5 | 40 | 42 | 17 | 12.1% |\n\n根據上述數據，專案經理與團隊在檢視與調適（Inspect & Adapt）時應優先採取哪項行動？","options":[{"key":"A","text":"讚許團隊速率（Velocity）穩定成長至 42 點，並依此速度向上調高剩餘里程碑的預測產能"},{"key":"B","text":"立即指責品保（QA）工程師把關不嚴，要求在下個衝刺導入更嚴格的個人績效考核"},{"key":"C","text":"與 PO 合作暫緩新增高風險新功能，將技術債償還、修復累積的高嚴重度缺陷與強化「完成定義（DoD）」及自動化品質檢驗列為下一衝刺首要任務"},{"key":"D","text":"延長每個衝刺週期為四週，讓團隊有更充裕的時間開發新功能同時消化缺陷"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 9（評估專案狀態）","approach":"Hybrid","approachRaw":"Hybrid（圖表題）","explanationMd":"- **解析**：圖表判讀陷阱！雖然故事點速率看似一路成長（28 → 42），但「累積未修復高嚴重度缺陷」從 1 暴增至 17、誤報率惡化至 12.1%，說明團隊正靠「犧牲品質與累積技術債」來換取虛假的速率數字。醫療系統品質攸關性命，必須立即煞車清理技術債、修復高嚴重度缺陷並強化 DoD。  \n- **排除誤區**：A 被虛假速率誤導；B 責怪測試人員破壞心理安全感；D 延長衝刺無法自動解決品質內建缺失。"},{"num":6,"id":"Q006","badge":"","caseStudyId":"CS2","stemMd":"專案啟動三個月後，廠務工程組與 ESG 永續辦公室對於「屋頂太陽能支架變更是否需由永續長簽核」以及「超過多少金額的變更可由專案經理直接裁決」屢次僵持不下，導致現場施工停等兩週。專案經理**最應該優先**建立或修正哪項機制？","options":[{"key":"A","text":"重新召開利害關係人識別工作坊，將所有部門主管列為高度關注者"},{"key":"B","text":"與專案發起人及指導委員會共同定義並頒布清楚的「專案治理架構（Governance Framework）」，明確界定決策權限、角色職責矩陣（RACI）與變更升級門檻"},{"key":"C","text":"由專案經理依過往經驗自行決定審核門檻並發布會議紀錄通知各方遵守"},{"key":"D","text":"要求 EPC 統包商先依工程組意見施工，後續再由 ESG 辦公室補行追認"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 1（定義與建立專案治理）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：跨部門權責不清、變更升級門檻模糊導致工程停擺，正是缺乏「專案治理架構（Governance Framework）」與 RACI 矩陣的直接結果。先明確決策權限與升級路徑，才能打通後續流程。  \n- **排除誤區**：A 只辨識人沒有釐清決策權；C 專案經理越權自訂跨部門治理規範缺乏正當性；D 先做再追認會造成嚴重合規與重工風險。"},{"num":7,"id":"Q007","badge":"","caseStudyId":"CS2","stemMd":"在暖通空調（HVAC）與冷卻系統採購評估期間，一名建築設計顧問主動提出替代方案：改用較低廉且無環保認證的冷媒設備，可直接為本專案節省 8% 的資本支出（CAPEX）並縮短 3 週交期；但該設備在營運期間的碳排放量將高出原設計 30%，可能危及園區的 LEED 認證與企業 2030 年淨零承諾。身為專案經理，你應如何處理此建議？","options":[{"key":"A","text":"立即採納該替代方案，因為在預測式專案中節省成本與縮短時程是最優先的鐵三角指標"},{"key":"B","text":"評估該方案對全生命週期碳排、ESG 法規合規、營運成本（OPEX）與專案商業價值目標的影響，拒絕單方面為省預算而破壞永續與合規基準，必要時提報治理委員會權衡決策"},{"key":"C","text":"請採購部門直接與冷媒供應商議價，看能否以更低價格換取對方開立非正式的環保聲明書"},{"key":"D","text":"將該建議留在個人筆記中暫不公開，待專案預算真的出現超支危機時再拿出來作為備案"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 2（規劃與管理合規 — 永續性）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：對應 PMBOK 第八版核心原則「在所有專案領域整合永續性」與 2026 ECO 對 ESG 的重視。LEED 認證與 2030 淨零承諾屬於本專案關鍵成功標準與合規約束，絕不能單純為了節省 8% CAPEX 而破壞全生命週期商業價值與永續目標。  \n- **排除誤區**：A 犯了只看短期成本鐵三角的舊時代錯誤；C 與 D 皆嚴重違反 PMI 職業道德與誠信原則。"},{"num":8,"id":"Q008","badge":"","caseStudyId":"CS2","stemMd":"關鍵的「儲能微電網逆變器」外部供應商來函通知，因全球晶片與稀土原物料短缺，交貨期將確定延後 4 週，而合約中明訂延遲交貨每日罰款合約總價千分之一。該設備位於專案要徑（Critical Path）上。專案經理**首先**應該採取什麼行動？","options":[{"key":"A","text":"立即發函通知法務部門對該供應商啟動違約索賠與終止合約程序"},{"key":"B","text":"查閱採購合約條款與風險登記冊中的備援計畫，並與供應商召開緊急會議確認延誤原因、局部交付可能性及對專案時程的具體衝擊"},{"key":"C","text":"立刻動用管理儲備（Management Reserve）向另一家高價供應商緊急下單雙倍數量的設備"},{"key":"D","text":"告知內部廠務團隊重新排程，直接將整體園區完工日期順延 4 週"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 5（規劃與管理採購）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：面對要徑供應商延遲，PMI 心法永遠是「先評估與查核合約／風險備案，並與賣方協商補救」，而非第一秒就解約打官司（解約重招反而會延誤更久）或直接放棄時程。  \n- **排除誤區**：A 貿然終止合約將導致交期更失控；C 未經授權不應隨意動用管理儲備且雙倍下單浪費資金；D 未評估趕工或分批替代即直接宣布延後屬消極作為。"},{"num":9,"id":"Q009","badge":"","caseStudyId":"CS2","stemMd":"在週例會上，廠務工程經理與 ESG 合規主任因「廢水循環回收管線」的額外預算應由哪個部門科目吸收而爆發激烈言語衝突，雙方互不相讓導致會議陷入癱瘓。專案經理當下最適合採用哪種衝突處理方式？","options":[{"key":"A","text":"運用撤退／迴避（Withdraw/Avoid）策略，立刻宣布散會並等待雙方下週自行冷靜"},{"key":"B","text":"運用強迫／命令（Force/Direct）策略，以專案經理職權指定由工程部門全額吸收"},{"key":"C","text":"先穩定會議情緒，會後邀請雙方以專案整體商業價值與共同目標為前提，透過合作／解決問題（Collaborate/Problem Solve）找出雙方皆可接受的預算分攤與工程優化方案"},{"key":"D","text":"運用妥協（Compromise）策略，直接強制要求雙方各負擔一半費用，不討論技術替代方案"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 2（管理衝突）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：當利害關係人因部門利益發生劇烈衝突時，最佳的長遠解法永遠是「合作／解決問題（Collaborate / Problem Solve）」，跳脫單純輸贏，引導雙方聚焦於共同的園區目標尋找雙贏技術或財務解方。  \n- **排除誤區**：A 迴避無法解決僵局；B 強迫只會製造怨恨；D 各打五十大板式的妥協往往未找出技術優化雙贏空間。"},{"num":10,"id":"Q010","badge":"","caseStudyId":"CS2","stemMd":"專案執行進度達 60% 時，當地政府突然通過新修訂的《工業碳邊境調整與能效強制條例》，將原定三年後才實施的碳稅課徵與智慧電表強制回報時程提前至明年初生效。專案經理**首先**應該做什麼？","options":[{"key":"A","text":"維持既有專案管理計畫不變，因為該法規是在專案章程核准之後才公告的新規定"},{"key":"B","text":"評估此外部商業環境變化對專案範疇、合規要求、時程、財務成本及商業論證（Business Case）的全面影響，並整理衝擊分析與應對方案提報發起人與變更控制委員會（CCB）"},{"key":"C","text":"立即指示現場包商全面停工，直到政府公布細部施行細則為止"},{"key":"D","text":"要求設計團隊在不通知發起人的前提下，從現有品質預算中挪用資金補齊智慧電表"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 8（評估外部商業環境變化）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：政府法規提前生效屬於重大外部商業環境變化（PESTLE）。PM 必須全面評估對範疇、法規合規、成本、時程與商業論證的衝擊，整理方案後正式走變更與治理層審查。  \n- **排除誤區**：A 違法施工絕對不可行；C 沒有經過評估就全面停工將引發龐大賠償；D 挪用既有預算屬於未經核准的私下變更，違反治理規範。"},{"num":11,"id":"Q011","badge":"","caseStudyId":null,"stemMd":"你剛接手一個由三個跨國辦公室成員組成的混合式開發團隊。在第一次工作坊中，你發現台北工程師只關心系統架構穩定性，新加坡業務代表只想趕快做出華麗的展示介面，而美國法遵團隊則不斷要求增加檢查清單，彼此缺乏信任。專案經理應優先採取哪項行動？","options":[{"key":"A","text":"為三個辦公室分別指派獨立的任務清單，減少跨區協作摩擦"},{"key":"B","text":"召開共同工作坊重新確認並對齊專案章程與產品願景（Common Vision），協助各方理解彼此角色如何共同促成最終商業價值"},{"key":"C","text":"制定嚴格的懲罰機制，規定未在期限內交付跨區整合模組的團隊需提出檢討報告"},{"key":"D","text":"請求發起人解散其中一個辦公室的分組，將人力集中至單一地點辦公"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 1（建立共同願景）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：跨職能、跨國團隊若只各自關注局部技術或介面，代表缺乏「共同願景（Common Vision）」。PM 應透過共創工作坊對齊最終商業目標與彼此貢獻的關聯。"},{"num":12,"id":"Q012","badge":"","caseStudyId":null,"stemMd":"組織正從傳統預測式轉型為混合式（Hybrid）專案管理。執行長要求每兩週都能看到可實際運作的軟體功能增量，但財務與法務部門仍要求每季提供階段關卡審查（Stage-Gate）與預測性里程碑報告。專案經理應如何規劃專案管理計畫？","options":[{"key":"A","text":"堅持全面採用純 Scrum，並向財務與法務部門說明傳統階段審查已過時"},{"key":"B","text":"退回純瀑布式模型，因為混合架構會同時增加兩倍的行政文書負擔"},{"key":"C","text":"進行方法論裁剪（Tailoring），以迭代增量方式交付產品功能，同時將高層次的季度階段關卡與治理報告納入整合專案管理計畫中"},{"key":"D","text":"建立兩套完全獨立的專案進度表與工時系統，分別應付執行長與財務部門"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 1（制定整合專案管理計畫並規劃交付）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：PMBOK 第八版強調「裁剪（Tailoring）」：方法論是為了服務組織環境與價值交付，而非教條式非黑即白。結合迭代增量交付與階段關卡治理報告正是標準混合式裁剪典範。"},{"num":13,"id":"Q013","badge":"","caseStudyId":null,"stemMd":"在一項大型製造工廠自動化預測式專案中，客戶廠長在現場巡檢時口頭請自動化工程師增加一項「產線停機自動發送 LINE 推播警報」的功能，工程師認為只需半天寫程式便答應順手完成，並表示「這不算大改動」。身為專案經理得知此事後，應採取什麼行動？","options":[{"key":"A","text":"稱讚工程師展現極高的客戶服務精神，並將該功能直接加入下次展示簡報"},{"key":"B","text":"要求工程師立刻停止該未核准的開發，向廠長說明所有範疇調整皆須提交正式變更請求（Change Request），經評估影響並由變更控制委員會（CCB）核准後方可執行"},{"key":"C","text":"私下聯繫廠長要求補充簽署一份口頭免責聲明即可"},{"key":"D","text":"等整個專案結案時再將這半天的工時統一向客戶請款"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 3（管理與控制變更）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：預測式專案中任何超出範疇基準的口頭要求（即使是半天「小改動」鍍金 Gold Plating）都屬於未授權變更，必須先攔截並走正式變更控制程序（評估影響 → CCB 審核）。"},{"num":14,"id":"Q014","badge":"","caseStudyId":null,"stemMd":"一名原本技術能力極強且主動積極的資深敏捷開發人員，過去兩週在每日站立會議（Daily Standup）上變得非常沉默，提交的程式碼數量銳減且開始出現明顯錯誤。作為專案經理，你**最先**應該怎麼做？","options":[{"key":"A","text":"在下次每日站立會議上當眾詢問他為何產出下降，促使團隊互相督促"},{"key":"B","text":"立即向其職能經理通報該員工工作態度出現問題，建議評估調離專案"},{"key":"C","text":"安排一次私下、具同理心的一對一對話，了解其是否面臨個人困難、過度疲勞或團隊內部的隱藏阻礙"},{"key":"D","text":"在看板上減少分配給他的故事點數，將工作轉交給其他資淺成員"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 3（領導專案團隊）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：高績效成員行為突然改變，僕人式領導者「最先」應採取具同理心的私下一對一溝通了解根因，而非當眾質疑或立即通報懲處。"},{"num":15,"id":"Q015","badge":"複選題 — 請選出兩項","caseStudyId":null,"stemMd":"在一個需求持續演變的混合式軟體整合專案中，產品經理抱怨專案後期出現嚴重的「範疇蔓延（Scope Creep）」，導致預算即將耗盡。專案經理可以採取哪**兩項**有效做法來控制範疇同時保留敏捷調適彈性？（Choose two.）","options":[{"key":"A","text":"凍結全部產品待辦清單（Product Backlog），從設計階段結束後禁止任何形式的需求變更"},{"key":"B","text":"確保所有新需求皆透過產品負責人（PO）依據商業價值重新排序，若納入新項目則須在固定容量下等值交換或置換低價值項目"},{"key":"C","text":"建立明確的需求追蹤矩陣（RTM）與「完成定義（DoD）」，並由治理層界定何種層級的基準變更須走正式變更審查"},{"key":"D","text":"要求開發團隊無償加班消化額外提出的需求，以維持原定交付日期"},{"key":"E","text":"將專案經理的角色職責轉為僅紀錄會議內容，不參與範疇邊界討論"}],"requiredCount":2,"ans":["B","C"],"domain":"Process","task":"Task 2（制定與管理專案範疇）","approach":"Hybrid","approachRaw":"Hybrid（複選 2 項）","explanationMd":"- **解析**：混合式環境控制範疇蔓延的雙核心：在敏捷端透過 PO 依價值排序並「等值置換（Swap）」避免只進不出（**B**）；在治理與基準端透過 RTM、DoD 與分層變更控制界定邊界（**C**）。A 抹殺敏捷彈性；D、E 違反 PMI 原則。"},{"num":16,"id":"Q016","badge":"","caseStudyId":null,"stemMd":"敏捷開發團隊連續兩天在每日站立會議反映：新功能的支付串接測試無法進行，因為外部法務與資安部門遲遲未完成第三方金流測試帳號的合約用印與授權審查，團隊已經聯繫對方兩次仍無下文。專案經理應優先採取什麼行動？","options":[{"key":"A","text":"請開發團隊自己繼續每天寄信催促法務窗口，因為敏捷團隊應該完全自組織"},{"key":"B","text":"將此卡關標記為重大障礙（Impediment），由專案經理主動出面聯繫法務與資安主管協調升級處理，以移除阻礙"},{"key":"C","text":"指示團隊先跳過安全測試，直接用模擬假資料宣布該功能開發完成"},{"key":"D","text":"在專案風險登記冊記下一筆低優先度觀察項目，等待下個月指導委員會開會再討論"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 4（移除障礙與管理議題）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：當敏捷團隊已嘗試自組織解決卻受困於跨部門／組織層級的系統性障礙（法務資安流程卡關）時，專案經理／Scrum Master 的核心職責就是主動出面升級協調並移除障礙（Impediment Removal）。"},{"num":17,"id":"Q017","badge":"","caseStudyId":null,"stemMd":"在一項企業級 CRM 系統導入專案（預測式）中，業務副總總是以行程滿檔為由派助理代為出席月會，然而當系統進入使用者驗收測試（UAT）階段時，該副總卻突然跳出來強烈反對多項核心欄位設計，導致專案面臨返工危機。專案經理接下來應如何改善此利害關係人管理問題？","options":[{"key":"A","text":"拿出先前發送過的會議紀錄，證明副總自己未提出異議，要求對方接受現況"},{"key":"B","text":"檢視並更新利害關係人參與計畫（Stakeholder Engagement Plan），安排與業務副總的簡短高頻率專場對齊會議，以高層可視化原型取得其關鍵階段簽核與參與承諾"},{"key":"C","text":"將該業務副總的權利／利益矩陣分類降級為「監督（Monitor）」，避免干擾技術團隊"},{"key":"D","text":"直接請求資訊長介入，將該副總的業務單位排除在第一期上線名單之外"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 4（促成利害關係人參與）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：高權力利害關係人長期缺席並到後期才反彈，反映既有參與策略失效。應動態更新利害關係人參與計畫，設計適合忙錄高層的簡短對齊會議與視覺化原型確認，把異議消弭在前期。"},{"num":18,"id":"Q018","badge":"","caseStudyId":null,"stemMd":"在繪製資源直方圖後，專案經理發現兩項同時並行在非要徑上的工作包（各擁有 6 天總浮動時間）都需要同一位稀缺的資安架構師，造成該週人員工作負荷達 160%。專案在總時程不可延誤、且不願額外聘請外部顧問的情況下，**優先**應考慮採用哪項資源管理技術？","options":[{"key":"A","text":"快速跟進（Fast Tracking）"},{"key":"B","text":"趕工（Crashing）"},{"key":"C","text":"資源平滑（Resource Smoothing）"},{"key":"D","text":"資源平衡（Resource Leveling）"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 4（規劃與管理資源）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：題幹明確指出兩項活動「在非要徑且各自擁有 6 天總浮動時間」，且「總時程不可延誤、不另聘人」。**資源平滑（Resource Smoothing）**正是僅在活動自由浮動與總浮動時間內微調資源分配，而不改變專案總完工日；相對地，資源平衡（D）常會延長要徑總工期。"},{"num":19,"id":"Q019","badge":"","caseStudyId":null,"stemMd":"某軟體專案團隊開始大量使用企業內部核准的生成式 AI 程式輔助工具來撰寫自動化測試腳本與部分業務邏輯。在品質管理層面，專案經理應優先確保落實哪項實務以符合最新品質原則？","options":[{"key":"A","text":"完全停用 AI 工具，改由資深工程師手工編寫所有測試以維持品質"},{"key":"B","text":"建立明確的同儕審查（Peer Review）、安全掃描與人類把關檢核清單作為「完成定義（DoD）」的一環，將品質內建於 AI 輔助開發流程中"},{"key":"C","text":"因為 AI 已經過預先訓練，直接將 AI 產出結果視為無缺陷產品略過單元測試"},{"key":"D","text":"僅在專案結案驗收前進行一次大規模的黑箱人工測試即可"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 7（規劃與優化品質）","approach":"Hybrid","approachRaw":"Hybrid/Agile","explanationMd":"- **解析**：2026 最新考點：使用生成式 AI 輔助開發時，不可禁用也不應盲信，必須將人類審查（Human-in-the-loop）、安全掃描與品質驗證直接內建為 DoD 與開發流程的一部分。"},{"num":20,"id":"Q020","badge":"","caseStudyId":null,"stemMd":"距離大型醫院系統切換上線還有六週，專案發起人（執行長）突然要求提前兩週上線以配合年度媒體發表會。專案經理與技術團隊評估後，發現若要提前兩週，必須完全省略「災難備援切換演練」且高風險缺陷可能無法及時排除。專案經理應該怎麼做？","options":[{"key":"A","text":"服從執行長命令，刪除演練活動以確保趕上媒體發表會"},{"key":"B","text":"立即動用管理儲備招聘外包工程師加班，但不向執行長說明品質風險"},{"key":"C","text":"彙整客觀的時程、技術風險與病患營運衝擊分析，向執行長提出替代方案（如先發布部分經完整測試的展示模組，或維持原切換日），以透明數據管理其期望"},{"key":"D","text":"告訴執行長敏捷專案本來就不保證完整品質，上線後再用熱修補（Hotfix）解決"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 6（管理利害關係人期望）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：對發起人不合理的時程壓縮期望，PM 不能盲目答應犧牲災難演練，也不能隱瞞風險。必須用客觀數據呈現時程提前對營運安全的衝擊，提供替代選項讓高層在資訊透明下對齊決策。"},{"num":21,"id":"Q021","badge":"圖表與 EVM 計算題","caseStudyId":null,"stemMd":"某大型交通基礎設施專案（預測式）執行至第 6 個月結束時，專案經理從財務系統取得以下實獲值管理（EVM）基準與績效數據：\n\n| 專案指標 | 數值（美元） |\n| :--- | :---: |\n| 完工預算（BAC） | $\\$1,000,000$ |\n| 計畫值（PV） | $\\$500,000$ |\n| 實獲值（EV） | $\\$400,000$ |\n| 實際成本（AC） | $\\$500,000$ |\n\n若經評估目前導致成本與進度偏差的因素在未來專案剩餘期間**仍將持續發生**（典型偏差），請問該專案目前狀態及預估完工總成本（EAC）最接近下列何者？","options":[{"key":"A","text":"進度超前、成本節約；EAC 為 $\\$800,000$"},{"key":"B","text":"進度落後、成本符合預算；EAC 為 $\\$1,100,000$"},{"key":"C","text":"進度落後、成本超支；EAC 為 $\\$1,250,000$"},{"key":"D","text":"進度落後、成本超支；EAC 為 $\\$1,150,000$"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 6（規劃與管理財務 — EVM）","approach":"Predictive","approachRaw":"Predictive（計算題）","explanationMd":"- **解析**：  \n  - 進度績效指數 $SPI = EV / PV = 400,000 / 500,000 = 0.80 < 1$ → **進度落後**  \n  - 成本績效指數 $CPI = EV / AC = 400,000 / 500,000 = 0.80 < 1$ → **成本超支**  \n  - 題幹註明「偏差因素未來仍將持續」（典型偏差公式）：$EAC = BAC / CPI = 1,000,000 / 0.80 = \\$1,250,000$。故選 **C**。"},{"num":22,"id":"Q022","badge":"","caseStudyId":null,"stemMd":"過去連續三個衝刺中，開發團隊皆準時完成所有技術任務與單元測試，但在每次衝刺檢視會議（Sprint Review）上，最終使用者與客戶代表卻頻繁退回功能，表示操作邏輯違反日常作業習慣。為避免類似品質與價值落差持續發生，專案經理應優先推動哪項改善？","options":[{"key":"A","text":"在衝刺結束後額外增加一週的「品管測試緩衝期（QA Sprint）」"},{"key":"B","text":"邀請真實終端使用者早期且頻繁地參與待辦清單精煉（Backlog Refinement）與原型驗收，並將可用性標準納入「完成定義（DoD）」"},{"key":"C","text":"要求客戶代表在專案開工前簽署凍結所有畫面線框圖（Wireframe）"},{"key":"D","text":"減少衝刺檢視會議頻率改為每季展示一次，降低溝通摩擦成本"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 7（規劃與優化品質）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：技術合格卻在 Review 頻頻被終端使用者退貨，表示缺乏「適用性（Fitness for Use）」品質回饋。應讓真實使用者更早進入精煉與原型確認，並將可用性納入 DoD。"},{"num":23,"id":"Q023","badge":"","caseStudyId":null,"stemMd":"一支混合式團隊每兩週都準時召開回顧會議（Retrospective），成員也非常熱烈提出 8 到 10 項流程改善建議。然而專案經理檢視過去三個月紀錄發現，這些建議幾乎從未被真正落實，團隊問題依舊存在。專案經理應如何調整作法？","options":[{"key":"A","text":"改由專案經理單方面挑選改善項目並強制指定團隊成員在下個衝刺完成"},{"key":"B","text":"縮減回顧會議時間至 15 分鐘，讓大家把精力集中於趕工交付產品"},{"key":"C","text":"引導團隊在每次回顧會議共同投票選出 1 至 2 項最具影響力的關鍵改善行動，指派明確負責人並將其作為正式工作項納入下一個衝刺追蹤完成"},{"key":"D","text":"將回顧會議紀錄每週寄給高層主管批閱，透過外部壓力迫使團隊改進"}],"requiredCount":1,"ans":["C"],"domain":"Business Environment","task":"Task 6（持續改進）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：回顧會議列出過多行動項卻沒做，最常見解法是「少而精＋納入執行追蹤」：共同選出 1–2 項最高影響力改善行動，指定負責人並放進下個衝刺正式工作流中落實。"},{"num":24,"id":"Q024","badge":"","caseStudyId":null,"stemMd":"某傳統核心銀行系統升級專案（預測式）即將進入整合測試階段，此時專案團隊中最熟悉舊主機 COBOL 邏輯的外部資深顧問合約將在 4 週後到期且公司確定不續約。為確保知識不致斷層，專案經理**優先**應採取什麼行動？","options":[{"key":"A","text":"請該顧問在合約最後一週將所有系統檔案上傳至共用資料夾即可"},{"key":"B","text":"立即安排內部接手工程師與該顧問進行結對工作、結構化知識移轉工作坊，並錄製關鍵架構講解與驗證實作操作紀錄"},{"key":"C","text":"立即向法務部門申請延長該顧問合約半年，以免影響專案收尾"},{"key":"D","text":"等待整合測試完成若發現問題，再以按件計酬方式臨時回聘該顧問"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 7（協助確保知識轉移）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：知識轉移包含顯性與隱性知識。僅丟文件進資料夾（A）無法轉移決策脈絡與除錯直覺；透過結對工作、結構化工作坊與實作驗證（B）才能真正把隱性經驗留在內部團隊。"},{"num":25,"id":"Q025","badge":"","caseStudyId":null,"stemMd":"在建築工程專案的要徑（Critical Path）上，某項關鍵結構工程因連日豪雨延誤 5 天。專案發起人明確指出「開幕典禮絕對不能延後、不能刪減工程範疇，且安全性與品質不可有任何妥協」，但願意授權動用部分核准預算。專案經理應優先採取哪項時程壓縮策略？","options":[{"key":"A","text":"快速跟進（Fast Tracking）— 將原本接續施工的結構作業與室內裝修全部改為同步施作"},{"key":"B","text":"資源平滑（Resource Smoothing）— 在浮動時間內微調人員班表"},{"key":"C","text":"趕工（Crashing）— 針對要徑上單位加速成本最低的活動增加人力輪班或設備資源，並同步評估是否引發新風險"},{"key":"D","text":"調整基準 — 直接要求變更控制委員會把目標完工日期往後推遲 5 天"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 8（規劃與管理時程）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：要徑延誤且「不延後總完工日、不砍範疇、不降品質、可用授權預算」，正是採用**趕工（Crashing）**（投入資源加速最低單位成本的要徑活動）。A 全面同步極易引發高重工風險；B 對無浮動時間的要徑活動無效。"},{"num":26,"id":"Q026","badge":"","caseStudyId":null,"stemMd":"一支敏捷團隊分布在台北、班加羅爾與倫敦三個時區。近來團隊成員常在群組抱怨「看不到最新設計圖」、「不知道 API 介面什麼時候改了」，造成返工頻繁。專案經理應優先採取什麼措施解決此溝通障礙？","options":[{"key":"A","text":"強制三個辦公室調整上班時間，每天必須進行兩小時的同步視訊會議"},{"key":"B","text":"與團隊共同制定透明的溝通與團隊工作協議（Team Charter），建立單一真實來源（Single Source of Truth）協作平台並規範非同步更新與重疊溝通時段"},{"key":"C","text":"由專案經理每天手動整理所有技術修改，寄送長篇電子郵件通知全員"},{"key":"D","text":"將不同時區的功能拆分成完全獨立的專案，彼此不再互通資訊"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 8（規劃與管理溝通）","approach":"Hybrid","approachRaw":"Agile/Hybrid","explanationMd":"- **解析**：跨時區團隊溝通斷層不能靠強迫大家同時加班開會（A）或 PM 人工發信當瓶頸（C），而應建立「團隊章程」規範非同步協作習慣、單一真實來源（SSOT）工具與適度重疊時段。"},{"num":27,"id":"Q027","badge":"","caseStudyId":null,"stemMd":"一支高度自組織的敏捷開發團隊為了大幅提升測試部署速度，在未告知企業資訊架構委員會的情況下，自行註冊並將部分測試資料遷移至某家新型態低價雲端平台，結果觸發公司合規稽核警報。身為專案經理，你應如何處理這起事件？","options":[{"key":"A","text":"支持團隊的自組織決策，並向架構委員會抗議現有治理規範阻礙敏捷速度"},{"key":"B","text":"立即協助暫停新平台使用以確保資安合規，同時擔任溝通橋樑與架構委員會合作，建立清晰、快速的雲端採用治理邊界與審批通道，避免未來重演"},{"key":"C","text":"嚴厲處分主導遷移的資深工程師，並收回團隊的所有架構自主權"},{"key":"D","text":"把責任推給產品負責人，主張所有環境選型皆應由 PO 全權負責"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 1（定義與建立專案治理）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：自組織不等於「無治理、無合規」。PM 必須先控制合規風險（暫停未授權平台），再以夥伴角色幫團隊和架構委員會搭建快速的合規審批橋樑。"},{"num":28,"id":"Q028","badge":"複選題 — 請選出兩項","caseStudyId":null,"stemMd":"依據 2026 年最新考綱與 PMBOK 第八版「聚焦於價值（Focus on Value）」原則，專案經理與產品負責人在敏捷專案早期應採取哪**兩項**行動以確保價值導向交付？（Choose two.）","options":[{"key":"A","text":"將高商業價值且高技術不確定性的功能排在早期衝刺進行驗證交付，盡早取得真實市場與使用者回饋"},{"key":"B","text":"優先挑選最容易開發且故事點最小的功能先做完，讓早期燃盡圖表現亮眼"},{"key":"C","text":"定期對照商業論證與效益實現計畫（Benefits Realization Plan）檢視產品增量是否仍能達成預期商業成果"},{"key":"D","text":"在專案第一週即花費 40% 時間撰寫詳盡不變的兩百頁規格書"},{"key":"E","text":"僅在整個專案最後一天將所有完成模組一次性釋出給所有客戶"}],"requiredCount":2,"ans":["A","C"],"domain":"Process","task":"Task 3（協助確保價值導向交付）","approach":"Agile","approachRaw":"Agile（複選 2 項）","explanationMd":"- **解析**：早期交付應優先處理「高價值＋高風險／不確定性」工作以盡早取得市場驗證（**A**），並持續對照效益實現計畫追蹤成果是否符合商業論證（**C**）。"},{"num":29,"id":"Q029","badge":"","caseStudyId":null,"stemMd":"在數次衝刺回顧會議中，專案經理觀察到兩位資淺測試工程師總是保持沉默，每當有成員試圖提出流程疑慮時，團隊內最有經驗的技術主管便會立刻反駁「我們以前這樣做都沒問題，別浪費時間」。專案經理此時最優先應解決什麼問題？","options":[{"key":"A","text":"指派資淺工程師輪流擔任會議紀錄，強迫他們在會中說話"},{"key":"B","text":"私下向技術主管溝通，並在團隊內透過引導規則與尊重文化建立「心理安全感（Psychological Safety）」，營造互信且賦權的環境"},{"key":"C","text":"將資淺工程師與技術主管分拆至不同小組，避免直接共事"},{"key":"D","text":"取消面對面回顧會議，改用匿名線上表單收集意見即可"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 3（領導專案團隊 — 心理安全感）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：PMBOK 第八版「建立賦權文化」強調**心理安全感**。當資深技術主管壓抑異議時，PM 必須先私下引導主管調整溝通方式，並制定討論規則保護成員發聲。"},{"num":30,"id":"Q030","badge":"","caseStudyId":null,"stemMd":"一項預測式ERP系統升級專案已完成所有工作分解結構（WBS）中的系統交付物，主要業務主管也已口頭表示驗收通過。然而此時還有一筆外包廠商因發票明細爭議的款項尚未結算，且團隊尚未完成經驗學習登記冊（Lessons Learned Register）的歸檔。專案經理接下來應如何執行專案結案？","options":[{"key":"A","text":"由於業務主管已口頭滿意，立即解散全部團隊並將專案狀態標記為「已結案」"},{"key":"B","text":"取得正式書面驗收簽核文件，依採購與財務收尾程序處理廠商爭議款項，並主持團隊完成經驗學習彙整與組織資產更新後再正式關閉專案"},{"key":"C","text":"先把廠商爭議款項轉給營運部門處理，自己僅專注寫完結案報告即可"},{"key":"D","text":"暫停一切結案工作並延長全部團隊成員合約三個月，直到財務系統帳務完全結清"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 10（管理專案結案）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：口頭滿意不能替代正式書面驗收；此外結案階段必須依法處理未決採購爭議（不可丟包或無限延長團隊）並完成經驗學習歸檔與組織過程資產更新。"},{"num":31,"id":"Q031","badge":"","caseStudyId":null,"stemMd":"一家跨國零售集團正在進行「智慧物流中心新建工程（預測式）」。在施工前期的法規檢核中，永續顧問發現原訂購的一批冷鏈保溫建材雖符合當地建築安全法規，但並未符合集團新實施的《供應鏈零毀林與減碳採購政策》。專案經理應該怎麼做？","options":[{"key":"A","text":"由於已符合當地政府法律，不需要額外理會集團內部的永續指導原則"},{"key":"B","text":"將集團最新永續與合規政策納入專案合規管理計畫與風險登記冊，評估替換合規建材對成本與時程的影響，並呈報治理層核准調整採購規格"},{"key":"C","text":"請供應商開立口頭保證書後繼續進料，待營運後再慢慢改善"},{"key":"D","text":"直接更換採購部門負責人，重新進行無條件最低價招標"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 2（規劃與管理合規）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：合規不僅限於外部政府法律，也包含企業內部剛性的 ESG 與零毀林採購規範。PM 應納入合規計畫、評估變更衝擊後報請治理層核准規格調整。"},{"num":32,"id":"Q032","badge":"","caseStudyId":null,"stemMd":"某金融機構欲將大型數位銀行 App 開發外包給外部軟體商，需求在專案期間會隨市場反饋快速演化，買方希望鼓勵供應商主動協助優化架構與品質，同時避免成本無上限失控。下列哪種採購契約架構最適合此敏捷／混合式情境？","options":[{"key":"A","text":"純粹固定總價契約（FFP）"},{"key":"B","text":"不設上限的純成本加固定費用契約（CPFF）"},{"key":"C","text":"固定單價衝刺計費（Fixed Price per Iteration）搭配清楚的定義範圍上限，或設上限的工時與材料契約（Time & Materials with Not-to-Exceed Cap）"},{"key":"D","text":"專案開始前不簽訂正式合約，等每個衝刺結束後再各自開立零星發票"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 5（規劃與管理採購）","approach":"Hybrid","approachRaw":"Agile/Hybrid","explanationMd":"- **解析**：敏捷／混合外包需要兼顧需求演化彈性與預算封頂控管，「固定單價衝刺計費」或「設最高上限的工時與材料契約（T&M with NTE Cap）」是最經典的合規選項。A 在需求不確定下會引發高額變更談判；B 無上限容易讓成本失控。"},{"num":33,"id":"Q033","badge":"配對題","caseStudyId":null,"stemMd":"在混合式專案執行期間，專案經理面對四種截然不同的團隊與專案情境。請將左側「情境編號（1–4）」與右側「最適合的領導／處理方式（A–D）」進行正確配對：\n\n**左側情境：**  \n1. 高成熟度、高度自律的敏捷跨職能團隊正在探索創新介面方案  \n2. 新進工程師技術尚不純熟但熱情高昂，對複雜業務規則感到困惑  \n3. 正式環境突發嚴重資安外洩危機，必須在 30 分鐘內協同搶修止血  \n4. 資深成員能力極強，但因近期專案方向頻繁變動而感到倦怠與缺乏信心  \n\n**右側領導方式：**  \nA. 指令式領導（Directive）— 快速下達明確行動指示並統一指揮止血  \nB. 授權／賦能式領導（Delegating / Servant Leadership）— 移除障礙並信任團隊自主決策  \nC. 教練式領導（Coaching）— 提供清晰架構指導並逐步培養實作技能  \nD. 支持式領導（Supporting）— 傾聽挫折、給予認可並協助重建投入動機  \n\n下列哪一組配對完全正確？","options":[{"key":"A","text":"1-B、2-C、3-A、4-D"},{"key":"B","text":"1-C、2-B、3-A、4-D"},{"key":"C","text":"1-B、2-D、3-C、4-A"},{"key":"D","text":"1-D、2-C、3-B、4-A"}],"requiredCount":1,"ans":["A"],"domain":"People","task":"Task 3（情境領導風格）","approach":"Hybrid","approachRaw":"Hybrid（配對題）","explanationMd":"- **解析**：依赫西-布蘭查德（Hersey-Blanchard）情境領導與現代敏捷實務：1 高成熟自律團隊 → 授權/僕人式（**B**）；2 低能力高熱情新手 → 教練式指導（**C**）；3 重大突發危機止血 → 指令式統一指揮（**A**）；4 能力強但倦怠缺信心 → 支持式傾聽賦能（**D**）。配對為 1-B、2-C、3-A、4-D（選項 **A**）。"},{"num":34,"id":"Q034","badge":"","caseStudyId":null,"stemMd":"在一個預定進行 8 個衝刺的敏捷產品開發中，團隊前 4 個衝刺的速率（Velocity）穩定維持在 34–36 個故事點，但在第 5 個衝刺結束時，團隊僅完成了 18 個故事點。身為專案經理，你**首先**應該採取什麼行動？","options":[{"key":"A","text":"立刻於績效系統給予團隊成員警示，並要求在衝刺 6 加班補回進度"},{"key":"B","text":"在回顧會議或團隊檢視中與團隊共同分析背後根本原因（如需求不明確、遇到外部相依障礙、技術債或人員請假），再決定後續調適方案"},{"key":"C","text":"通知產品負責人削減原定總範圍的一半，以免專案無法按期結束"},{"key":"D","text":"重新調整故事點估算基準，將未來相似工作的點數全部乘以兩倍"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 9（評估專案狀態）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：速率驟降是「現象」而非「結論」。PM 應先與團隊診斷背後真實根因（障礙、請假、估算失真、需求模糊），才能決定處置，不可直接懲罰或盲目調高點數。"},{"num":35,"id":"Q035","badge":"","caseStudyId":null,"stemMd":"某公司正執行一項預計耗時 12 個月、總投資 5,000 萬的「企業雲端會計 SaaS 平台」研發專案（混合式）。專案進入第 7 個月時，市場上兩家主要競爭對手突然宣布推出高度自動化 AI 會計功能且大幅降價搶市，導致市場調查評估本專案原定收益將暴跌 45%。身為專案經理，你應優先採取什麼行動？","options":[{"key":"A","text":"保持冷靜並指示團隊加緊趕工，只要比競爭對手穩定就一定能搶回市占"},{"key":"B","text":"立即與產品負責人及專案發起人重新評估商業論證（Business Case）與預期商業價值，分析是否需轉向差異化功能或建議治理層評估終止專案"},{"key":"C","text":"直接鎖定目前所有需求，不允許任何新增功能以免預算超支"},{"key":"D","text":"隱瞞市場調查結果，避免打擊目前開發團隊的士氣"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 8（評估外部商業環境變化）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：競爭環境突變導致專案原本期望收益崩跌，屬於「商業論證（Business Case）」動搖。PM 應立即對齊 PO 與發起人重估專案可行性（轉向或及早止血終止），而非盲目繼續燒錢。"},{"num":36,"id":"Q036","badge":"","caseStudyId":null,"stemMd":"專案進入執行中期時，公司經歷高層改組，新上任的營運副總對你負責的專案抱持高度懷疑態度，認為該系統會大幅增加其轄下部門的人力作業負擔，並多次公開暗示「考慮凍結資源」。專案經理**最先**應採取哪項行動？","options":[{"key":"A","text":"更新利害關係人登記冊並重新評估該副總的權力與態度，主動安排一對一會談了解其核心痛點與期望，制定針對性的參與策略"},{"key":"B","text":"請原專案發起人用行政命令強迫營運副總提供專案所需資源"},{"key":"C","text":"在正式月報中減少揭露專案面臨的難題，以免給反對者攻擊的藉口"},{"key":"D","text":"加快工作進度，企圖在營運副總完成組織整頓前就先把系統上線"}],"requiredCount":1,"ans":["A"],"domain":"People","task":"Task 4（促成利害關係人參與）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：出現新任高權力且持反對態度的利害關係人，第一步永遠是「更新利害關係人登記冊＋主動接觸傾聽顧慮」，制定專屬參與策略。"},{"num":37,"id":"Q037","badge":"圖表判讀題","caseStudyId":null,"stemMd":"下方數據紀錄了一支敏捷團隊連續 6 個衝刺的**燃起圖（Burn-up Chart）**追蹤數值：\n\n| 衝刺週期 | 專案總範疇工作量（總故事點數） | 累積已完成工作量（故事點數） |\n| :---: | :---: | :---: |\n| Sprint 1 | 120 | 20 |\n| Sprint 2 | 120 | 42 |\n| Sprint 3 | 145 | 64 |\n| Sprint 4 | 165 | 85 |\n| Sprint 5 | 190 | 106 |\n| Sprint 6 | 215 | 128 |\n\n觀察上述趨勢，專案經理應如何解讀並向利害關係人溝通？","options":[{"key":"A","text":"團隊開發效率大幅退步，必須立即擴編開發人員以提升每日產出速率"},{"key":"B","text":"團隊交付速率其實維持極度穩定（每衝刺約 21–22 點），但因總範疇持續擴張（Scope Creep / 未對等交換的新增需求），導致目標完工日不斷延後，應立即與 PO 檢視範疇優先順序與商業價值邊界"},{"key":"C","text":"燃起圖顯示團隊即將在 Sprint 8 準時完成全部專案範疇"},{"key":"D","text":"應改用甘特圖取代燃起圖，因為燃起圖無法反映團隊人員的工時投入"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 2（範疇與狀態判讀）","approach":"Agile","approachRaw":"Agile（圖表題）","explanationMd":"- **解析**：計算各衝刺實際增量：`20 → 42(+22) → 64(+22) → 85(+21) → 106(+21) → 128(+22)`，團隊速率異常穩定！但總範疇從 120 一路膨脹至 215，這是典型的未受控「範疇蔓延（Scope Creep）」，應由 PO 介入把關價值並控管範疇邊界。"},{"num":38,"id":"Q038","badge":"","caseStudyId":null,"stemMd":"在檢視專案成本報表時，專案經理發現工作包 WBS 3.2 的實際成本（AC）遠低於當期計畫值（PV），財務主管因此稱讚該工作包「成本控管表現優異」。然而專案經理同時查閱進度報表後，發現該工作包的實獲值（EV）甚至比 AC 還低（EV < AC << PV）。專案經理應如何正確向財務主管說明現況？","options":[{"key":"A","text":"同意財務主管的看法，並計畫將省下的現金提撥為團隊年終獎金"},{"key":"B","text":"說明實際成本偏低並非因為節省成本，而是因為工作嚴重落後進度（未實際產出交付物），且實際單位產出成本其實已經超支（CPI < 1、SPI < 1）"},{"key":"C","text":"指出這只是會計認列時間差造成的假象，不需採取任何矯正措施"},{"key":"D","text":"立即要求現場承包商加倍提交發票以平衡帳面上的計畫值"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 6（規劃與管理財務 — EVM）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：經典財務誤區考題！只看 `AC < PV` 會誤以為省錢，但因為 `EV < AC << PV`，代表實際工作產出極少（進度嚴重落後 `SPI << 1`），且每一分錢換來的實獲值更低（實質成本超支 `CPI < 1`）。"},{"num":39,"id":"Q039","badge":"","caseStudyId":null,"stemMd":"一家大型製造企業耗時一年建置完成新的「智能ERP與無紙化報銷系統」（預測式），所有 IT 壓力測試與技術驗收全數通過並正式上線。然而上線三個月後，內部稽核卻發現超過一半的工廠會計人員仍在私下使用舊 Excel 表單統計後再重複輸入新系統，宣稱「新系統操作太繁瑣」。這最可能是因為專案過程中忽略了什麼？","options":[{"key":"A","text":"軟體開發階段的資料庫備份機制不夠完善"},{"key":"B","text":"在專案生命週期中有效落實「支持組織變革（Organizational Change Management）」— 包含早期使用者參與、工作流程簡化與轉型培訓輔導"},{"key":"C","text":"未將資深會計人員列為專案採購合約的共同簽署人"},{"key":"D","text":"專案結束後未及時把舊電腦內的 Excel 軟體強制移除"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 7（支持組織變革）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：預測式專案若只重視技術交付而輕忽「組織變革管理（OCM）」— 讓最終業務人員提早參與、理解痛點與簡化操作並輔以培訓，上線後必定面臨反彈與雙重作業。"},{"num":40,"id":"Q040","badge":"","caseStudyId":null,"stemMd":"在一個混合式雲端平台專案中，兩位資深架構師對於「採用單體微服務混合架構」還是「全面無伺服器架構（Serverless）」爭執長達一週，兩人在會議中互不相讓，導致後端團隊無法開工設計。身為專案經理，你應如何介入處理此技術衝突？","options":[{"key":"A","text":"直接以專案經理權限抽籤決定其中一種方案，要求立即開工"},{"key":"B","text":"將兩位架構師調離團隊，改聘第三方外部顧問直接決定架構"},{"key":"C","text":"促成一場聚焦於非功能性需求（如成本上限、維護性、團隊技能與商業目標）的客觀架構評審會，引導雙方以驗證原型或決策矩陣達成共識，必要時請技術總監／架構委員會裁決"},{"key":"D","text":"讓雙方各自用不同架構開發兩套系統，上線前再比較哪一套比較好用"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 2（管理衝突）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：技術架構衝突應回到客觀非功能性需求與商業價值做決策矩陣或驗證原型比較，若仍僵持則依治理層技術委員會裁決，避免抽籤或雙軌重複開發浪費資源。"},{"num":41,"id":"Q041","badge":"","caseStudyId":null,"stemMd":"一名從其他單位調來的資深工程師在專案第 4 個衝刺加入混合式團隊。過去兩週，他僅埋頭完成分配給自己的程式碼工單，對於產品功能為何這樣設計、客戶痛點為何毫無興趣，也不參與團隊協作討論。專案經理首先應怎麼做？","options":[{"key":"A","text":"既然他能準時交付程式碼，就讓他保持獨立作業以免影響開發速度"},{"key":"B","text":"安排新成員導入（Onboarding）會談與產品願景分享，幫助他理解專案的共同願景、商業價值及團隊合作規範，促成其真正融入團隊"},{"key":"C","text":"請 Scrum Master 在下一次檢視會要求他負責對客戶進行全場簡報"},{"key":"D","text":"將他對團隊文化不熱衷的狀況直接記錄在年度績效改善計畫（PIP）中"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 1（建立共同願景）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：新加入成員往往只把專案當成「外包工單」來做，是因為沒被導入產品共同願景與團隊文化。透過 Onboarding 分享商業價值與團隊規範，能促成真正的團隊協作與當責感。"},{"num":42,"id":"Q042","badge":"","caseStudyId":null,"stemMd":"一名專案經理接手一個剛完成規劃階段的預測式大型公共工程專案。在正式召開開工會議（Kick-off Meeting）前審查整份專案管理計畫時，他發現「品質管理計畫」要求每批混凝土皆須等待 28 天抗壓強度試驗報告合格才可推進下階段，但「時程管理計畫」卻未預留任何等待天數而直接接續施作。專案經理**首先**應該做什麼？","options":[{"key":"A","text":"按照時程管理計畫推進施工，待事後報告出爐有問題再敲除重做"},{"key":"B","text":"立即召集品質、工程與時程負責人共同檢視並修正整合專案管理計畫（Integrated Project Management Plan），消除子計畫間的基準衝突後再定案執行"},{"key":"C","text":"刪除品質管理計畫中過於嚴苛的 28 天測試條款，以符合原定時程"},{"key":"D","text":"維持兩份文件不變，等到真的被監造單位糾正時再提出變更請求"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 1（制定整合專案管理計畫）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：專案管理計畫各子計畫必須高度整合一致。開工前發現品質測試等待與時程安排矛盾，必須立即召集相關負責人共同修訂以達成基準一致性，而非帶著錯誤進場施工。"},{"num":43,"id":"Q043","badge":"","caseStudyId":null,"stemMd":"一項跨國設備製造預測式專案在初期風險規劃時，曾辨識出「主要海運轉運港發生長期勞工罷工」為低機率、高衝擊風險，並於風險登記冊擬定了應變計畫（改採區域空運替代）。如今該港口突發無預警大罷工且全面停擺。專案經理**最先**應該採取哪項行動？","options":[{"key":"A","text":"立刻針對這項未知風險向發起人申請動用管理儲備（Management Reserve）"},{"key":"B","text":"將該項目從風險登記冊正式轉為已發生議題（Issue Log），立即評估現行實際衝擊並啟動預先核准的應變計畫（Contingency Plan）及動用應急儲備"},{"key":"C","text":"召集全體利害關係人重新進行一次全專案的定性與定量風險分析（Monte Carlo 模擬）"},{"key":"D","text":"通知海外客戶由於屬不可抗力天災人禍，交期自動順延不需啟動任何方案"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 5（規劃與管理風險）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：當「已辨識的風險」真正發生時，不再是機率問題而是「已發生議題（Issue）」：立即登錄至 Issue Log，並啟動預先規劃的應變計畫（Contingency Plan）及申請動用對應的應急儲備（非管理儲備）。"},{"num":44,"id":"Q044","badge":"複選題 — 請選出三項","caseStudyId":null,"stemMd":"某跨國敏捷專案的遠端業務利害關係人近期參與度大幅滑落，經常缺席檢視會議，導致產品交付後屢次面臨期望落差。專案經理可採行哪**三項**作法以有效提升其參與度並對齊期望？（Choose three.）","options":[{"key":"A","text":"調整會議時段或採用短時高效結構化展示，聚焦於他們最在意的商業成果與關鍵決策點"},{"key":"B","text":"將複雜的技術看板指標轉換為淺顯易懂的商業價值儀表板與產品原型操作體驗"},{"key":"C","text":"停止邀請業務代表參加檢視會，改在專案結束時寄送一份最終驗收同意書請其簽名"},{"key":"D","text":"主動了解該利害關係人近期業務壓力與偏好溝通管道，動態調整利害關係人參與策略"},{"key":"E","text":"透過專案發起人對未出席會議的業務主管開立內部跨部門罰單"}],"requiredCount":3,"ans":["A","B","D"],"domain":"People","task":"Task 4 & 5（促成與對齊利害關係人參與）","approach":"Agile","approachRaw":"Agile（複選 3 項）","explanationMd":"- **解析**：提升遠端利害關係人參與度應從「對方視角」優化：調整時間與結構聚焦商業成果（**A**）、轉譯為易懂的價值報表與原型體驗（**B**）、了解難處與偏好管道動態調整參與計畫（**D**）。C 與 E 皆只會惡化孤立與對立。"},{"num":45,"id":"Q045","badge":"","caseStudyId":null,"stemMd":"在一個「軟體＋硬體」混合式智慧家電研發專案中，硬體採購與模具開發預算完全鎖定，但韌體與手機 App 軟體採敏捷迭代開發，且產品負責人（PO）常依市場趨勢動態調整待辦清單順序。財務長擔心最後會超出整體開發預算，專案經理應如何建立財務控管與追蹤機制？","options":[{"key":"A","text":"要求軟體團隊停止使用敏捷開發，全面改寫成固定不變的瀑布式規格才准動支經費"},{"key":"B","text":"結合預測式的硬體資本基準控管與敏捷式的固定團隊營運燃燒率（Burn Rate）／預算上限，以每次迭代交付之商業價值對比累計成本（如敏捷 EVM）定期向財務長匯報"},{"key":"C","text":"請財務長完全信任敏捷精神，專案結束前不需要對外報告任何階段預算使用情形"},{"key":"D","text":"把所有軟體預算全數轉為管理儲備，由專案經理口頭核准每日支出"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 6（規劃與管理財務）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：混合專案財務管理需「分層治理」：硬體採用固定資本基準控管；軟體敏捷端則控制團隊固定燃燒率與預算上限，並將交付商業價值對照累計花費（如敏捷 EVM）透明呈報財務長。"},{"num":46,"id":"Q046","badge":"","caseStudyId":null,"stemMd":"一支正在執行為期兩週衝刺的敏捷團隊，所有成員工作量皆已飽和。在衝刺進行到第 6 天時，公司行銷副總直接找到團隊首席工程師，要求立即插單開發一個為期 3 天的促銷活動頁面，以趕上週末社群推播。身為專案經理（或團隊引導者），你應如何處置？","options":[{"key":"A","text":"協助工程師優先趕工做完這個行銷頁面，因為行銷副總是公司高層主管"},{"key":"B","text":"引導行銷副總與產品負責人（PO）溝通，由 PO 評估該需求的商業價值與緊迫性；若屬極高價值且必須立即處理，可考慮按團隊協議置換既有任務或由 PO 評估是否提前終止並重啟衝刺，避免直接打亂團隊自組織與承諾"},{"key":"C","text":"告訴行銷副總敏捷流程規定衝刺期間任何人都絕對不能提出新需求，請他三個月後再來"},{"key":"D","text":"同意開發該頁面，但私下要求工程師這三天每日加班 4 小時來吸收這項額外工時"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 3（管理與控制變更）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：敏捷不代表「誰權力大就能隨時插隊」。所有新需求都應經由單一窗口 PO 評估商業價值，只有在等值置換或不破壞承諾前提（甚至必要時提前重啟衝刺）下才可納入，保護團隊運作紀律。"},{"num":47,"id":"Q047","badge":"","caseStudyId":null,"stemMd":"某企業人資系統轉型專案（混合式）導入 AI 演算法預測「高潛力人才晉升與離職風險」。在模型測試階段，專案團隊發現由於過去十年的歷史人事數據存在隱性性別與年齡結構失衡，導致 AI 模型對特定族群給出偏低評分。專案經理應優先採取哪項行動？","options":[{"key":"A","text":"忽略該偏差，因為 AI 模型是忠實根據公司真實歷史數據計算出來的客觀結果"},{"key":"B","text":"暫停將該模型推向正式營運，將倫理偏見與合規風險記錄於風險／議題登記冊，並協同法務、人資與資料科學團隊進行資料去偏（Debiasing）、調整演算法公平性指標與建立人類最終審核機制"},{"key":"C","text":"在系統介面加上免責警語「本結果僅供參考」，隨即依原定時程正式上線"},{"key":"D","text":"刪除所有測試數據報告，以免引發內部員工對人資部門的抗議"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 2（合規與倫理 — AI 治理）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：AI 模型呈現歷史數據偏見屬重大合規、歧視與企業倫理風險！PM 絕不可藉口「數據忠實反映歷史」而照常上線或加免責條款了事，必須暫停上線、記錄風險並聯合專業團隊進行去偏與建立人類審查把關。"},{"num":48,"id":"Q048","badge":"","caseStudyId":null,"stemMd":"為了搶在競爭對手前發表產品，一支敏捷團隊已連續四個衝刺大幅加班趕工。專案經理觀察到團隊速率（Velocity）開始劇烈上下震盪、每日站會氣氛緊繃，且程式碼迴歸錯誤率翻倍。專案經理優先應採取哪項領導行動？","options":[{"key":"A","text":"引入外部監工人員每天記錄每位工程師的實際敲鍵盤時間，維持高壓產出"},{"key":"B","text":"協助團隊與產品負責人重新校準現實的衝刺容量，恢復永續步調（Sustainable Pace），保護團隊避免過度倦怠並重拾品質紀律"},{"key":"C","text":"再多增加一倍的臨時外包人員加入現有團隊，試圖靠人海戰術維持高產能"},{"key":"D","text":"取消接下來三次的衝刺回顧會議，讓開發人員多出時間休息與寫程式"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 3（領導專案團隊）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：長期加班會摧毀敏捷核心原則「永續步調（Sustainable Pace）」，導致速率失真與品質崩盤。PM 應協助團隊與 PO 校準合理容量、保護團隊休養重整，而非繼續加壓或加人（布魯克斯法則：對延遲的軟體專案加人只會更慢）。"},{"num":49,"id":"Q049","badge":"","caseStudyId":null,"stemMd":"在建立大型工業廠區建設專案（預測式）的工作分解結構（WBS）時，團隊將系統測試與主設備採購皆詳細拆分至工作包層級，卻在交付後期才發現合約明訂須交付的「多國語言操作手冊與維運訓練影音」完全沒有出現在 WBS 任何分支中。專案經理應如何避免此類範疇遺漏並處理現況？","options":[{"key":"A","text":"由於已超過規劃期，告知客戶操作手冊不在專案團隊認知的 WBS 內，需另行報價"},{"key":"B","text":"在規劃初期應確保「100% 原則（100% Rule）」覆蓋所有合約與範疇說明書交付物；針對目前的遺漏，應立即評估成本與時程影響，透過正式變更控制程序將該交付物補納入範疇基準與 WBS 中"},{"key":"C","text":"請現有工程師利用下班時間簡單整理幾頁投影片充當操作手冊交差"},{"key":"D","text":"將該問題移交給結案階段的經驗學習會議討論，不在本次執行期補齊"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 2（制定與管理專案範疇）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：WBS 製作須嚴格遵循「100% 原則」，涵蓋所有合約內專案與產品交付物。發現合約交付物遺漏時，不可推卸責任或敷衍，應進行影響評估並走正式變更控制補納入範疇基準。"},{"num":50,"id":"Q050","badge":"","caseStudyId":null,"stemMd":"在一個混合式醫療設備系統專案中，團隊僅有一位熟悉舊型硬體通訊協定（RS-232 驅動介面）的資深工程師。本週該工程師因突發家庭緊急事件請假兩週，導致看板上「整合驗證」欄位堆積了五張關鍵使用者故事卡無法推進。專案經理**短期內與長期上**最應採取哪種處置？","options":[{"key":"A","text":"讓團隊其他成員先暫停開發所有新功能，全部改去休假等待該工程師歸來"},{"key":"B","text":"短期內評估跨團隊借調支援或調整待辦清單順序優先開發非相依項目以移除障礙；長期則透過結對開發（Pairing）、交叉培訓（Cross-training）與技術文件化培養 T 型人才，消除單點知識故障風險"},{"key":"C","text":"立刻將該名工程師開除並外包給第三方系統廠商重新開發整套協定"},{"key":"D","text":"要求該名工程師在休假期間每天晚上遠端連線替團隊完成驗證"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 4（規劃與管理資源）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：面對關鍵人員休假造成的單點故障，短期應透過調度支援與優先序調整維持流動；長期則必須藉交叉培訓、結對與文件化培養「T 型人才（多能工）」提升團隊韌性。\n\n### 【考段二】Q051–Q070 詳解"},{"num":51,"id":"Q051","badge":"","caseStudyId":null,"stemMd":"在混合式電商平台改版專案中，每個衝刺完成的功能皆經由產品負責人（PO）依「完成定義（DoD）」驗收通過。但在季末聯合操作驗證時，區域營運經理卻表示不滿，認為系統介面不符合門市人員實際退換貨作業習慣。專案經理**首先**應該做什麼？","options":[{"key":"A","text":"向區域營運經理出示 PO 的歷次書面驗收紀錄，說明開發團隊已完全履行責任"},{"key":"B","text":"主動與區域營運經理及 PO 召開共同檢視會議，釐清期望落差的原因、審視利害關係人參與清單是否漏失營運第一線代表，並將必要調整排入產品待辦清單重新評估優先級"},{"key":"C","text":"立刻責怪產品負責人未能代表全體業務單位，要求更換產品負責人"},{"key":"D","text":"指示工程團隊免費加班修改介面以安撫區域營運經理"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 6（管理利害關係人期望）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：即使已經過 PO 簽核，一線營運利害關係人不滿仍必須正面處理。應共同檢視期望落差、補全利害關係人參與對象，並將合理調整依價值排入後續待辦清單，而非拿驗收紀錄推卸責任（A）或無條件免費加班修改（D）。"},{"num":52,"id":"Q052","badge":"圖表與網路圖計算題","caseStudyId":null,"stemMd":"某智慧園區基礎建設專案（預測式）部分關鍵施工活動的工期與邏輯依賴關係（皆為結束到開始 FS）如下表所示：\n\n| 活動代號 | 緊前活動（Predecessor） | 預估工期（天） |\n| :---: | :---: | :---: |\n| A | 無（Start） | 4 |\n| B | A | 6 |\n| C | A | 5 |\n| D | B | 7 |\n| E | C | 4 |\n| F | D, E | 3 |\n\n請問本專案的**要徑總工期**為何？且**活動 E 的總浮動時間（Total Float）**為多少天？","options":[{"key":"A","text":"要徑總工期 16 天；活動 E 總浮動時間為 0 天"},{"key":"B","text":"要徑總工期 20 天；活動 E 總浮動時間為 4 天"},{"key":"C","text":"要徑總工期 20 天；活動 E 總浮動時間為 0 天"},{"key":"D","text":"要徑總工期 24 天；活動 E 總浮動時間為 5 天"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 8（規劃與管理時程 — 要徑法 CPM）","approach":"Predictive","approachRaw":"Predictive（計算題）","explanationMd":"- **解析**：  \n  - 路徑一：`A(4) → B(6) → D(7) → F(3)` = `4 + 6 + 7 + 3 = 20 天`（**要徑 Critical Path**，總浮動時間為 0）。  \n  - 路徑二：`A(4) → C(5) → E(4) → F(3)` = `4 + 5 + 4 + 3 = 16 天`。  \n  - 活動 E 所在非要徑路徑與要徑差額為 `20 - 16 = 4 天`（正推 E 的 ES=9、EF=13；反推 F 的 LS=17，故 E 的 LF=17、LS=13，總浮動時間 = `17 - 13 = 4 天`）。故選 **B**。"},{"num":53,"id":"Q053","badge":"","caseStudyId":null,"stemMd":"某金控集團同時推進五項跨年度數位與法遵專案（預測式），但資源與資本預算皆高度受限。執行委員會近期抱怨各專案提交的進度報告格式混亂、風險評估標準不一，導致高層無法比較各專案的策略價值並決定投資優先權。專案管理辦公室（PMO）應優先協助建立哪項治理機制？","options":[{"key":"A","text":"要求各專案經理每天將所有工作明細寫成統一格式的長篇文字日報"},{"key":"B","text":"建立標準化的專案治理框架（Governance Framework），統一定義商業價值評估指標、階段關卡（Stage-Gate）審查標準、風險門檻及一致性的執行儀表板報告"},{"key":"C","text":"強制五個專案全數改用相同的小型敏捷軟體工具管理工程作業"},{"key":"D","text":"由 PMO 直接接管所有專案的技術細節設計決策權"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 1（定義與建立專案治理）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：多專案共用資源卻無法橫向比較優先順序，屬於專案組合與專案治理失序。PMO 應建立一致的商業價值指標、Stage-Gate 審查門檻與標準儀表板，而非強迫統一切換工具或直接搶奪技術設計權。"},{"num":54,"id":"Q054","badge":"","caseStudyId":null,"stemMd":"在混合式專案執行期間，企業高層習慣每月檢閱包含里程碑達成率與預算燃燒狀況的簡明彙總報告；然而開發團隊高度推崇即時更新的數位敏捷看板（Kanban Board），不願浪費時間整理傳統文書報表。專案經理應如何規劃管理溝通？","options":[{"key":"A","text":"要求高層主管自己學會登入工程師的看板系統查詢每日卡片移動狀況"},{"key":"B","text":"強迫開發團隊每週五暫停開發半天，撰寫詳細的傳統文字週報呈報高層"},{"key":"C","text":"調整溝通管理計畫，從看板與工具自動彙整關鍵指標轉化為高層需要的視覺化摘要儀表板，既滿足治理層資訊需求又維持團隊工作節奏"},{"key":"D","text":"取消對高層主管的月報，只在產品正式上市當天通知結果"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 8（規劃與管理溝通）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：良好溝通計畫需「因對象制宜（Tailor Communication）」：運用工具自動轉化看板指標為高層看得懂的視覺化摘要儀表板，既滿足治理要求又不給團隊製造無謂行政文書。"},{"num":55,"id":"Q055","badge":"","caseStudyId":null,"stemMd":"一項智慧消費性電子產品研發專案（混合式）目前成本績效指數顯示預算已小幅超支 5%。此時永續設計組提議將產品外包裝與內部緩衝材改為「可回收單一材質模組化結構」：此變更將使單次初期開發開模費用增加 $\\$20,000$，但量產後每台包材減碳 45%、每年可節省 $\\$85,000$ 逆向物流與歐盟環保規費，並有助打入歐洲大型通路。專案經理最專業的建議為何？","options":[{"key":"A","text":"嚴正拒絕該提議，因為現行成本已超支 5%，任何增加初期成本的變更都不應考量"},{"key":"B","text":"將該方案包裝為整合商業價值與永續效益評估（包含全生命週期投資報酬與合規優勢），提交給變更控制委員會（CCB）與發起人審核裁決"},{"key":"C","text":"要求團隊先私下調整模具設計，事後再向發起人補報費用"},{"key":"D","text":"在風險登記冊記上一筆低風險觀察項後將方案擱置至下一代產品"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 3（協助確保價值導向交付 — 全生命週期永續價值）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：不可因專案目前超支 5% 就一味拒絕有益於長期商業價值的變更。將「初期多花 $\\$20,000$ 換取每年節省 $\\$85,000$ 並取得歐盟永續通路資格」打包為完整的全生命週期商業論證變更，提報 CCB 與發起人做出最優商業決策，最符合 PMBOK 第八版精神。"},{"num":56,"id":"Q056","badge":"","caseStudyId":null,"stemMd":"在一個大型多團隊敏捷專案中，團隊 A 與團隊 B 連續兩個衝刺都因互相等待測試環境的網路權限設定與跨團隊資料庫介面整合而停擺，且兩個團隊的 Scrum Master 私下各自催促 IT 基礎架構組皆未獲回應。身為專案經理，你在此跨團隊障礙中**最優先**應扮演什麼角色？","options":[{"key":"A","text":"讓團隊 A 與團隊 B 在各自的回顧會議上自行想辦法繞過測試環境"},{"key":"B","text":"在跨團隊協調會議（如 Scrum of Scrums）整合跨團隊共同障礙清單，主動升級協調 IT 基礎架構部門主管，建立共用自動化環境配置機制以移除系統性阻礙"},{"key":"C","text":"要求兩個團隊各自重新招聘自己的專職系統管理員，避免依賴 IT 部門"},{"key":"D","text":"將兩組人的辦公桌搬到同一層樓並要求每日加班開會對齊"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 4（移除障礙與管理議題）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：面對跨團隊、跨職能部門的共同系統性瓶頸，Scrum Master 或專案經理應匯總跨團隊障礙清單並主動升級至跨部門主管層解決，建立共用環境與自動化流程，而非叫開發團隊自行繞過或盲目添人。"},{"num":57,"id":"Q057","badge":"","caseStudyId":null,"stemMd":"某跨國製造業在德國總部完成「自動化倉儲預測系統」（預測式）的開發與建置，接下來必須正式移交給馬來西亞新廠區的在地維運團隊接手日常營運與系統調校。為確保知識有效轉移並大幅降低移交後的故障率，專案經理應優先採取哪項作法？","options":[{"key":"A","text":"將超過五百頁的德文與英文技術規格書翻譯成簡報後寄給馬來西亞團隊閱讀"},{"key":"B","text":"規劃並執行結構化的知識轉移計畫，安排跨國影子實習（Job Shadowing）、實機演練工作坊、標準作業程序（SOP）雙向確認以及上線初期的共同陪跑支援（Hypercare）"},{"key":"C","text":"在系統上線當天舉辦盛大視訊剪綵典禮後，立即解散德國開發團隊"},{"key":"D","text":"與德國系統供應商另簽三年期高價全包維運合約，短期內完全不讓馬來西亞團隊碰觸系統"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 7（協助確保知識轉移）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：跨國維運移交成敗取決於系統化知識轉移：影子實習（Job Shadowing）、實操演練與上線初期陪跑（Hypercare）能把複雜系統的例外處理經驗實質轉交給現地團隊。"},{"num":58,"id":"Q058","badge":"","caseStudyId":null,"stemMd":"在一項採取**固定總價契約（FFP）**的企業大樓弱電系統建置專案（預測式）中，買方業務主管在施工期間透過變更控制委員會核准了三次大規模設計規格變更。施工結束前，承包商針對這三次變更引發的待機與重工提交了一筆高額書面索賠（Claims），但買方採購主管認為「合約是固定總價，不應多付任何錢」。專案經理應該如何處理這項採購索賠？","options":[{"key":"A","text":"拒絕審查索賠文件，直接依據 FFP 名義扣留承包商最後一期工程尾款"},{"key":"B","text":"依據合約條款、核准之變更紀錄與雙方書面往復文件客觀核實索賠金額的合理性，先透過直接談判（Negotiation）尋求共識；若談判破局再依合約約定進入調解或仲裁等替代爭議解決機制（ADR）"},{"key":"C","text":"無條件全額支付承包商索賠金額，以維繫良好的長期合作關係"},{"key":"D","text":"立即向法院提起違約訴訟，將該承包商列入黑名單"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 5（規劃與管理採購 — 索賠管理）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：即便是固定總價（FFP）契約，只要買方核准了變更範圍，賣方有權就衍生影響提出合理索賠。標準採購管理程序為：客觀核對合約與變更證據 → **優先直接談判（Negotiation）** → 談判不成再循調解／仲裁等 **ADR** 途徑解決。"},{"num":59,"id":"Q059","badge":"複選題 — 請選出兩項","caseStudyId":null,"stemMd":"組織正協助一支原本習慣命令控制管理的開發團隊轉型為「高賦權自組織團隊」。專案經理在觀察團隊是否真正展現賦權文化（Empowered Culture）與成熟度時，最應該關注哪**兩項**正向行為指標？（Choose two.）","options":[{"key":"A","text":"團隊成員每天早上皆等候專案經理分配詳細工作單並照表操課"},{"key":"B","text":"團隊主動在內部協調任務分工、自我檢視瓶頸並快速協助卡關同儕推進工作"},{"key":"C","text":"當專案面臨錯誤或系統缺陷時，成員願意公開透明討論根因並提出改進實驗，而非互相推諉掩飾"},{"key":"D","text":"專案經理必須參與每一次小型技術設計會議以核准所有程式碼合併"},{"key":"E","text":"團隊成員為了追求個人高故事點數而拒絕協助他人進行測試與審查"}],"requiredCount":2,"ans":["B","C"],"domain":"People","task":"Task 3（領導專案團隊 — 賦權文化）","approach":"Agile","approachRaw":"Agile（複選 2 項）","explanationMd":"- **解析**：真正「高賦權自組織團隊」的標誌在於主動自我協調補位（**B**）以及在高度心理安全感下公開檢討系統根因而非互相推諉（**C**）。A、D 仍停留在指令控制依賴；E 破壞團隊集體當責。"},{"num":60,"id":"Q060","badge":"","caseStudyId":null,"stemMd":"某企業正進行一項為期十個月的基礎網路安全改造專案（預測式）。在第 5 個月底進行專案狀態評估時，實獲值計算結果為：**進度績效指數（SPI）= 0.85，成本績效指數（CPI）= 1.05**。下列哪一項解讀與專案經理後續採取的行動最為正確？","options":[{"key":"A","text":"專案進度嚴重落後但成本低於預算；應檢查要徑活動延誤原因，在可行範圍內考慮運用部分成本節餘對要徑活動進行趕工（Crashing）或快速跟進以追回進度"},{"key":"B","text":"專案進度超前且成本超支；應立即削減剩餘工作範疇以壓低支出"},{"key":"C","text":"專案進度與成本皆完全符合基準，僅需維持現狀無需任何調整"},{"key":"D","text":"專案進度落後且成本嚴重超支；應立刻向發起人申請動用管理儲備"}],"requiredCount":1,"ans":["A"],"domain":"Process","task":"Task 9（評估專案狀態 — EVM）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：`SPI = 0.85 < 1` 代表進度落後（僅完成計畫進度的 85%）；`CPI = 1.05 > 1` 代表成本表現良好（實際花費低於實獲價值）。利用目前成本節餘，針對要徑活動進行趕工或評估快速跟進以追回進度，是最精準的矯正行動。"},{"num":61,"id":"Q061","badge":"","caseStudyId":null,"stemMd":"在一項混合式金融科技平台開發中，某名工程師因疏忽將未完整測試的設定檔部署至預備環境，導致自動化整合測試中斷半天。問題修復後，幾名資深成員在群組中開始互相指責是誰沒把關，部分資淺成員因此顯得緊張並開始隱瞞自己模組中的小異常。專案經理應優先採取什麼行動？","options":[{"key":"A","text":"處分該名誤部署設定檔的工程師並公告全團隊警示，以防未來再度疏忽"},{"key":"B","text":"主持一場「不指責事後檢討（Blameless Post-Mortem）」，公開強調問題出在系統防護流程而非個人，重新建立團隊心理安全感並共同改善自動化檢核機制"},{"key":"C","text":"取消跨部門測試群組，改由專案經理單獨私下接收所有錯誤回報"},{"key":"D","text":"規定未來只有團隊內最資深的兩位工程師有權限執行部署操作"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 3（領導專案團隊 — 心理安全感與建立賦權文化）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：成員因為害怕指責而開始隱瞞小異常，代表心理安全感已被摧毀。主持「不指責事後檢討（Blameless Post-Mortem）」，聚焦修復系統流程防呆而非追究個人過失，是重建透明與品質文化的關鍵。"},{"num":62,"id":"Q062","badge":"","caseStudyId":null,"stemMd":"某企業採用矩陣式組織架構執行一項重要的混合式產品專案。軟體測試工程師小陳同時向專案經理與品保職能部門經理匯報。近來職能部門經理頻繁指派小陳去支援其他非本專案的緊急維護任務，導致本專案衝刺測試進度受阻，專案經理與職能經理對此產生激烈資源衝突。專案經理**首先**應怎麼做？","options":[{"key":"A","text":"直接向小陳下達命令，要求他完全忽略職能經理交辦的任務"},{"key":"B","text":"向人力資源部門投訴該職能經理干擾專案正常運作"},{"key":"C","text":"主動與職能經理進行建設性對話，重新對齊專案資源管理計畫與優先順序協議，共同協調可行工時分配或替代支援資源；若無法達成共識再依治理路徑升級協調"},{"key":"D","text":"在專案系統將小陳標記為「不可靠資源」，並自行對外聘請臨時工讀生"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 2（管理衝突）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：矩陣組織中資源搶人衝突極為常見。PM 應優先與職能經理直接建設性溝通、對齊組織優先順序協議並尋找雙贏資源方案，談不攏才依治理路徑升級，絕不可要求成員無視職能主管命令（A）。"},{"num":63,"id":"Q063","badge":"","caseStudyId":null,"stemMd":"在一項精密零件製造專案（預測式）的品質控制階段，品質工程師檢視產品尺寸管制圖（Control Chart）時，發現所有抽樣數據點全部落在管制上限（UCL）與管制下限（LCL）之內，並未超標；但最新連續 **7 個數據點** 全部落在中心平均值線的上方。專案經理應採取什麼行動？","options":[{"key":"A","text":"由於沒有任何一個點超出管制上下限，製程完全正常，無需採取任何干預措施"},{"key":"B","text":"依據品質統計管制中的「七點法則（Rule of Seven）」，這代表製程已出現非隨機性變異或系統性偏移趨勢，應立即指派團隊調查設備校準或原料異常原因"},{"key":"C","text":"立刻宣布本批次產品全數報廢重工，以免交付給客戶後產生瑕疵"},{"key":"D","text":"調整管制上下限寬度，使這 7 個點看起來更接近圖表中央"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 7（規劃與優化品質 — 管制圖與七點法則）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：品質管制圖的經典考點！雖然點位未超出 UCL/LCL，但連續 7 個點落在平均值同一側即觸發**「七點法則（Rule of Seven）」**，代表製程失去隨機性、已出現異常趨勢，必須立刻調查原因以免後續產出不良品。"},{"num":64,"id":"Q064","badge":"配對題","caseStudyId":null,"stemMd":"在規劃專案採購管理策略時，專案經理須依據範疇明確度與風險承擔偏好選擇最適合的契約類型。請將左側「採購情境（1–4）」與右側「最適合的契約類型（A–D）」進行正確配對：\n\n**左側採購情境：**  \n1. 專案工作範疇極度明確、技術成熟，買方希望將成本超支風險最大程度轉移給賣方  \n2. 專案屬高度創新的尖端技術研發，前期範疇完全無法準確預估，需立即啟動工作並由買方承擔實際成本並依績效給予獎勵費用  \n3. 專案需要快速引進外部專業顧問支援短期作業，工作總量尚未確定，雙方約定固定時薪加上實際耗材費  \n4. 專案範疇大體明確但金額龐大，買方願意在目標成本之上設定最高價格上限（Ceiling Price），若賣方有效節省成本則雙方按比例分享節餘  \n\n**右側契約類型：**  \nA. 固定總價激勵費用契約（Fixed-Price Incentive Fee, FPIF）  \nB. 成本加激勵費用契約（Cost Plus Incentive Fee, CPIF）  \nC. 固定總價契約（Firm-Fixed-Price, FFP）  \nD. 工時與材料契約（Time and Materials, T&M）  \n\n下列哪一組配對完全正確？","options":[{"key":"A","text":"1-C、2-B、3-D、4-A"},{"key":"B","text":"1-A、2-B、3-D、4-C"},{"key":"C","text":"1-C、2-D、3-B、4-A"},{"key":"D","text":"1-D、2-C、3-A、4-B"}],"requiredCount":1,"ans":["A"],"domain":"Process","task":"Task 5（規劃與管理採購 — 契約類型）","approach":"Predictive","approachRaw":"Predictive（配對題）","explanationMd":"- **解析**：  \n  - 1. 範疇明確、成本風險全轉賣方 → 固定總價契約 **FFP (C)**  \n  - 2. 範疇不明、尖端研發由買方實報實銷並加激勵費 → 成本加激勵費用 **CPIF (B)**  \n  - 3. 短期顧問、固定單價時薪加材料費 → 工時與材料 **T&M (D)**  \n  - 4. 明確但龐大、設最高上限並按比例分享節餘 → 固定總價激勵費用 **FPIF (A)**  \n  正確組合為 `1-C、2-B、3-D、4-A`（選項 **A**）。"},{"num":65,"id":"Q065","badge":"","caseStudyId":null,"stemMd":"在醫療裝置軟體升級專案（敏捷式）中，外部法規合規顧問堅持「所有系統模組必須完成 100% 靜態驗證與紙本簽核後才可開始使用者試點」，而內部研發團隊則希望「每兩週就讓試點診所試用最新功能以快速驗證易用性」，雙方期望嚴重衝突。專案經理應如何對齊兩方期望？","options":[{"key":"A","text":"聽從內部研發團隊建議，先上線測試再說，法規簽核等最後再一次補辦"},{"key":"B","text":"聽從外部顧問建議，改回全面瀑布式開發，取消所有兩週一次的試點展示"},{"key":"C","text":"召開共同工作坊，協助顧問與團隊界定「沙盒模擬環境」或「非臨床低風險測試範圍」的可迭代驗證邊界，並把合規門檻直接內建進完成定義（DoD）中，兼顧法規安全與快速反饋"},{"key":"D","text":"將外部顧問的合約提前終止，改聘立場較支持敏捷開發的另一位顧問"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 5（對齊利害關係人期望）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：合規安全與敏捷快速反饋並非零和遊戲。PM 透過共同工作坊劃出安全沙盒驗證範圍，並把法規要求寫進完成定義（DoD），即可同時滿足合規專家與敏捷團隊。"},{"num":66,"id":"Q066","badge":"","caseStudyId":null,"stemMd":"某軟體專案團隊的工程師提議直接採用網路上極受歡迎的免費開源 AI 程式碼生成外掛工具，宣稱能讓開發效率提升 35%。但在風險審查時，資安工程師指出該工具會將貼上的企業原始碼片段回傳至外部雲端伺服器用於再訓練，且生成程式碼可能帶有未授權的開源版權污染。專案經理應優先如何評估與處理此風險？","options":[{"key":"A","text":"為了維持 35% 的開發效率提升，讓工程師自行決定是否使用，只要求口頭注意即可"},{"key":"B","text":"立即將相關智慧財產權侵權、營業秘密外洩與企業 AI 治理合規風險登錄至風險登記冊，評估風險嚴重性並配合資安／法務審查；在未獲組織合規批准或部署私有受控版本前，禁止將企業機密程式碼輸入該外部工具"},{"key":"C","text":"完全禁止團隊今後討論任何自動化效率工具，維持純手工撰寫"},{"key":"D","text":"告訴團隊可以將程式碼變數名稱改掉後再貼給該 AI 工具使用"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 5（規劃與管理風險 — AI 工具外洩與智財風險）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：使用未經企業授權的公開 AI 工具可能造成原始碼外洩及開源版權污染。正確作法是記錄風險、對齊資安法務審查，在建立受控私有或企業授權方案前禁止輸入機密程式碼，而非擅自放行或教工程師改變數名稱投機繞過（D 嚴重不合規）。"},{"num":67,"id":"Q067","badge":"","caseStudyId":null,"stemMd":"一位對專案預算擁有極大影響力的高階副總裁，習慣在衝刺進行中途直接走進研發團隊辦公室，要求某位工程師「順便幫他做一份下週董事會要用的酷炫動態圖表展示」，多次打斷團隊原本承諾的衝刺目標。身為專案經理，你應如何妥善應對？","options":[{"key":"A","text":"指示團隊直接拒絕該副總裁並鎖上辦公室門禁"},{"key":"B","text":"私下禮貌地與該副總裁會面，肯定其對專案成果的重視與董事會曝光價值，同時說明隨意插單對交付節奏的衝擊；協助將其臨時展示需求導向正式窗口（產品負責人）進行快速優先排程或設定專屬緩衝機制"},{"key":"C","text":"每次副總裁進來要求時，就順便從現有衝刺中悄悄移除兩個不重要的功能，不去驚動產品負責人"},{"key":"D","text":"請人力資源部發函告誡副總裁不得踏入研發辦公室"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 4（促成利害關係人參與）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：保護團隊免受不當干擾的同時，不能得罪高權力贊助人。禮貌溝通干擾衝擊並將其需求引入正常 PO 優先序管理（或建立明確緩衝流程），才是高情商的利害關係人管理。"},{"num":68,"id":"Q068","badge":"圖表判讀題 — 累積流量圖 CFD","caseStudyId":null,"stemMd":"下表整理自某敏捷團隊連續 6 週的**累積流量圖（Cumulative Flow Diagram, CFD）**各狀態卡片數量分佈：\n\n| 週次 | 待辦（To Do） | 開發中（In Progress） | 測試與品保（Testing / QA） | 已完成（Done） |\n| :---: | :---: | :---: | :---: | :---: |\n| 第 1 週 | 30 | 5 | 3 | 2 |\n| 第 2 週 | 25 | 6 | 5 | 4 |\n| 第 3 週 | 20 | 6 | 9 | 5 |\n| 第 4 週 | 14 | 6 | 14 | 6 |\n| 第 5 週 | 8 | 6 | 19 | 7 |\n| 第 6 週 | 3 | 6 | 23 | 8 |\n\n根據上述累積流量趨勢，專案經理最正確的診斷與改善行動為何？","options":[{"key":"A","text":"開發人員產出速度太慢，應要求開發人員從待辦區領取更多任務以加快進度"},{"key":"B","text":"「測試與品保（Testing / QA）」階段已形成嚴重瓶頸（色帶不斷膨脹而 Done 增速停滯），應立即透過限制在製品數量（WIP Limit）、群湧協作（Swarming）協助清除 QA 積壓並強化自動化測試，暫停拉取新任務"},{"key":"C","text":"整體流速非常健康，第 7 週就能將剩餘 3 張待辦卡全部交付結案"},{"key":"D","text":"應直接刪除 Testing / QA 欄位，讓開發完成的卡片直接進入 Done 以縮短前置時間"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 9（評估專案狀態 — 累積流量圖 CFD）","approach":"Agile","approachRaw":"Agile（圖表題）","explanationMd":"- **解析**：從第 1 週到第 6 週，「待辦」從 30 降到 3、「開發中」穩定在 5–6，但「測試與品保（Testing / QA）」從 3 一路爆增至 23，且「已完成」僅緩慢增加至 8。這明確顯示 **Testing/QA 已成為嚴重瓶頸**！在看板實踐中，必須限制在製品（WIP Limit）、暫停再領新任務並發動群湧協作（Swarming）優先消化測試積壓。"},{"num":69,"id":"Q069","badge":"","caseStudyId":null,"stemMd":"某大型公用事業公司推動「無紙化全數位工單與行動簽核系統」專案（預測式）。技術測試一切順利且已於兩週前正式上線，但專案經理稽核後發現，各地區服務所仍高達 60% 的資深現場技術員私下印出紙本工單填寫後再請內勤補登，表示「平板操作不順手、怕按錯資料不見」。專案經理應透過哪種方式推動組織變革以確保預期效益實現？","options":[{"key":"A","text":"直接拔除各服務所的印表機與斷掉紙本採購預算，強制要求明天起全面無紙化"},{"key":"B","text":"強化組織變革管理（OCM）行動，在各區指派熟悉實務的「變革大使／種子教師」提供手把手現場伴隨輔導、製作極簡圖文快查卡並針對平板離線防呆機制進行快速微調，同時收集使用障礙回饋"},{"key":"C","text":"在公司公告欄公布未達 100% 數位使用率的服務所名單並扣減績效獎金"},{"key":"D","text":"既然數據最終都有被內勤輸入系統，就認定專案已 100% 成功並直接辦理結案"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 7（支持組織變革）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：面對基層現場技術員的操作恐懼與慣性反彈，拔印表機或扣獎金（A、C）只會引發更大反抗或造假。運用 ADKAR 等變革管理思維，透過種子教師（Change Champions）伴隨輔導、簡化操作輔助與快速優化痛點，才能建立能力並鞏固轉型效益。"},{"num":70,"id":"Q070","badge":"","caseStudyId":null,"stemMd":"一支敏捷軟體產品專案已按商業契約完成所有規劃的功能釋出（Releases），系統穩定運作並順利移交給維運部門。然而專案經理檢視商業論證（Business Case）時，發現預期目標「新註冊用戶 30 天留存率提升 15%」在上線一個月後僅達 6%。在執行專案結案（Closing）階段時，專案經理應該採取什麼行動？","options":[{"key":"A","text":"由於功能已完成且移交維運，完全不理會留存率目標，直接刪除商業論證相關紀錄"},{"key":"B","text":"拒絕結案並要求研發團隊無限期免費維護，直到留存率達到 15% 為止"},{"key":"C","text":"完成正式行政與知識結案程序（包含歸檔經驗學習），同時在結案報告中如實揭露目前效益實現落差、分析潛在業務或產品轉型建議並正式移交予營運／產品管理部門持續追蹤與優化"},{"key":"D","text":"修改原定專案商業論證目標數字，將 15% 下修為 5% 以美化結案報告"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 10（管理專案結案）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：產品專案結案與長尾商業效益追蹤常分屬不同階段。當契約交付物皆已驗收移交，但商業指標尚未達標時，PM 應誠實完成結案歸檔並將效益差距與優化建議正式移交營運／產品團隊持續追縱（C），絕不可竄改目標數據（D）或無限卡住專案不結案（B）。"},{"num":71,"id":"Q071","badge":"","caseStudyId":null,"stemMd":"企業剛完成兩家不同產業軟體公司的併購，執行長啟動一項跨公司整合專案（混合式），指派你擔任專案經理。專案啟動一週後，你發現原公司 A 成員習慣嚴謹階層彙報與詳盡文件，原公司 B 成員則推崇快速實驗與非正式即時通訊，雙方彼此看不順眼且各自推動重複的工具開發。你**首先**應採取哪項行動？","options":[{"key":"A","text":"向執行長建議裁撤其中一方的團隊文化，統一強制套用原公司 A 的標準作業手冊"},{"key":"B","text":"主持跨團隊願景共創與團隊章程（Team Charter）工作坊，促進雙方理解共同的商業願景、尊重彼此優勢並共同制定一致的工作協議與溝通規則"},{"key":"C","text":"將兩組人員完全隔開在兩個獨立子專案中，由專案經理擔任唯一傳話筒"},{"key":"D","text":"挑選一位高階經理直接在週會中發表演說，要求全體員工必須無條件團結"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 1（建立共同願景）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：組織併購整合最忌強行用一方文化壓倒另一方。透過願景與團隊章程工作坊，對齊高層次共同目標與一致的團隊協作協議，是最有效的整合起手式。"},{"num":72,"id":"Q072","badge":"","caseStudyId":null,"stemMd":"一家生技新創公司啟動「AI 驅動新藥分子篩選平台」開發專案，商業目標明確，但演算法技術路徑與研究數據結構高度未知，預期在開發過程中實驗方法會不斷被推翻重塑。然而投資董事會希望專案經理在第一週就提交一份精確至未來 18 個月每週任務與固定交付功能的甘特圖。身為專案經理，你應如何應對？","options":[{"key":"A","text":"迎合董事會要求，憑經驗編造一份 18 個月的詳細預測式甘特圖以順利拿到核准"},{"key":"B","text":"向董事會清楚說明專案具備高度技術不確定性，建議採用**敏捷或混合式生命週期**（以探索性短迭代結合階段性里程碑檢核點），透過漸進明細（Progressive Elaboration）隨著驗證學習逐步鎖定後續計畫"},{"key":"C","text":"要求董事會先等待 6 個月，等所有科研結果全部確定後再啟動正式專案管理"},{"key":"D","text":"拒絕接下這個專案，因為沒有固定範疇就無法套用專案管理標準"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 1（制定整合專案管理計畫）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：高不確定性與高探索性專案不應硬套偽造的 18 個月確定甘特圖（A）。PM 應引導董事會認識敏捷／混合式生命週期與漸進明細規劃的價值，以短迭代實證學習搭配高層里程碑把關風險。"},{"num":73,"id":"Q073","badge":"","caseStudyId":null,"stemMd":"某跨國能源設備商正在東南亞執行一項為期兩年的預測式電網建置專案。執行至第 10 個月時，當地突然爆發嚴重外匯管制政策變動與選舉後關稅調整，導致主要進口變壓器設備採購成本暴增 22%，且通關時間拉長 8 週。專案經理應優先採取哪項行動？","options":[{"key":"A","text":"要求採購團隊自行想辦法向當地銀行借款吸收匯差，不要驚動總部高層"},{"key":"B","text":"評估此外部商業環境劇烈變動對專案成本、時程、合約條款（如不可抗力或匯率調整機制）、風險與商業論證可行性的全面影響，並準備應對選項向發起人及治理委員會匯報決策"},{"key":"C","text":"立刻終止當地所有承包商合約並全面撤出該市場"},{"key":"D","text":"將預算表中的其他工作包預算全部直接砍掉 22% 來填補採購缺口"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 8（評估外部商業環境變化）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：外匯管制與突發關稅屬於總體外部商業環境劇變。PM 不能隱瞞總部或擅自挪用其他預算，應全面分析成本、時程、合約調價條款及商業可行性後上報發起人與治理層裁決。"},{"num":74,"id":"Q074","badge":"複選題 — 請選出兩項","caseStudyId":null,"stemMd":"在跨國虛擬團隊執行混合式專案期間，美洲工程團隊與亞洲測試團隊因為時差與文化溝通風格差異（高語境 vs. 低語境表達）屢次產生誤會，進而演變成專案群組內的公開指責與派系對立。專案經理在處理此團隊衝突時，應優先秉持哪**兩項**原則？（Choose two.）","options":[{"key":"A","text":"在公開頻道當眾點名兩方主管，強迫他們立刻向全團隊公開道歉"},{"key":"B","text":"盡早以私下、尊重與非批判的方式直接介入調解，鼓勵雙方聚焦於共同專案問題與事實而非人身攻擊"},{"key":"C","text":"協助建立跨文化溝通協議，釐清彼此表達習慣（如將關鍵決策與預期明確文字化確認），以共識解決問題（Collaborate）取代對立"},{"key":"D","text":"為了維持表面和諧（Smoothing），要求雙方停止針對錯誤或技術疑慮發表意見"},{"key":"E","text":"讓兩個團隊在社群軟體上自行爭論出勝負，專案經理保持完全中立不作為"}],"requiredCount":2,"ans":["B","C"],"domain":"People","task":"Task 2（管理衝突）","approach":"Hybrid","approachRaw":"Hybrid（複選 2 項）","explanationMd":"- **解析**：處理跨文化遠端衝突的最佳原則是：**盡早私下直接介入**、對事不對人聚焦共同目標（**B**），並建立包容文化差異的**明確溝通協議**以合作取代對立（**C**）。公開羞辱（A）、壓抑問題（D）與放任不管（E）皆屬錯誤示範。"},{"num":75,"id":"Q075","badge":"","caseStudyId":null,"stemMd":"某公司已在一項大型預測式實體零售拓點資訊系統專案投入新台幣 4,000 萬元（總預算 6,000 萬）。最新外部市場研究報告與財務試算顯示，由於消費者購物行為徹底轉向直播電商，該系統即便完成上線，未來五年也無法回收剩餘的 2,000 萬投資。部分高層主張「都已經花四千萬了，一定要咬牙做完不然太可惜」。身為專案經理，你應如何向指導委員會提出專業建議？","options":[{"key":"A","text":"認同高層想法，積極申請再追加預算以加速把最後 2,000 萬花完上線"},{"key":"B","text":"基於商業價值與沉沒成本（Sunk Cost）原則，提醒治理層已投入的 4,000 萬屬於沉沒成本不應左右未來決策；建議重新審視商業論證，考慮提前終止專案或將剩餘 2,000 萬資源轉投至高價值電商轉型計畫"},{"key":"C","text":"將系統規格大幅縮水至僅剩基本功能，強行用 500 萬草草結案上線"},{"key":"D","text":"暫時擱置該份市場研究報告，等到專案結案時再呈報財務風險"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 6（規劃與管理財務 — 沉沒成本與商業價值）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：經典經濟決策與 2026 商業價值考點！已花掉的 4,000 萬屬於**沉沒成本（Sunk Cost）**，不可挽回也不應影響未來投資決定。只要後續投資已無法產生淨價值，正確的受託責任是建議治理層考慮提前終止止損並重新配置資源。"},{"num":76,"id":"Q076","badge":"","caseStudyId":null,"stemMd":"在一項高鐵號誌系統整合專案（預測式）中，變更控制委員會（CCB）正式書面核准了一項由鐵路監理機構要求增加的新式雙重備援感測器設計變更（包含預算增加與工期延長 3 週）。專案經理獲得核准通知後，接下來最完整的行動步驟為何？","options":[{"key":"A","text":"立刻打電話給施工班長進場安裝感測器，文件紀錄等有空再補"},{"key":"B","text":"立即更新專案管理計畫中的相關基準（範疇、時程、成本基準）、變更日誌（Change Log）與需求追蹤矩陣，並正式通知所有受影響的團隊與利害關係人後再行執行"},{"key":"C","text":"僅通知採購部門下單感測器，因為這屬於技術細節不需要更新專案時程基準"},{"key":"D","text":"重新啟動完整的專案章程審批流程，請執行長重新簽署專案立項書"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 3（管理與控制變更）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：CCB 核准變更只是流程的一半！緊接著必須**更新所有受影響基準與專案文件（含變更日誌、RTM）並通知相關人員**，確保大家是依據「最新單一基準」施工，而非口頭派工。"},{"num":77,"id":"Q077","badge":"","caseStudyId":null,"stemMd":"一位經驗豐富的敏捷全端工程師常常認為「寫文件與單元測試太浪費時間」，習慣獨自跳過團隊的同儕程式碼審查（Code Review）與自動化測試閘門，直接把熱修補（Hotfix）推上測試伺服器，並強調「這才叫快速反應變化的敏捷精神」。專案經理應如何有效引導該成員？","options":[{"key":"A","text":"為了感謝他處理危機的速度很快，默許他今後一律享有免審查特權"},{"key":"B","text":"在每週團隊會議上公開批評該名工程師破壞規矩，並強制扣除其衝刺績效"},{"key":"C","text":"私下進行一對一教練對話，闡明敏捷同樣高度重視工程紀律與技術卓越（內建品質與完成定義 DoD），協助他理解跳過審查帶來的長期技術債與系統風險，並與團隊共同檢視是否需優化審查流程效率"},{"key":"D","text":"請系統管理員直接鎖定該工程師的程式庫存取權限，禁止他再修改任何程式碼"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 3（領導專案團隊）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：導正技術「英雄主義」誤解敏捷精髓的行為：私下教練溝通釐清敏捷同樣要求嚴謹的品質內建與完成定義（DoD），同時共同檢視現有審查流程是否過慢並進行流程優化，而非靠特權放行或粗暴鎖權限。"},{"num":78,"id":"Q078","badge":"","caseStudyId":null,"stemMd":"在規劃下一個衝刺時，產品待辦清單最頂端有一張名為「整合全新跨國多幣別金流與稅務自動清算」的史詩故事（Epic），團隊一致認為該項目體積過大、業務規則繁雜，絕對無法在兩週衝刺內估算精準或完成交付。專案經理應如何引導產品負責人（PO）與團隊處理？","options":[{"key":"A","text":"將該史詩故事原封不動塞進衝刺，告訴團隊「做多少算多少，沒做完就延到下個衝刺」"},{"key":"B","text":"協助 PO 與團隊進行待辦清單精煉（Backlog Refinement），將該史詩故事垂直拆分為多個可獨立交付商業價值、符合「INVEST 原則」的小型使用者故事，優先將最高價值切面納入本次衝刺"},{"key":"C","text":"把衝刺週期臨時由兩週延長為八週，以便一次性塞入整張史詩故事"},{"key":"D","text":"要求架構師先花一個月寫出完整規格，將這張卡片移出敏捷排程改為瀑布式管理"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 2（制定與管理專案範疇）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：過大的史詩故事（Epic）應透過待辦清單精煉（Refinement），垂直切分為符合 **INVEST 原則**（獨立、可協商、有價值、可估算、夠小、可測試）的小型使用者故事再依價值排程，不可硬塞或隨意拉長衝刺週期。"},{"num":79,"id":"Q079","badge":"","caseStudyId":null,"stemMd":"某商業銀行正在開發一款「自動化 AI 核貸與信用評分輔助系統」（敏捷式），即將準備投入正式營運。為了符合 2026 年最新金融 AI 治理規範與內部稽核標準，專案經理應優先確保系統上線前具備哪項關鍵治理機制？","options":[{"key":"A","text":"完全關閉 AI 決策日誌紀錄以節省雲端資料庫儲存費用"},{"key":"B","text":"確保具備「可解釋性追蹤紀錄（Explainability / Audit Trail）」、資料隱私合規驗證、定期演算法偏差監控機制以及高風險案件的人類覆核與覆寫（Human Override）流程"},{"key":"C","text":"將模型原始碼對外完全開源，交由公開社群協助檢查演算法安全性"},{"key":"D","text":"只要系統在歷史資料回測的準確率超過 90%，即可移除所有人工貸款審查人員"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 2（規劃與管理合規 — AI 治理）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：高風險金融 AI 系統（如授信核貸）上線前，最新國際 AI 治理與合規標準極度重視**可解釋性稽核軌跡、資料隱私驗證、演算法偏移監測與人類覆寫權（Human Override）**。"},{"num":80,"id":"Q080","badge":"","caseStudyId":null,"stemMd":"在大型半導體無塵室機電整合專案（預測式）執行中期，專案經理發現過去三週特定包商派駐的管線焊接返工率高達 25%，遠高於基準預期的 3%。經現場查訪得知，主因是該批新進外包技師並不熟悉本專案特規的高純度潔淨室焊接標準與檢驗規範。專案經理應優先採取哪項資源管理行動？","options":[{"key":"A","text":"直接罰款並立即將全部新進技師趕出工地，造成現場全面停工"},{"key":"B","text":"將發現的不合格焊道直接用保溫棉包覆起來，避免影響整體進度里程碑"},{"key":"C","text":"與承包商主管協調，為現場技師提供針對性的專案特規技術培訓（Training）與實作認證考核，並在人員通過實作評估前加強初期品檢輔導"},{"key":"D","text":"從其他不相干的電氣包商借調電工來臨時支援焊接作業"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 4（規劃與管理資源 — 團隊培訓與發展）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：技師返工源於對專案特規標準缺乏訓練，這在資源管理上應對症下藥提供「針對性培訓與認證輔導（Training）」，而非草率趕走包商導致全場停工（A）或掩蓋瑕疵（B 嚴重違法與違反職業道德）。"},{"num":81,"id":"Q081","badge":"","caseStudyId":null,"stemMd":"一項物流軟體建置專案（預測式）已進入最後的客戶驗收階段，所有約定交付物皆已通過測試。此時客戶端的專案經理代表私下找你表示：「能不能幫我們在主控台旁邊順便加一個簡單的匯出 PDF 按鈕？這應該只需要 2 小時，大家交情這麼好就不用走正式變更流程了吧！」身為專案經理，你應如何專業回應？","options":[{"key":"A","text":"既然只需要 2 小時且能讓客戶開心簽字驗收，立即請工程師私下做完即可"},{"key":"B","text":"禮貌婉拒繞過流程，向客戶說明任何未在範疇基準內的功能（即使微小）都可能連動測試與維護風險，仍須透過正式變更請求程序評估後執行（或列為第二期優化建議），以維護雙方合約邊界與對齊期望"},{"key":"C","text":"要求客戶代表私下給予額外小費或餐費作為工程師加班報酬後再施工"},{"key":"D","text":"直接將此對話內容截圖發給客戶端執行長，舉報該代表企圖占便宜"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 5（對齊利害關係人期望）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：拒絕無流程的「鍍金／範圍蔓延（Scope Creep）」同時維繫客戶關係的標準作法：專業說明即使是小改動也牽動回歸測試與風險，引導客戶走正規變更程序或列為下期優化，對齊契約認知。"},{"num":82,"id":"Q082","badge":"","caseStudyId":null,"stemMd":"一家機器人新創公司正在開發新一代倉儲搬運機器人（混合式專案）：「客製化精密馬達與碳纖維底盤」採購及製造的前置期（Lead Time）長達 16 週且變更困難；「感知避障與排程演算法韌體」則以兩週為一週期進行敏捷衝刺開發。專案經理應如何有效整合兩者的時程？","options":[{"key":"A","text":"強迫馬達供應商每兩週就必須重新開模交付一次不同尺寸的底盤實體"},{"key":"B","text":"讓軟體團隊停工等待 16 週，直到硬體實體全部到廠後才開始撰寫程式"},{"key":"C","text":"建立整合主里程碑時程表：對長前置期硬體採預測式關鍵路徑與採購閘門控管；同時軟體團隊利用硬體模擬器或早期原型（Digital Twin / 測試台）平行展開兩週一次的敏捷迭代，並在預定整合節點會師測試"},{"key":"D","text":"分別建立兩份互不相干的時程表，讓硬體工程師與軟體工程師各做各的，最後一週再直接組裝"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 8（規劃與管理時程 — 混合整合排程）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：軟硬體混合式研發最核心的時程管理技巧：長前置期硬體走預測式採購與里程碑閘門；軟體靠數位孿生／模擬測試台保持敏捷平行開發，雙方在預設的整合節點會師對接，避免空轉等待。"},{"num":83,"id":"Q083","badge":"決策樹與 EMV 計算題","caseStudyId":null,"stemMd":"專案團隊面臨法規合規系統模組的建置決策，經定量風險分析後整理出兩項可行方案的**預期貨幣價值（EMV）**估算數據：\n\n- **方案 A（自行研發核心模組）**：初期固定開發成本為 **$\\$100,000$**。系統有 **60%** 機率順利通過法規審核（額外支出 $\\$0$）；但有 **40%** 機率發生合規延誤與補救罰款，導致額外成本 **$\\$150,000$**。  \n- **方案 B（採購商業授權元件）**：初期採購與整合成本為 **$\\$130,000$**。元件有 **80%** 機率順利整合過關（額外支出 $\\$0$）；但有 **20%** 機率發生系統相容性調整延誤，導致額外成本 **$\\$50,000$**。  \n\n若僅以預期總成本最小化（EMV 最優）作為決策依據，專案經理應建議選擇哪一個方案？兩方案的預期總成本分別為何？","options":[{"key":"A","text":"選擇方案 A；方案 A 預期總成本 $\\$160,000$，方案 B 預期總成本 $\\$180,000$"},{"key":"B","text":"選擇方案 B；方案 A 預期總成本 $\\$160,000$，方案 B 預期總成本 $\\$140,000$"},{"key":"C","text":"選擇方案 A；方案 A 預期總成本 $\\$100,000$，方案 B 預期總成本 $\\$130,000$"},{"key":"D","text":"選擇方案 B；方案 A 預期總成本 $\\$140,000$，方案 B 預期總成本 $\\$150,000$"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 5（規劃與管理風險 — 決策樹 EMV 計算）","approach":"Predictive","approachRaw":"Predictive（計算題）","explanationMd":"- **解析**：計算預期總成本（EMV Outflow）：  \n  - **方案 A（自建）**：初期成本 $\\$100,000$ + 預期風險成本 $(60\\% \\times \\$0 + 40\\% \\times \\$150,000) = \\$100,000 + \\$60,000 = \\$160,000$。  \n  - **方案 B（採購）**：初期成本 $\\$130,000$ + 預期風險成本 $(80\\% \\times \\$0 + 20\\% \\times \\$50,000) = \\$130,000 + \\$10,000 = \\$140,000$。  \n  因為成本最小化為最優，$\\$140,000 < \\$160,000$，應選擇 **方案 B**。故選 **B**。"},{"num":84,"id":"Q084","badge":"","caseStudyId":null,"stemMd":"一位習慣傳統預測式管理的高階贊助人向敏捷專案經理抱怨：「你們每次只給我看板上的卡片與故事點，我完全看不懂專案整體到底完成了百分之幾、會不會如期在年底達標，感覺整個專案像個黑箱！」專案經理應如何有效管理該利害關係人的期望？","options":[{"key":"A","text":"堅持向高階贊助人說教「敏捷不看百分比進度」，要求他自行適應敏捷文化"},{"key":"B","text":"根據該高階贊助人的溝通需求，利用敏捷發布燃起圖（Release Burn-up Chart）、里程碑預計完成區間（基於實際速率範圍）與商業價值達成度視覺化報表進行溝通，翻譯並對齊其關心的進度預測期望"},{"key":"C","text":"為了安撫贊助人，私下隨便估算一個百分比數字（如 68%）填進月報給他"},{"key":"D","text":"停止邀請該贊助人參加任何敏捷會議，減少彼此衝突"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 6（管理利害關係人期望）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：敏捷團隊必須能用企業高層聽得懂的語言溝通。利用發布燃起圖（Release Burn-up）與實證速率預測區間向贊助人呈現整體進度與商業價值達成狀況，既不說教也不造假百分比（C 違反誠信）。"},{"num":85,"id":"Q085","badge":"","caseStudyId":null,"stemMd":"某物流集團耗資億元完成「智慧自動倉儲分揀系統」（預測式），所有設備精準度、吞吐量與合約驗收技術指標皆 100% 達標並正式點交。然而營運半年後，董事會檢討發現倉庫整體配送準點率並未提升，高層不滿表示「這筆投資沒有產生商業價值」。事後檢視最可能的原因為何？","options":[{"key":"A","text":"設備安裝工程師沒有採用敏捷衝刺方法論"},{"key":"B","text":"專案過程僅專注於「產出交付物（Outputs）是否符合技術規格」，卻未對齊前後端營運流程整合、作業人員培訓與效益實現（Outcomes & Benefits Realization）"},{"key":"C","text":"專案經理在執行期間沒有每日使用燃盡圖追蹤設備安裝數量"},{"key":"D","text":"設備供應商沒有提供足夠的備用螺絲零件"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 3（協助確保價值導向交付）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：PMBOK 第七版與第八版最重要的觀念轉折：**交付產出物（Outputs）≠ 實現成果與價值（Outcomes & Value）**。技術指標達標但營運端無法整合、人員未受訓，導致企業投資未產生預期商業價值。"},{"num":86,"id":"Q086","badge":"","caseStudyId":null,"stemMd":"一家雲端服務公司將「減少資料中心運算碳排放與能源耗損」納入年度策略目標，並要求所有軟體專案落實綠色軟體工程（Green Software）。在一個混合式微服務重構專案的日常運作中，專案經理最適合透過哪項機制落實「持續改進（Continuous Improvement）」與永續性？","options":[{"key":"A","text":"在專案章程寫上一句「支持環保永續」口號後便不再追蹤任何數據"},{"key":"B","text":"僅在專案最後一天結案會議計算一次總耗電量並填入歸檔文件"},{"key":"C","text":"將運算資源效率、API 傳輸量減碳指標與雲端閒置實例回收納入團隊每次回顧會議（Retrospective）的持續檢視項目，以小步迭代方式持續優化系統能耗"},{"key":"D","text":"強制規定開發人員每週三關閉辦公區冷氣與電腦螢幕兩小時"}],"requiredCount":1,"ans":["C"],"domain":"Business Environment","task":"Task 6（持續改進 — 永續實踐）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：將「永續性（PMBOK 8 六大原則之一）」與「持續改進」落地為日常敏捷運作：在每次回顧會議常態檢視能耗與碳排指標並進行漸進優化，而非淪為章程口號或結案統計。"},{"num":87,"id":"Q087","badge":"","caseStudyId":null,"stemMd":"一項多國基礎建設專案（預測式）原訂溝通管理計畫涵蓋 **12 位** 主要利害關係人。專案進行至中期時，因跨國海關與環保審查程序擴增，新增了 **3 位** 必須納入雙向溝通管道的政府審批官員。請問溝通管道總數增加了幾條？專案經理接下來應優先採取什麼行動？","options":[{"key":"A","text":"溝通管道增加 3 條（總數由 12 變為 15）；直接把這 3 位官員加入既有群發電子郵件清單即可"},{"key":"B","text":"溝通管道增加 39 條（總數由 66 條增至 105 條）；應重新評估這 3 位新利害關係人的資訊需求、權力與期望，並更新溝通管理計畫與利害關係人參與計畫"},{"key":"C","text":"溝通管道增加 30 條（總數由 75 條增至 105 條）；應立即削減原本 3 位內部人員的溝通權限以維持總量不變"},{"key":"D","text":"溝通管道增加 42 條（總數由 66 條增至 108 條）；無需調整溝通計畫，按原頻率發送月報即可"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 8（規劃與管理溝通 — 溝通管道計算）","approach":"Predictive","approachRaw":"Predictive（計算題）","explanationMd":"- **解析**：溝通管道公式為 $N(N - 1) / 2$：  \n  - 原 12 人：$12 \\times 11 / 2 = 66$ 條。  \n  - 新增 3 人變為 15 人：$15 \\times 14 / 2 = 105$ 條。  \n  - 淨增加管道數：$105 - 66 = 39$ 條。  \n  溝通複雜度大幅上升，必須重新評估新成員需求並更新溝通與參與計畫（不可直接隨意拉進舊群發清單）。"},{"num":88,"id":"Q088","badge":"複選題 — 請選出三項","caseStudyId":null,"stemMd":"依據 PMBOK® 第八版「將品質內建於過程與交付物（Embed Quality Into Processes and Deliverables）」的核心原則，混合式專案團隊應採行哪**三項**符合「預防勝於檢驗」的實務作法？（Choose three.）","options":[{"key":"A","text":"將品質標準與驗收條件直接內嵌至「完成定義（DoD）」及開發檢查清單中"},{"key":"B","text":"導入持續整合／持續測試（CI/CD）與自動化回歸測試，在程式碼提交瞬間即攔截缺陷"},{"key":"C","text":"為了節省開發期間的測試人力成本，將所有品保工作集中延後至上線前一週進行大規模人工抓蟲"},{"key":"D","text":"進行結對編程（Pair Programming）、同儕設計審查與根因分析（RCA）以消除系統性錯誤來源"},{"key":"E","text":"當發現測試時間不足時，經由開發團隊內部投票決定暫時調降品質標準"}],"requiredCount":3,"ans":["A","B","D"],"domain":"Process","task":"Task 7（規劃與優化品質）","approach":"Hybrid","approachRaw":"Hybrid（複選 3 項）","explanationMd":"- **解析**：符合「內建品質（預防勝於檢驗）」的三項實務為：品質條件寫入 DoD（**A**）、CI/CD 自動化即時測試攔截（**B**）、結對編程與根因分析消滅系統缺陷（**D**）。C 屬落後的「靠最後檢驗抓蟲」思維；E 任意降品質標準違規。"},{"num":89,"id":"Q089","badge":"","caseStudyId":null,"stemMd":"某科技公司將其專案管理辦公室（PMO）的定位從傳統嚴格強制管控的「指令型（Directive）」，正式轉型為支援敏捷與混合式團隊的「支援型（Supportive）」。在此新治理架構下，專案經理最應該期待並善用 PMO 提供的哪項職能？","options":[{"key":"A","text":"PMO 會直接接管團隊所有每日開發任務分配並強制決定每位工程師的績效評等"},{"key":"B","text":"PMO 作為知識庫與顧問角色，提供裁剪後的混合式方法論範本、跨專案經驗學習資料庫、治理最佳實踐指導與組織障礙協調資源"},{"key":"C","text":"PMO 將完全廢除所有企業合規審查、財務稽核與專案風險門檻要求"},{"key":"D","text":"PMO 僅負責購買團隊辦公室零食與安排年度聚餐活動"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 1（定義與建立專案治理）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：**支援型（Supportive）PMO** 的控制程度低，扮演顧問、知識中心、方法論裁剪範本與跨專案障礙協助角色（相對地，指令型 Directive PMO 才會直接控制並派遣專案人員）。"},{"num":90,"id":"Q090","badge":"","caseStudyId":null,"stemMd":"在一個混合式數位產品專案中，產品負責人詢問專案經理：「依據我們目前團隊實際的開發表現，若要完成接下來的第一版大型商業釋出（包含待辦清單內剩餘的 180 個故事點），究竟還需要幾個衝刺？什麼時候可以給業務部一個有數據根據的預測區間？」專案經理應提供或分析哪項資訊？","options":[{"key":"A","text":"直接以開發初期估算的理論人天數除以總故事點，給出一個固定單一日期"},{"key":"B","text":"使用團隊歷史實際速率（Velocity）範圍（如樂觀/平均/保守速率）搭配發布燃盡／燃起圖趨勢線（或蒙地卡羅模擬預測區間），提供基於實證數據的衝刺數範圍預測"},{"key":"C","text":"詢問最資深工程師的個人直覺猜測後回報給產品負責人"},{"key":"D","text":"要求全體成員在下個衝刺嘗試完成全部 180 個故事點再來評估"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 9（評估專案狀態）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：敏捷進度預測忌諱單憑感覺或固定死板理論公式猜單一日期，應結合「團隊歷史實際速率範圍」與發布燃起／燃盡趨勢線（或蒙地卡羅模擬）給出有實證支撐的區間預測。"},{"num":91,"id":"Q091","badge":"","caseStudyId":null,"stemMd":"一家新創團隊在快速推進敏捷軟體開發時，專案經理發現每次重要功能幾乎都只有一位主力開發者了解系統底層運作與商務邏輯例外處理。為了在日常運作中真正落實「協助確保知識轉移（Knowledge Transfer）」，避免專案後期知識流失，團隊最適合採取哪項作法？","options":[{"key":"A","text":"要求開發人員停止開發工作兩週，專心補寫長達三百頁的靜態 Word 架構文件"},{"key":"B","text":"實施輪值結對編程／程式碼共管（Pair Programming / Collective Code Ownership）、定期內部技術閃電分享（Lunch & Learn），並將輕量級架構決策紀錄（ADR）納入完成定義"},{"key":"C","text":"規定每位成員必須在簽約離職前一個月內才開始撰寫交接手冊"},{"key":"D","text":"由專案經理一人背誦所有技術細節，作為全團隊的知識百科全書"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 7（協助確保知識轉移）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：敏捷知識轉移重視在日常協作中流動，透過輪值結對、程式碼集體所有權、輕量技術分享與簡潔架構決策紀錄（ADR），遠比最後強迫補寫三百頁沒人看的靜態文件有效得多。"},{"num":92,"id":"Q092","badge":"配對題 — PMBOK® 第八版七大績效領域","caseStudyId":null,"stemMd":"在 PMBOK® 第八版架構下，請將左側「具體專案管理活動（1–4）」與右側對應的「績效領域（Performance Domain, A–D）」進行正確配對：\n\n**左側管理活動：**  \n1. 追蹤累計資金燃燒率、審查實獲值（EAC）變異並確保投資符合預算授權範圍  \n2. 界定專案變更核准層級、決策升級門檻、法規遵循機制與階段關卡審查權限  \n3. 透過定量蒙地卡羅模擬評估供應鏈中斷衝擊，並制定對應之機會把握與威脅減緩策略  \n4. 定期分析相關人員權利／支持度矩陣動態，設計雙向對齊溝通與參與體驗以維繫共識  \n\n**右側績效領域：**  \nA. 風險績效領域（Risk Performance Domain）  \nB. 治理績效領域（Governance Performance Domain）  \nC. 財務績效領域（Finance Performance Domain）  \nD. 利害關係人績效領域（Stakeholders Performance Domain）  \n\n下列哪一組配對完全正確？","options":[{"key":"A","text":"1-C、2-B、3-A、4-D"},{"key":"B","text":"1-B、2-C、3-A、4-D"},{"key":"C","text":"1-C、2-A、3-B、4-D"},{"key":"D","text":"1-D、2-B、3-C、4-A"}],"requiredCount":1,"ans":["A"],"domain":"Process","task":"Task 1（PMBOK® 第八版七大績效領域）","approach":"Hybrid","approachRaw":"Hybrid（配對題）","explanationMd":"- **解析**：  \n  - 1. 燃燒率與 EAC 投資控管 → **財務績效領域 Finance (C)**  \n  - 2. 變更權限、升級門檻與階段關卡 → **治理績效領域 Governance (B)**  \n  - 3. 蒙地卡羅模擬評估供應鏈不確定性 → **風險績效領域 Risk (A)**  \n  - 4. 利害關係人分析與雙向參與 → **利害關係人績效領域 Stakeholders (D)**  \n  正確組合為 `1-C、2-B、3-A、4-D`（選項 **A**）。"},{"num":93,"id":"Q093","badge":"","caseStudyId":null,"stemMd":"在大型銀行核心帳務整合專案（預測式）的整合測試階段，外部外包開發商與銀行內部品保測試團隊陷入嚴重互不信任：雙方指責對方環境設定錯誤與需求定義模糊，在每週進度會議中互相推諉責任並拒絕共享測試日誌，導致專案進度停滯兩週。專案經理**首先**應該採取什麼行動？","options":[{"key":"A","text":"立刻向採購部建議終止與該外包開發商的合約並啟動違約罰款"},{"key":"B","text":"單方面採信銀行內部測試團隊的說法，要求外包商無條件配合修改所有程式碼"},{"key":"C","text":"立即召集雙方關鍵負責人進行一場聚焦事實與共同專案目標的協調會議，建立透明共享的缺陷追蹤機制與明確的測試環境責任介面（RACI），重建雙方協作信任"},{"key":"D","text":"在專案風險登記冊註記「團隊合作不佳」後，將問題轉交給各自的部門主管自行解決"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 3 & 4（團隊領導與協作信任建立）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：內外部團隊相互推諉並阻斷資訊共享時，PM 應迅速搭建聚焦事實的對話平台，建立透明一致的缺陷追蹤介面與 RACI 責任邊界以恢復互信協作，而非直接砍約（A）或偏向內部（B）。"},{"num":94,"id":"Q094","badge":"","caseStudyId":null,"stemMd":"專案進行期間（混合式），一位附近社區環保協會的代表對專案高度關注、每週寄送大量電子郵件詢問施工噪音與碳排進度，但分析顯示該代表在組織權力／利益矩陣中屬於「高利益、低權力（Keep Informed）」。近來他甚至頻繁要求專案經理每週為他舉辦一對一兩小時的專屬簡報。專案經理應如何有效回應？","options":[{"key":"A","text":"直接封鎖該代表的電子郵件以免干擾團隊專注開發與施工"},{"key":"B","text":"無條件答應每週騰出兩小時進行一對一簡報，以確保所有利害關係人滿意度達 100%"},{"key":"C","text":"維持透明並保持其知情權：禮貌說明工作時程配置，改為邀請他訂閱專案定期公開電子報、參加每月對外公開說明會或透過專屬 FAQ 公告頁取得最新資訊，將高頻率一對一溝通資源保留給高權力關鍵利害關係人"},{"key":"D","text":"敷衍回覆「一切順利請勿擔心」，同時停止提供任何專案數據"}],"requiredCount":1,"ans":["C"],"domain":"People","task":"Task 4（促成利害關係人參與）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：面對「高利益、低權力（Keep Informed / 隨時告知）」的利害關係人，既不能封鎖敷衍（A、D），也不應讓其佔用大量專案經理一對一高階管理工時（B），而應透過定期電子報、公開說明會與自助 FAQ 維持高品質透明資訊供給。"},{"num":95,"id":"Q095","badge":"","caseStudyId":null,"stemMd":"某大型全國性智慧電網資訊中心建置專案（預測式）在立項初期因細節尚未明朗，專案經理結合歷史AI資料庫採用了「類比估算（Analogous）」與「參數估算（Parametric）」快速算出初步概算（ROM）以爭取預算立項。目前專案進入詳細規劃階段，工作分解結構（WBS）已拆解至各工作包與活動清單，且關鍵設備報價單已陸續收回。專案經理接下來在成本規劃上最適合採用哪種作法？","options":[{"key":"A","text":"繼續沿用立項初期的粗糙類比估算作為正式成本基準，不再調整數字"},{"key":"B","text":"改為採用高度精確的「由下而上估算（Bottom-up Estimating）」，逐一彙總工作包與資源成本並納入對應應急儲備，建立正式成本基準（Cost Baseline）"},{"key":"C","text":"直接請發起人在初步概算上統一加計 50% 作為最終合約價格"},{"key":"D","text":"使用三點估算計算平均時間後，隨機換算為成本金額"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 6（規劃與管理財務）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：初期使用類比與參數估算是合理的概算（ROM）作法；進入詳細規劃且 WBS 與明確報價單完備後，應切換為精確度最高的**由下而上估算（Bottom-up Estimating）**來建立正式成本基準。"},{"num":96,"id":"Q096","badge":"","caseStudyId":null,"stemMd":"一家大型電信商執行一項預測式 5G 專網建設專案，目前整體工程完成度約 65%。因公司高層與策略合作夥伴臨時終止聯名商業協議，董事會正式下達指令「立即提前終止（Early Termination）本專案」。專案經理收到正式終止通知後，**首先**或最必要執行的動作包含下列何者？","options":[{"key":"A","text":"立刻停止所有紀錄工作並叫全部包商與團隊成員當天回家，不需處理後續文件"},{"key":"B","text":"拒絕執行指令，堅持至少把做到 65% 的模組測試跑完再說"},{"key":"C","text":"正式啟動專案提前結案程序：立即通知所有相關利害關係人與供應商停止進一步投入成本、紀錄並移交目前已完成與未完成之階段產出物、結算已發生之採購合約款項，並召開經驗學習會議歸檔終止原因"},{"key":"D","text":"把剩餘未花完的 35% 預算秘密轉移到自己負責的另一個預算吃緊專案中"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 10（管理專案結案 — 提前終止）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：即便專案被提前終止（Early Termination），**專案仍必須走完正式結案程序**！包含立即停損通知各方停止支出、盤點移交階段產出物、結清合約款項及記錄終止原因與經驗學習。挪用剩餘預算（D）嚴重違規。"},{"num":97,"id":"Q097","badge":"","caseStudyId":null,"stemMd":"距離產品年度重大商業發表里程碑僅剩兩週，一支原本運作非常順暢的高效能敏捷團隊開始出現焦慮跡象：幾位開發人員自行決定取消每日的結對編程（Pair Programming）與重構（Refactoring）實務，並偷偷減少自動化測試覆蓋率，以求趕出更多表面進度。身為僕人式領導者（Servant Leader）的專案經理，此時應如何引導團隊？","options":[{"key":"A","text":"讚許團隊願意為了里程碑犧牲技術規範的靈活應變精神"},{"key":"B","text":"協助團隊看清短視削減品質與工程實務將迅速累積技術債並引發上線災難；與團隊及產品負責人協商重新聚焦於最核心的高價值功能（MVP），堅守品質底線並保護永續開發節奏"},{"key":"C","text":"強迫團隊把原本就該放棄的次要功能全部寫完，同時自己找外部測試人員在夜間補測試"},{"key":"D","text":"在看板上直接把自動化測試相關工作卡刪除，減輕工程師壓力"}],"requiredCount":1,"ans":["B"],"domain":"People","task":"Task 3（領導專案團隊）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：僕人式領導者在團隊因壓力而開始放棄工程紀律（取消結對、重構與自動化測試）時，必須提醒技術債風險並與 PO 協調縮減次要範圍、聚焦核心 MVP，堅守品質底線與永續開發節奏。"},{"num":98,"id":"Q098","badge":"","caseStudyId":null,"stemMd":"在專案剛簽署完高層次的「專案章程（Project Charter）」、團隊正準備展開詳細需求收集與範疇界定工作時，一位關鍵的業務部門主管突然在會議上要求專案經理立刻承諾「6 個月後精準上線，且 45 項細部報表功能一項都不能少」。專案經理應如何回應並引導？","options":[{"key":"A","text":"為了展現專案經理的領導魄力，現場直接承諾 6 個月保證交付全部 45 項報表"},{"key":"B","text":"向該主管說明專案章程僅確立高層次邊界與願景，目前正進入需求收集與漸進明細規劃階段；邀請該主管團隊參與需求釐清工作坊與範疇基準審查，在完成技術評估與資源估算後才能確立具承諾效力的範疇、時程與成本基準"},{"key":"C","text":"告訴該主管在現代專案管理中已不再使用基準（Baseline），一切隨做隨看"},{"key":"D","text":"請專案發起人發信通知該主管在詳細計畫完成前不得再提出任何時間要求"}],"requiredCount":1,"ans":["B"],"domain":"Process","task":"Task 2（制定與管理專案範疇）","approach":"Predictive","approachRaw":"Predictive","explanationMd":"- **解析**：專案章程（Charter）僅授權啟動與定義高層次邊界，尚未完成需求收集、範疇定義、WBS 分解與估算前，專案經理絕對不能任意對外口頭鎖定不切實際的工期與細部功能清單。"},{"num":99,"id":"Q099","badge":"","caseStudyId":null,"stemMd":"某跨國連鎖餐飲集團啟動「全面減塑與循環餐具供應鏈」轉型專案（混合式），專案交付成果包括新型可重複清洗容器導入與智慧回收機台建置。雖然硬體設備與採購契約皆已如期到位，但初期試點時卻發現：加盟門市員工因覺得回收分類麻煩而常將容器混入一般垃圾，消費者也不清楚押金退還流程，導致預期永續減碳成效大打折扣。專案經理應如何確保專案真正成功？","options":[{"key":"A","text":"認為加盟門市營運不在專案交付範圍內，僅將硬體設備點交給總部採購部即辦理結案"},{"key":"B","text":"擴大強化組織變革與利害關係人參與策略：協同營運團隊重新設計門市極簡分類動線、製作直覺式消費者引導標示、針對加盟主設計激勵誘因與培訓，確認營運採納度與循環使用率真正提升"},{"key":"C","text":"建議集團法務部門對所有不配合回收分類的加盟門市直接開罰高額違約金"},{"key":"D","text":"把回收機台撤回總部倉庫，宣布消費者環保意識不足導致計畫失敗"}],"requiredCount":1,"ans":["B"],"domain":"Business Environment","task":"Task 7（支持組織變革 — 永續轉型）","approach":"Hybrid","approachRaw":"Hybrid","explanationMd":"- **解析**：結合「永續發展」與「組織變革管理（OCM）」的最新綜合情境題。硬體與採購到位不等於永續目標達成；PM 必須協調營運簡化動線、設計誘因與現場引導，確保員工與消費者真正改變行為模式以實現預期減碳效益。"},{"num":100,"id":"Q100","badge":"","caseStudyId":null,"stemMd":"一支敏捷團隊即將發布為期三個月研發的第一個正式產品增量（Release 1）。專案經理希望確認這次發布真正實踐了最新版考綱強調的「價值導向交付（Value-based Delivery）」，而不僅是「按時完成寫程式」。下列哪一項做法最能驗證這一點？","options":[{"key":"A","text":"檢查團隊是否準時把原訂排入待辦清單的 120 個故事點全部開發完畢"},{"key":"B","text":"確認本次發布的程式碼總行數與單元測試數量均達到部門歷史新高"},{"key":"C","text":"檢視目標用戶實際使用新產品後的關鍵商業成效指標（如任務完成時間縮短、客戶滿意度提升或轉換率增長），並與產品負責人及利害關係人比對原定商業論證預期效益，據以指導下一階段迭代方向"},{"key":"D","text":"舉辦一次內部慶功宴並統計所有開發人員在過去三個月沒有請假的出勤率"}],"requiredCount":1,"ans":["C"],"domain":"Process","task":"Task 3（協助確保價值導向交付）","approach":"Agile","approachRaw":"Agile","explanationMd":"- **解析**：2026 ECO 核心精神總結：故事點做完（A）、程式碼行數多（B）或全勤（D）都只是「產出」或「投入」指標；唯有檢視實際市場使用後的商業成效與商業論證吻合度，才能驗證真正的**價值導向交付（Value-based Delivery）**。"}]};
+
+// Application State
+const STORAGE_KEY = 'pmp_2026_mock_state_v1';
+let state = {
+  mode: 'exam',        // 'exam' | 'practice'
+  filterKey: 'all',
+  activeIds: [],       // array of question IDs in current run
+  currentIndex: 0,
+  answers: {},         // { Q001: ['B'], ... }
+  checked: {},         // { Q001: true } in practice mode
+  flags: {},           // { Q001: true }
+  strikes: {},         // { Q001: { A: true } }
+  submitted: false,
+  secondsLeft: 135 * 60,
+  paused: false,
+  hideTimer: false,
+  navFilter: 'all',    // 'all' | 'unanswered' | 'flagged' | 'wrong'
+  breakShown35: false,
+  breakShown70: false,
+  dark: false
+};
+
+let timerHandle = null;
+
+// Init theme & check saved state
+(function init() {
+  const savedTheme = localStorage.getItem('pmp_theme');
+  if (savedTheme === 'dark') toggleTheme(true);
+  renderLandingResume();
+})();
+
+function toggleTheme(forceDark) {
+  const isDark = typeof forceDark === 'boolean' ? forceDark : document.documentElement.getAttribute('data-theme') !== 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('pmp_theme', isDark ? 'dark' : 'light');
+  state.dark = isDark;
+}
+
+document.getElementById('themeBtn').addEventListener('click', () => toggleTheme());
+document.getElementById('guideBtn').addEventListener('click', () => document.getElementById('guideModal').classList.remove('hidden'));
+document.getElementById('homeBtn').addEventListener('click', goHome);
+document.getElementById('pauseBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  state.paused = !state.paused;
+  e.target.textContent = state.paused ? '繼續' : '暫停';
+});
+document.getElementById('timerPill').addEventListener('click', () => {
+  state.hideTimer = !state.hideTimer;
+  updateTimerUI();
+});
+
+function closeGuide() { document.getElementById('guideModal').classList.add('hidden'); }
+function closeBreakModal() {
+  document.getElementById('breakModal').classList.add('hidden');
+  state.paused = false;
+  document.getElementById('pauseBtn').textContent = '暫停';
+}
+
+function renderLandingResume() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  const banner = document.getElementById('resumeBanner');
+  if (!raw) { banner.classList.add('hidden'); return; }
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.activeIds || parsed.activeIds.length === 0) {
+      banner.classList.add('hidden'); return;
+    }
+    const answeredCount = Object.keys(parsed.answers || {}).filter(k => (parsed.answers[k] || []).length > 0).length;
+    const modeName = parsed.mode === 'exam' ? '實戰計時模式' : '練習解析模式';
+    const statusText = parsed.submitted ? '（已交卷，可繼續複習）' : '';
+    document.getElementById('resumeSummary').textContent =
+      modeName + ' ｜ 共 ' + parsed.activeIds.length + ' 題，已作答 ' + answeredCount + ' 題' + statusText;
+    banner.classList.remove('hidden');
+  } catch (e) {
+    banner.classList.add('hidden');
+  }
+}
+
+document.getElementById('resumeBtn').addEventListener('click', () => {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  state = { ...state, ...JSON.parse(raw) };
+  enterQuizView();
+});
+
+document.getElementById('discardSaveBtn').addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  renderLandingResume();
+});
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getFilteredIds(filterKey) {
+  const qs = EXAM_DATA.questions;
+  if (filterKey === 'all') return qs.map(q => q.id);
+  if (filterKey === 'BE') return qs.filter(q => q.domain === 'Business Environment').map(q => q.id);
+  if (filterKey === 'PPL') return qs.filter(q => q.domain === 'People').map(q => q.id);
+  if (filterKey === 'PRC') return qs.filter(q => q.domain === 'Process').map(q => q.id);
+  if (filterKey === 'AGILE') return qs.filter(q => q.approach !== 'Predictive').map(q => q.id);
+  if (filterKey === 'SPECIAL') {
+    const chartNums = new Set([5, 21, 37, 52, 68, 83, 87]);
+    return qs.filter(q => q.caseStudyId || q.requiredCount > 1 || q.badge.includes('配對') || chartNums.has(q.num)).map(q => q.id);
+  }
+  return qs.map(q => q.id);
+}
+
+function startQuiz(mode, filterKey, customIds) {
+  const ids = customIds || getFilteredIds(filterKey);
+  state = {
+    mode,
+    filterKey,
+    activeIds: ids,
+    currentIndex: 0,
+    answers: {},
+    checked: {},
+    flags: {},
+    strikes: {},
+    submitted: false,
+    secondsLeft: Math.round((ids.length / 100) * 135 * 60),
+    paused: false,
+    hideTimer: false,
+    navFilter: 'all',
+    breakShown35: false,
+    breakShown70: false,
+    dark: state.dark
+  };
+  saveState();
+  enterQuizView();
+}
+
+function enterQuizView() {
+  document.getElementById('landingView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.getElementById('homeBtn').classList.remove('hidden');
+  document.getElementById('mobileBar').classList.remove('hidden');
+  document.body.classList.add('has-quiz-mobile');
+
+  const timerPill = document.getElementById('timerPill');
+  if (state.mode === 'exam' && !state.submitted) {
+    timerPill.classList.remove('hidden');
+    startTimer();
+  } else {
+    timerPill.classList.add('hidden');
+    stopTimer();
+  }
+  renderAll();
+}
+
+function goHome() {
+  stopTimer();
+  saveState();
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('landingView').classList.remove('hidden');
+  document.getElementById('homeBtn').classList.add('hidden');
+  document.getElementById('timerPill').classList.add('hidden');
+  document.getElementById('mobileBar').classList.add('hidden');
+  document.body.classList.remove('has-quiz-mobile');
+  renderLandingResume();
+}
+
+function startTimer() {
+  stopTimer();
+  updateTimerUI();
+  timerHandle = setInterval(() => {
+    if (state.paused || state.submitted) return;
+    if (state.secondsLeft > 0) {
+      state.secondsLeft--;
+      updateTimerUI();
+      if (state.secondsLeft % 10 === 0) saveState();
+    } else {
+      stopTimer();
+      alert('測驗時間到！系統將自動為您交卷並計算成績。');
+      submitExam();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+}
+
+function updateTimerUI() {
+  const m = Math.floor(state.secondsLeft / 60);
+  const s = state.secondsLeft % 60;
+  const txt = state.hideTimer ? '已隱藏' : String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  document.getElementById('timerText').textContent = txt;
+  const pill = document.getElementById('timerPill');
+  if (state.secondsLeft <= 600 && !state.hideTimer) pill.classList.add('warning');
+  else pill.classList.remove('warning');
+}
+
+function getQuestionById(id) {
+  return EXAM_DATA.questions.find(q => q.id === id);
+}
+
+function inlineFormat(s) {
+  let out = String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Protect escaped literal dollar signs (\$ -> placeholder) before parsing $...$ math delimiters
+  out = out.replace(/\\\$/g, '\uE000');
+  // Standalone currency like $\$1,000,000$
+  out = out.replace(/\$\uE000(\d[\d,]*)\$/g, (_, num) => '<strong>\uE000' + num + '</strong>');
+  // Math blocks $...$
+  out = out.replace(/\$([^$]+)\$/g, (_, expr) => {
+    const clean = expr.replace(/\\times/g, '×').replace(/\\%/g, '%');
+    return '<code>' + clean + '</code>';
+  });
+  out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/\uE000/g, '$');
+  return out;
+}
+
+// Lightweight safe Markdown -> HTML converter (supports bold, tables, paragraphs, lists, inline code)
+function mdToHtml(md) {
+  if (!md) return '';
+
+  const lines = md.split(/\r?\n/);
+  let html = '';
+  let inTable = false;
+  let tableRows = [];
+  let inList = false;
+  let listType = 'ul';
+
+  const flushTable = () => {
+    if (!inTable || tableRows.length === 0) return;
+    html += '<div class="table-wrap"><table><thead><tr>';
+    const headers = tableRows[0];
+    headers.forEach(h => { html += '<th>' + inlineFormat(h) + '</th>'; });
+    html += '</tr></thead><tbody>';
+    for (let i = 1; i < tableRows.length; i++) {
+      // skip alignment separator row
+      if (tableRows[i].every(c => /^:?-{2,}:?$/.test(c.trim()))) continue;
+      html += '<tr>';
+      tableRows[i].forEach(c => { html += '<td>' + inlineFormat(c) + '</td>'; });
+      html += '</tr>';
+    }
+    html += '</tbody></table></div>';
+    inTable = false; tableRows = [];
+  };
+
+  const flushList = () => {
+    if (!inList) return;
+    html += '</' + listType + '>';
+    inList = false;
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (line.startsWith('|') && line.endsWith('|')) {
+      flushList();
+      inTable = true;
+      const cells = line.slice(1, -1).split('|').map(c => c.trim());
+      tableRows.push(cells);
+      continue;
+    } else {
+      flushTable();
+    }
+
+    const ulMatch = line.match(/^-\s+(.*)$/);
+    const olMatch = line.match(/^(\d+)\.\s+(.*)$/);
+    if (ulMatch) {
+      if (!inList || listType !== 'ul') { flushList(); html += '<ul>'; inList = true; listType = 'ul'; }
+      html += '<li>' + inlineFormat(ulMatch[1]) + '</li>';
+      continue;
+    }
+    if (olMatch) {
+      if (!inList || listType !== 'ol') { flushList(); html += '<ol>'; inList = true; listType = 'ol'; }
+      html += '<li>' + inlineFormat(olMatch[2]) + '</li>';
+      continue;
+    }
+    flushList();
+
+    if (line === '') continue;
+    html += '<p>' + inlineFormat(line) + '</p>';
+  }
+  flushTable();
+  flushList();
+  return html;
+}
+
+// Custom crisp SVG charts for graphic questions (Q037, Q052, Q068, Q083)
+function getCustomGraphicHtml(qNum) {
+  if (qNum === 37) {
+    // Burn-up Chart SVG
+    const scope = [[1,120],[2,120],[3,145],[4,165],[5,190],[6,215]];
+    const done = [[1,20],[2,42],[3,64],[4,85],[5,106],[6,128]];
+    const x = s => 60 + (s - 1) * 90;
+    const y = v => 210 - (v / 240) * 180;
+    const poly = pts => pts.map(([s,v]) => x(s)+','+y(v)).join(' ');
+    return `<div class="chart-box">
+      <div class="chart-caption">📊 視覺化輔助圖表：敏捷燃起圖（Release Burn-up Chart）</div>
+      <svg viewBox="0 0 560 245" style="width:100%; max-width:560px; height:auto; display:block;">
+        <line x1="60" y1="210" x2="530" y2="210" stroke="currentColor" stroke-opacity="0.35" />
+        <line x1="60" y1="25" x2="60" y2="210" stroke="currentColor" stroke-opacity="0.35" />
+        ${[0,60,120,180,240].map(v => `<line x1="60" y1="${y(v)}" x2="530" y2="${y(v)}" stroke="currentColor" stroke-opacity="0.1" /><text x="52" y="${y(v)+4}" font-size="11" fill="currentColor" opacity="0.65" text-anchor="end">${v}</text>`).join('')}
+        ${[1,2,3,4,5,6].map(s => `<text x="${x(s)}" y="228" font-size="11" fill="currentColor" opacity="0.75" text-anchor="middle">Sprint ${s}</text>`).join('')}
+        <polyline fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4" points="${poly(scope)}" />
+        <polyline fill="none" stroke="#1d4ed8" stroke-width="3" points="${poly(done)}" />
+        ${scope.map(([s,v]) => `<circle cx="${x(s)}" cy="${y(v)}" r="4" fill="#dc2626" /><text x="${x(s)}" y="${y(v)-8}" font-size="10.5" fill="#dc2626" text-anchor="middle">${v}</text>`).join('')}
+        ${done.map(([s,v]) => `<circle cx="${x(s)}" cy="${y(v)}" r="4" fill="#1d4ed8" /><text x="${x(s)}" y="${y(v)+14}" font-size="10.5" fill="#1d4ed8" text-anchor="middle">${v}</text>`).join('')}
+        <rect x="330" y="12" width="12" height="3" fill="#dc2626"/><text x="348" y="17" font-size="11" fill="currentColor">專案總範疇線</text>
+        <rect x="435" y="12" width="12" height="3" fill="#1d4ed8"/><text x="453" y="17" font-size="11" fill="currentColor">累積已完成工作</text>
+      </svg>
+    </div>`;
+  }
+  if (qNum === 52) {
+    // CPM AON Diagram (no spoilers!)
+    const nodes = [
+      { id:'A', d:'4天', x:55, y:100 },
+      { id:'B', d:'6天', x:195, y:50 },
+      { id:'C', d:'5天', x:195, y:150 },
+      { id:'D', d:'7天', x:345, y:50 },
+      { id:'E', d:'4天', x:345, y:150 },
+      { id:'F', d:'3天', x:485, y:100 },
+    ];
+    const edges = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,5]];
+    return `<div class="chart-box">
+      <div class="chart-caption">🕸️ 視覺化輔助圖表：前導圖法網路邏輯（AON Network Diagram）</div>
+      <svg viewBox="0 0 550 200" style="width:100%; max-width:550px; height:auto; display:block;">
+        <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#64748b"/></marker></defs>
+        ${edges.map(([i,j]) => {
+          const a = nodes[i], b = nodes[j];
+          return `<line x1="${a.x+32}" y1="${a.y}" x2="${b.x-35}" y2="${b.y}" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />`;
+        }).join('')}
+        ${nodes.map(n => `<rect x="${n.x-32}" y="${n.y-24}" width="64" height="48" rx="8" fill="var(--surface)" stroke="var(--primary)" stroke-width="2" />
+          <text x="${n.x}" y="${n.y-3}" font-size="14" font-weight="800" fill="var(--primary)" text-anchor="middle">${n.id}</text>
+          <text x="${n.x}" y="${n.y+15}" font-size="11.5" fill="var(--text-muted)" text-anchor="middle">${n.d}</text>`).join('')}
+      </svg>
+    </div>`;
+  }
+  if (qNum === 68) {
+    // CFD Stacked Area Chart
+    const data = [
+      { w:1, done:2, qa:3, prog:5, todo:30 },
+      { w:2, done:4, qa:5, prog:6, todo:25 },
+      { w:3, done:5, qa:9, prog:6, todo:20 },
+      { w:4, done:6, qa:14, prog:6, todo:14 },
+      { w:5, done:7, qa:19, prog:6, todo:8 },
+      { w:6, done:8, qa:23, prog:6, todo:3 }
+    ];
+    const x = w => 55 + (w - 1) * 92;
+    const y = v => 210 - (v / 40) * 175;
+    const areaPoly = (topFn, botFn) => {
+      const top = data.map(d => x(d.w)+','+y(topFn(d)));
+      const bot = [...data].reverse().map(d => x(d.w)+','+y(botFn(d)));
+      return [...top, ...bot].join(' ');
+    };
+    return `<div class="chart-box">
+      <div class="chart-caption">📈 視覺化輔助圖表：累積流量圖（Cumulative Flow Diagram）</div>
+      <svg viewBox="0 0 560 245" style="width:100%; max-width:560px; height:auto; display:block;">
+        <polygon fill="#16a34a" fill-opacity="0.55" points="${areaPoly(d=>d.done, ()=>0)}" />
+        <polygon fill="#f59e0b" fill-opacity="0.6" points="${areaPoly(d=>d.done+d.qa, d=>d.done)}" />
+        <polygon fill="#3b82f6" fill-opacity="0.45" points="${areaPoly(d=>d.done+d.qa+d.prog, d=>d.done+d.qa)}" />
+        <polygon fill="#94a3b8" fill-opacity="0.3" points="${areaPoly(()=>40, d=>d.done+d.qa+d.prog)}" />
+        <line x1="55" y1="210" x2="520" y2="210" stroke="currentColor" stroke-opacity="0.4" />
+        <line x1="55" y1="30" x2="55" y2="210" stroke="currentColor" stroke-opacity="0.4" />
+        ${[0,10,20,30,40].map(v => `<text x="48" y="${y(v)+4}" font-size="11" fill="currentColor" opacity="0.7" text-anchor="end">${v}</text>`).join('')}
+        ${data.map(d => `<text x="${x(d.w)}" y="228" font-size="11" fill="currentColor" opacity="0.8" text-anchor="middle">W${d.w}</text>`).join('')}
+        <text x="120" y="15" font-size="11" fill="currentColor">■ Done（綠）  ■ Testing/QA（橘）  ■ In Progress（藍）  ■ To Do（灰）</text>
+      </svg>
+    </div>`;
+  }
+  if (qNum === 83) {
+    // Decision Tree SVG
+    return `<div class="chart-box">
+      <div class="chart-caption">🌳 視覺化輔助圖表：決策樹（Decision Tree）</div>
+      <svg viewBox="0 0 580 215" style="width:100%; max-width:580px; height:auto; display:block;">
+        <rect x="20" y="92" width="26" height="26" fill="var(--primary)" rx="3"/>
+        <text x="33" y="109" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">決策</text>
+        <line x1="46" y1="100" x2="180" y2="55" stroke="var(--text-muted)" stroke-width="2"/>
+        <line x1="46" y1="110" x2="180" y2="160" stroke="var(--text-muted)" stroke-width="2"/>
+        <text x="110" y="65" font-size="11.5" font-weight="700" fill="var(--text)">方案 A：自建 (-$100k)</text>
+        <text x="110" y="154" font-size="11.5" font-weight="700" fill="var(--text)">方案 B：採購 (-$130k)</text>
+        <circle cx="192" cy="55" r="12" fill="var(--warn)" />
+        <circle cx="192" cy="160" r="12" fill="var(--warn)" />
+        <line x1="204" y1="50" x2="360" y2="28" stroke="var(--text-muted)" stroke-width="1.5"/>
+        <line x1="204" y1="60" x2="360" y2="82" stroke="var(--text-muted)" stroke-width="1.5"/>
+        <line x1="204" y1="155" x2="360" y2="132" stroke="var(--text-muted)" stroke-width="1.5"/>
+        <line x1="204" y1="165" x2="360" y2="188" stroke="var(--text-muted)" stroke-width="1.5"/>
+        <text x="368" y="32" font-size="11.5" fill="var(--text)">60% 順利過關（額外 $0）</text>
+        <text x="368" y="86" font-size="11.5" fill="var(--danger)">40% 延誤罰款（額外 -$150k）</text>
+        <text x="368" y="136" font-size="11.5" fill="var(--text)">80% 順利整合（額外 $0）</text>
+        <text x="368" y="192" font-size="11.5" fill="var(--danger)">20% 相容調整（額外 -$50k）</text>
+      </svg>
+    </div>`;
+  }
+  return '';
+}
+
+function isQuestionCorrect(q, userAns) {
+  if (!userAns || userAns.length !== q.ans.length) return false;
+  const sortedU = [...userAns].sort().join(',');
+  const sortedA = [...q.ans].sort().join(',');
+  return sortedU === sortedA;
+}
+
+function renderAll() {
+  renderQuestionHost();
+  renderNavigator();
+}
+
+function renderQuestionHost() {
+  const id = state.activeIds[state.currentIndex];
+  const q = getQuestionById(id);
+  const host = document.getElementById('questionHost');
+  const userAns = state.answers[id] || [];
+  const isRevealed = state.submitted || (state.mode === 'practice' && state.checked[id]);
+  const isCorrect = isRevealed && isQuestionCorrect(q, userAns);
+  const isFlagged = !!state.flags[id];
+  const qStrikes = state.strikes[id] || {};
+
+  let badgesHtml = '';
+  if (q.requiredCount > 1) {
+    badgesHtml += `<span class="tag tag-warn">複選題｜已選 ${userAns.length} / 需選 ${q.requiredCount} 項</span>`;
+  } else {
+    badgesHtml += `<span class="tag">單選題</span>`;
+  }
+  if (q.badge && !q.badge.includes('複選')) {
+    badgesHtml += `<span class="tag tag-teal">${q.badge}</span>`;
+  }
+  if (isRevealed) {
+    badgesHtml += `<span class="tag">${q.domain} · ${q.approachRaw}</span>`;
+  }
+
+  const optionsHtml = q.options.map(opt => {
+    const selected = userAns.includes(opt.key);
+    const ansContains = q.ans.includes(opt.key);
+    let cls = 'option-row';
+    if (isRevealed) {
+      if (selected && ansContains) cls += ' correct';
+      else if (selected && !ansContains) cls += ' wrong';
+      else if (!selected && ansContains) cls += ' missed';
+    } else if (selected) {
+      cls += ' selected';
+    }
+    if (qStrikes[opt.key]) cls += ' struck';
+
+    return `<div class="${cls}" oncontextmenu="event.preventDefault(); toggleStrike('${id}', '${opt.key}')">
+      <button type="button" class="option-main" onclick="selectOption('${id}', '${opt.key}')" ${state.submitted ? 'disabled' : ''}>
+        <span class="opt-key">${opt.key}</span>
+        <span class="opt-text">${inlineFormat(opt.text)}</span>
+      </button>
+      <button type="button" class="strike-btn" title="排除此選項（刪除線）" onclick="toggleStrike('${id}', '${opt.key}')">${qStrikes[opt.key] ? '復原' : '劃掉'}</button>
+    </div>`;
+  }).join('');
+
+  let explHtml = '';
+  if (isRevealed) {
+    const statusText = userAns.length === 0 ? '未作答' : (isCorrect ? '✔ 答對！' : '✘ 答錯');
+    const statusCls = isCorrect ? 'ok' : 'bad';
+    explHtml = `<div class="expl-box ${isCorrect ? 'is-correct' : 'is-wrong'}">
+      <div class="expl-head">
+        <span class="expl-status ${statusCls}">${statusText} ｜ 正確答案：${q.ans.join(', ')}</span>
+        <span class="tag">${q.domain}</span>
+      </div>
+      <div class="expl-meta"><strong>2026 ECO 考點</strong>：${q.domain} — ${q.task} ｜ <strong>開發方法</strong>：${q.approachRaw}</div>
+      <div class="expl-body">${mdToHtml(q.explanationMd)}</div>
+    </div>`;
+  }
+
+  const checkBtnHtml = (state.mode === 'practice' && !state.submitted && !state.checked[id])
+    ? `<button class="btn btn-success" onclick="checkPracticeAnswer('${id}')">✔ 立即檢查答案與詳解</button>`
+    : '';
+
+  const qCardHtml = `<div class="card">
+    <div class="q-header">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="q-num">第 ${state.currentIndex + 1} / ${state.activeIds.length} 題（${q.id}）</span>
+        <div class="q-badges">${badgesHtml}</div>
+      </div>
+      <button class="btn btn-sm ${isFlagged ? 'btn-warn' : ''}" onclick="toggleFlag('${id}')">
+        ${isFlagged ? '🚩 已標記複查' : '🏳 標記複查'}
+      </button>
+    </div>
+    <div class="q-stem">${mdToHtml(q.stemMd)}${getCustomGraphicHtml(q.num)}</div>
+    <div class="options-list">${optionsHtml}</div>
+    ${explHtml}
+    <div class="q-footer">
+      <button class="btn" onclick="moveQuestion(-1)" ${state.currentIndex === 0 ? 'disabled' : ''}>← 上一題</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${checkBtnHtml}
+        ${state.currentIndex < state.activeIds.length - 1
+          ? '<button class="btn btn-primary" onclick="moveQuestion(1)">下一題 →</button>'
+          : (!state.submitted ? '<button class="btn btn-primary" onclick="confirmSubmit()">完成並交卷 →</button>' : '')}
+      </div>
+    </div>
+  </div>`;
+
+  if (q.caseStudyId && EXAM_DATA.caseStudies[q.caseStudyId]) {
+    const cs = EXAM_DATA.caseStudies[q.caseStudyId];
+    const collapsed = !!state.caseCollapsed;
+    host.innerHTML = `<div class="split-case-layout">
+      <aside class="card case-pane">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="tag tag-teal">${cs.tag}</span>
+          <button type="button" class="btn btn-sm case-toggle-btn" onclick="toggleCasePane()">${collapsed ? '📄 展開個案背景' : '📄 收合個案背景'}</button>
+        </div>
+        <h4>${cs.title}</h4>
+        <div class="case-body ${collapsed ? 'collapsed' : ''}">${mdToHtml(cs.bodyMd)}</div>
+      </aside>
+      <div>${qCardHtml}</div>
+    </div>`;
+  } else {
+    host.innerHTML = qCardHtml;
+  }
+
+  // Update mobile bar state
+  const mPrev = document.getElementById('mPrevBtn');
+  const mNext = document.getElementById('mNextBtn');
+  const mNav = document.getElementById('mNavBtn');
+  if (mPrev && mNext && mNav) {
+    mPrev.disabled = state.currentIndex === 0;
+    mNav.textContent = '📋 ' + (state.currentIndex + 1) + '/' + state.activeIds.length;
+    if (state.currentIndex >= state.activeIds.length - 1) {
+      mNext.textContent = state.submitted ? '看報告' : '交卷 →';
+      mNext.onclick = state.submitted ? showResultView : confirmSubmit;
+    } else {
+      mNext.textContent = '下題 →';
+      mNext.onclick = () => moveQuestion(1);
+    }
+  }
+}
+
+function toggleCasePane() {
+  state.caseCollapsed = !state.caseCollapsed;
+  renderQuestionHost();
+}
+
+function scrollToNav() {
+  const el = document.getElementById('navCard');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function selectOption(id, key) {
+  if (state.submitted) return;
+  const q = getQuestionById(id);
+  const current = [...(state.answers[id] || [])];
+  if (q.requiredCount === 1) {
+    state.answers[id] = [key];
+  } else {
+    const idx = current.indexOf(key);
+    if (idx >= 0) current.splice(idx, 1);
+    else {
+      if (current.length >= q.requiredCount) current.shift();
+      current.push(key);
+    }
+    state.answers[id] = current;
+  }
+  // Remove strike if user explicitly picks this option
+  if (state.strikes[id] && state.strikes[id][key]) {
+    delete state.strikes[id][key];
+  }
+  saveState();
+  renderAll();
+}
+
+function toggleStrike(id, key) {
+  if (!state.strikes[id]) state.strikes[id] = {};
+  state.strikes[id][key] = !state.strikes[id][key];
+  saveState();
+  renderQuestionHost();
+}
+
+function toggleFlag(id) {
+  state.flags[id] = !state.flags[id];
+  saveState();
+  renderAll();
+}
+
+function checkPracticeAnswer(id) {
+  const userAns = state.answers[id] || [];
+  const q = getQuestionById(id);
+  if (userAns.length < q.requiredCount) {
+    alert('本題需選出 ' + q.requiredCount + ' 個選項後再檢查答案！');
+    return;
+  }
+  state.checked[id] = true;
+  saveState();
+  renderAll();
+}
+
+function moveQuestion(delta) {
+  const next = state.currentIndex + delta;
+  if (next < 0 || next >= state.activeIds.length) return;
+  state.currentIndex = next;
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Break reminder in full exam mode around Q35 and Q70
+  if (state.mode === 'exam' && !state.submitted && state.activeIds.length === 100) {
+    const qNum = state.currentIndex + 1;
+    if (qNum === 36 && !state.breakShown35) {
+      state.breakShown35 = true;
+      state.paused = true;
+      document.getElementById('pauseBtn').textContent = '繼續';
+      document.getElementById('breakText').textContent = '您已完成前 35 題（包含全部個案題組）！計時器已為您自動暫停。';
+      document.getElementById('breakModal').classList.remove('hidden');
+    } else if (qNum === 71 && !state.breakShown70) {
+      state.breakShown70 = true;
+      state.paused = true;
+      document.getElementById('pauseBtn').textContent = '繼續';
+      document.getElementById('breakText').textContent = '您已完成第 70 題，剩下最後 30 題衝刺！計時器已為您自動暫停。';
+      document.getElementById('breakModal').classList.remove('hidden');
+    }
+  }
+}
+
+function jumpToQuestion(idx) {
+  state.currentIndex = idx;
+  saveState();
+  renderAll();
+}
+
+function setNavFilter(f) {
+  state.navFilter = f;
+  renderNavigator();
+}
+
+function renderNavigator() {
+  const total = state.activeIds.length;
+  let answeredCount = 0;
+  state.activeIds.forEach(id => {
+    const q = getQuestionById(id);
+    if ((state.answers[id] || []).length === q.requiredCount) answeredCount++;
+  });
+  document.getElementById('progressLabel').textContent = answeredCount + ' / ' + total;
+  document.getElementById('progressBar').style.width = ((answeredCount / total) * 100).toFixed(1) + '%';
+
+  document.getElementById('submitExamBtn').classList.toggle('hidden', state.submitted);
+  document.getElementById('viewReportBtn').classList.toggle('hidden', !state.submitted);
+  document.getElementById('filterWrongBtn').classList.toggle('hidden', !state.submitted);
+
+  document.querySelectorAll('.nav-filter .btn').forEach(b => {
+    b.classList.toggle('btn-primary', b.dataset.filter === state.navFilter);
+  });
+
+  const grid = document.getElementById('navGrid');
+  const buttons = state.activeIds.map((id, idx) => {
+    const q = getQuestionById(id);
+    const ans = state.answers[id] || [];
+    const done = ans.length > 0;
+    const flagged = !!state.flags[id];
+    const revealed = state.submitted || (state.mode === 'practice' && state.checked[id]);
+    const ok = revealed && isQuestionCorrect(q, ans);
+
+    if (state.navFilter === 'unanswered' && done) return '';
+    if (state.navFilter === 'flagged' && !flagged) return '';
+    if (state.navFilter === 'wrong' && (!state.submitted || ok)) return '';
+
+    let cls = 'nav-dot';
+    if (revealed) cls += ok ? ' res-ok' : ' res-bad';
+    else if (done) cls += ' answered';
+    if (idx === state.currentIndex) cls += ' current';
+    if (flagged) cls += ' flagged';
+
+    return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.id}">${idx + 1}</button>`;
+  }).filter(Boolean);
+  grid.innerHTML = buttons.length > 0
+    ? buttons.join('')
+    : '<div style="grid-column:1/-1; font-size:12.5px; color:var(--text-light); text-align:center; padding:12px 0;">目前無符合此篩選條件的題目</div>';
+}
+
+function confirmSubmit() {
+  const unanswered = state.activeIds.filter(id => {
+    const q = getQuestionById(id);
+    return (state.answers[id] || []).length < q.requiredCount;
+  }).length;
+  const msg = unanswered > 0
+    ? `目前還有 ${unanswered} 題尚未完整作答，確定要提前交卷並計算成績嗎？`
+    : '所有題目皆已作答完成，確定交卷並產出診斷報告？';
+  if (confirm(msg)) submitExam();
+}
+
+function submitExam() {
+  state.submitted = true;
+  stopTimer();
+  document.getElementById('timerPill').classList.add('hidden');
+  saveState();
+  showResultView();
+}
+
+function showResultView() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('mobileBar').classList.add('hidden');
+  document.body.classList.remove('has-quiz-mobile');
+  document.getElementById('resultView').classList.remove('hidden');
+
+  const items = state.activeIds.map(id => {
+    const q = getQuestionById(id);
+    const ok = isQuestionCorrect(q, state.answers[id] || []);
+    return { q, ok };
+  });
+
+  const total = items.length;
+  const correct = items.filter(x => x.ok).length;
+  const pct = Math.round((correct / total) * 100);
+
+  document.getElementById('scorePercent').textContent = pct + '%';
+  document.getElementById('scoreFraction').textContent = `${correct} / ${total} 題`;
+  document.getElementById('scoreRing').style.setProperty('--pct', pct + '%');
+
+  const tier = document.getElementById('pmiTierBadge');
+  let advice = '';
+  if (pct >= 75) {
+    tier.textContent = 'Above Target（高度穩過水準）';
+    tier.className = 'tag tag-green';
+    advice = '您的實戰表現非常優秀！建議維持做題節奏並複習少數錯題，已具備通過最新 PMP 考試的充足把握。';
+  } else if (pct >= 65) {
+    tier.textContent = 'Target（達通過基準線）';
+    tier.className = 'tag';
+    advice = '已達通過門檻！建議針對下方低於 70% 的領域重讀詳解，釐清 2026 ECO 商業環境與混合式心法，即可衝上 Above Target。';
+  } else if (pct >= 55) {
+    tier.textContent = 'Below Target（需重點補強）';
+    tier.className = 'tag tag-warn';
+    advice = '距離穩定通過還差臨門一腳！請善用「錯題組成新練習」功能徹底搞懂錯誤選項的 PMI 心法誤區。';
+  } else {
+    tier.textContent = 'Needs Improvement（建議先讀考綱攻略）';
+    tier.className = 'tag';
+    tier.style.background = 'var(--danger-soft)'; tier.style.color = 'var(--danger)';
+    advice = '建議先研讀考綱心法與逐題詳解，熟悉「先評估再行動」、「商業環境 26% 治理合規」與「僕人式領導」原則後再二刷。';
+  }
+  document.getElementById('scoreSummaryText').textContent = advice;
+
+  // Domain bars
+  const domains = [
+    { key: 'People', label: '人員 People (33%)', color: '#2563eb' },
+    { key: 'Process', label: '過程 Process (41%)', color: '#0f766e' },
+    { key: 'Business Environment', label: '商業環境 Business Env (26%)', color: '#d97706' }
+  ];
+  document.getElementById('domainBars').innerHTML = domains.map(d => {
+    const sub = items.filter(x => x.q.domain === d.key);
+    if (sub.length === 0) return '';
+    const subOk = sub.filter(x => x.ok).length;
+    const subPct = Math.round((subOk / sub.length) * 100);
+    return `<div class="d-row">
+      <strong>${d.label}</strong>
+      <div class="d-track"><div class="d-fill" style="width:${subPct}%; background:${d.color};"></div></div>
+      <span style="text-align:right; font-weight:700;">${subOk}/${sub.length} (${subPct}%)</span>
+    </div>`;
+  }).join('');
+
+  // Extra stats
+  const calcStats = (label, pred) => {
+    const sub = items.filter(pred);
+    if (sub.length === 0) return '';
+    const ok = sub.filter(x => x.ok).length;
+    return `<div class="stat-card"><div class="k">${label}</div><div class="v">${Math.round((ok/sub.length)*100)}% <span style="font-size:13px; color:var(--text-light);">(${ok}/${sub.length})</span></div></div>`;
+  };
+  document.getElementById('extraStatsGrid').innerHTML =
+    calcStats('敏捷與混合式（Agile/Hybrid）', x => x.q.approach !== 'Predictive') +
+    calcStats('預測式（Predictive）', x => x.q.approach === 'Predictive') +
+    calcStats('跨題個案組（Q001–Q010）', x => !!x.q.caseStudyId) +
+    calcStats('複選／配對／圖表計算題', x => x.q.requiredCount > 1 || x.q.badge.includes('配對') || [5,21,37,52,68,83,87].includes(x.q.num));
+
+  const wrongCount = total - correct;
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrongCount === 0);
+}
+
+function reviewQuestions(filter) {
+  state.navFilter = filter;
+  if (filter === 'wrong') {
+    const firstWrongIdx = state.activeIds.findIndex(id => !isQuestionCorrect(getQuestionById(id), state.answers[id] || []));
+    state.currentIndex = firstWrongIdx >= 0 ? firstWrongIdx : 0;
+  } else {
+    state.currentIndex = 0;
+  }
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.getElementById('mobileBar').classList.remove('hidden');
+  document.body.classList.add('has-quiz-mobile');
+  renderAll();
+}
+
+function startWrongRetry() {
+  const wrongIds = state.activeIds.filter(id => !isQuestionCorrect(getQuestionById(id), state.answers[id] || []));
+  if (wrongIds.length === 0) return;
+  startQuiz('practice', 'wrong', wrongIds);
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (!document.getElementById('guideModal').classList.contains('hidden')) {
+    if (e.key === 'Escape') closeGuide();
+    return;
+  }
+  if (e.key === 'ArrowLeft') moveQuestion(-1);
+  else if (e.key === 'ArrowRight') moveQuestion(1);
+  else if (e.key.toLowerCase() === 'f') {
+    toggleFlag(state.activeIds[state.currentIndex]);
+  } else if (['1','2','3','4','5'].includes(e.key)) {
+    const id = state.activeIds[state.currentIndex];
+    const q = getQuestionById(id);
+    const idx = parseInt(e.key, 10) - 1;
+    if (q.options[idx]) selectOption(id, q.options[idx].key);
+  }
+});
+</script>
+</body>
+</html>
