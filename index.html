@@ -352,6 +352,31 @@
   }
   .modal h2 { margin-top: 0; font-size: 20px; }
   .shortcut-bar { font-size: 12px; color: var(--text-light); margin-top: 12px; text-align: center; }
+  .sync-section {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .sync-section h3 { margin: 0 0 6px; font-size: 15.5px; display: flex; align-items: center; gap: 6px; }
+  .sync-section p { margin: 0 0 10px; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+  .sync-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sync-input, .sync-textarea {
+    width: 100%; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); color: var(--text); font-family: inherit;
+    padding: 8px 10px; font-size: 13.5px;
+  }
+  .sync-textarea { min-height: 76px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; resize: vertical; }
+  .sync-status-line { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-light); display: inline-block; flex-shrink: 0; }
+  .sync-dot.ok { background: var(--success); }
+  .sync-dot.busy { background: var(--warn); }
+  .sync-dot.err { background: var(--danger); }
+  .toast {
+    position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 90;
+    background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    max-width: 92vw; text-align: center; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  [data-theme="dark"] .toast { background: #e2e8f0; color: #0f172a; }
   .mobile-bar { display: none; }
   .case-toggle-btn { display: none; }
   @media (max-width: 900px) {
@@ -397,6 +422,9 @@
       <span id="timerText">135:00</span>
       <button id="pauseBtn" class="btn btn-sm btn-ghost" style="padding:2px 6px;">暫停</button>
     </div>
+    <button id="syncBtn" class="btn btn-sm" onclick="openSyncModal()" title="手機與電腦跨裝置同步進度">
+      <span id="syncBtnDot" class="sync-dot" style="display:none;"></span>☁️ 跨裝置同步
+    </button>
     <button id="guideBtn" class="btn btn-sm">📘 2026 考綱心法</button>
     <button id="themeBtn" class="btn btn-sm" title="切換深色／淺色模式">🌓 主題</button>
     <button id="homeBtn" class="btn btn-sm hidden">🏠 回首頁</button>
@@ -583,6 +611,64 @@
   <button id="mNextBtn" type="button" class="btn btn-primary" onclick="moveQuestion(1)">下題 →</button>
 </div>
 
+<!-- SYNC MODAL -->
+<div id="syncModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSyncModal()">
+  <div class="modal" style="max-width:680px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="margin:0;">☁️ 手機 ⇄ 電腦跨裝置進度同步</h2>
+      <button class="btn btn-sm" onclick="closeSyncModal()">關閉 ✕</button>
+    </div>
+
+    <div class="sync-section">
+      <h3>⚡ 方式一：免設定一鍵同步（立即可用）</h3>
+      <p>產生包含<strong>第一回與第二回完整進度</strong>（含題目／選項洗牌順序、答案、刪除線、標記、剩餘時間）的專屬連結或同步碼，傳給自己後在另一台裝置打開即可無縫接續。</p>
+      <div class="sync-row" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="copySyncLink()">🔗 複製一鍵同步連結</button>
+        <button type="button" class="btn btn-sm" onclick="copySyncCode()">📋 複製同步碼</button>
+        <button type="button" class="btn btn-sm" onclick="exportSyncFile()">💾 下載備份檔</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          📂 匯入備份檔
+          <input type="file" id="importSyncFileInput" accept=".json,application/json" style="display:none;" onchange="importSyncFile(event)" />
+        </label>
+      </div>
+      <textarea id="syncCodeInput" class="sync-textarea" placeholder="在此貼上另一台裝置複製的「同步碼」或完整「同步連結」，再點擊下方還原按鈕..."></textarea>
+      <div class="sync-row" style="margin-top:8px;">
+        <button type="button" class="btn btn-success btn-sm" onclick="importFromTextarea()">⬇ 還原貼上的進度</button>
+        <span id="manualSyncMsg" style="font-size:12.5px; color:var(--text-muted);"></span>
+      </div>
+    </div>
+
+    <div class="sync-section" style="margin-bottom:0;">
+      <h3>☁️ 方式二：全自動雲端同步（私人 GitHub Gist，免複製貼上）</h3>
+      <p>只要在手機和電腦各輸入一次你自己的 GitHub <strong><code>gist</code> 權限 Token</strong>，之後每次答題會自動背景同步至你的私密 Gist（Token <strong>只存在本機瀏覽器</strong>，絕不會寫入公開網頁）。</p>
+      <details style="margin-bottom:10px; font-size:12.5px; color:var(--text-muted);">
+        <summary style="cursor:pointer; font-weight:700; color:var(--primary);">點此查看 30 秒取得 Token 教學</summary>
+        <ol style="margin:6px 0 0 18px; line-height:1.7;">
+          <li>打開 <a href="https://github.com/settings/tokens/new?scopes=gist&description=PMP-2026-Sync" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">GitHub 新增 Token 頁面（已預設勾選 <code>gist</code>）</a></li>
+          <li>Expiration 建議選 <code>90 days</code> 或 <code>No expiration</code>，滑到最下方按 <strong>Generate token</strong></li>
+          <li>複製產生的 <code>ghp_...</code> 字串貼到下方（手機與電腦貼同一把即可自動找到同一個私密 Gist）</li>
+        </ol>
+      </details>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <input id="gistTokenInput" type="password" class="sync-input" style="flex:1; min-width:200px;" placeholder="貼上 GitHub Token（僅需 gist 權限，例如 ghp_...）" autocomplete="off" />
+        <button type="button" class="btn btn-primary btn-sm" onclick="connectAndSyncGist()">連結並立即同步</button>
+      </div>
+      <div id="gistConnectedControls" class="sync-row hidden" style="margin-top:8px;">
+        <button type="button" class="btn btn-success btn-sm" onclick="syncWithGist('auto')">🔄 立即雙向同步</button>
+        <button type="button" class="btn btn-sm" onclick="syncWithGist('push')">⬆ 本機覆蓋雲端</button>
+        <button type="button" class="btn btn-sm" onclick="syncWithGist('pull')">⬇ 雲端覆蓋本機</button>
+        <button type="button" class="btn btn-sm btn-warn" onclick="disconnectGist()">中斷連結</button>
+      </div>
+      <div class="sync-status-line">
+        <span id="cloudStatusDot" class="sync-dot"></span>
+        <span id="cloudStatusText">尚未連結雲端自動同步</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
 <!-- BREAK MODAL -->
 <div id="breakModal" class="modal-backdrop hidden">
   <div class="modal" style="max-width:480px; text-align:center;">
@@ -692,7 +778,481 @@ function toggleTheme(forceDark) {
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   localStorage.setItem('pmp_theme', isDark ? 'dark' : 'light');
   state.dark = isDark;
+  if (typeof updateSyncUI === 'function') updateSyncUI();
 }
+
+function showToast(msg, ms = 3200) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.add('hidden'), ms);
+}
+
+// ===== Cross-Device Sync Engine (Link/Code/File + Optional Private GitHub Gist) =====
+const GIST_CFG_KEY = 'pmp_2026_gist_cfg';
+const GIST_DESC = 'PMP-2026-Mock-Exam-Progress';
+const GIST_FILENAME = 'pmp_2026_progress.json';
+let cloudPushTimer = null;
+let cloudSyncInFlight = false;
+let lastCloudState = 'idle'; // 'idle' | 'ok' | 'busy' | 'err'
+let lastCloudMsg = '尚未連結雲端自動同步';
+
+function getGistCfg() {
+  try {
+    const raw = localStorage.getItem(GIST_CFG_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function saveGistCfg(cfg) {
+  try {
+    if (!cfg) localStorage.removeItem(GIST_CFG_KEY);
+    else localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg));
+  } catch (e) {}
+}
+
+function buildSyncBundle() {
+  const sets = {};
+  ['set1', 'set2'].forEach(sid => {
+    try {
+      const raw = localStorage.getItem(getStorageKey(sid));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.activeIds) && parsed.activeIds.length > 0) {
+          if (!parsed.updatedAt) parsed.updatedAt = 1;
+          sets[sid] = parsed;
+        }
+      }
+    } catch (e) {}
+  });
+  return {
+    v: 1,
+    activeSet: currentSetId,
+    exportedAt: Date.now(),
+    sets
+  };
+}
+
+function summarizeBundle(bundle) {
+  const parts = [];
+  ['set1', 'set2'].forEach(sid => {
+    const s = bundle && bundle.sets && bundle.sets[sid];
+    if (!s || !Array.isArray(s.activeIds)) return;
+    const ans = Object.keys(s.answers || {}).filter(k => (s.answers[k] || []).length > 0).length;
+    const label = sid === 'set2' ? '第二回' : '第一回';
+    const done = s.submitted ? '（已交卷）' : '';
+    parts.push(`${label}：${ans}/${s.activeIds.length} 題${done}`);
+  });
+  return parts.length ? parts.join(' ｜ ') : '（空白進度）';
+}
+
+function applySyncBundle(bundle, mode) {
+  // mode: 'merge' (keep newer updatedAt per set) | 'overwrite' (replace with incoming)
+  if (!bundle || typeof bundle !== 'object' || !bundle.sets) return false;
+  let changed = false;
+  ['set1', 'set2'].forEach(sid => {
+    const incoming = bundle.sets[sid];
+    if (!incoming || !Array.isArray(incoming.activeIds) || incoming.activeIds.length === 0) return;
+    const key = getStorageKey(sid);
+    let local = null;
+    try { local = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    const localTs = (local && local.updatedAt) ? Number(local.updatedAt) : 0;
+    const remoteTs = incoming.updatedAt ? Number(incoming.updatedAt) : 1;
+    if (mode === 'overwrite' || !local || remoteTs > localTs) {
+      try { localStorage.setItem(key, JSON.stringify({ ...incoming, updatedAt: remoteTs })); } catch (e) {}
+      changed = true;
+    }
+  });
+  if (changed && bundle.activeSet && EXAM_SETS[bundle.activeSet] && mode === 'overwrite') {
+    currentSetId = bundle.activeSet;
+    try { localStorage.setItem(ACTIVE_SET_KEY, currentSetId); } catch (e) {}
+  }
+  return changed;
+}
+
+function bytesToBase64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBytes(str) {
+  const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = b64 + '==='.slice((b64.length + 3) % 4);
+  const bin = atob(pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function encodeSyncPayload(bundle) {
+  const jsonBytes = new TextEncoder().encode(JSON.stringify(bundle));
+  if (typeof CompressionStream !== 'undefined') {
+    try {
+      const cs = new CompressionStream('deflate-raw');
+      const writer = cs.writable.getWriter();
+      writer.write(jsonBytes);
+      writer.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      return 'z1.' + bytesToBase64Url(new Uint8Array(buf));
+    } catch (e) {}
+  }
+  return 'j1.' + bytesToBase64Url(jsonBytes);
+}
+
+async function decodeSyncPayload(rawInput) {
+  let text = String(rawInput || '').trim();
+  const hashMatch = text.match(/#sync=([A-Za-z0-9._-]+)/);
+  if (hashMatch) text = hashMatch[1];
+  if (text.startsWith('z1.')) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('此瀏覽器版本過舊不支援壓縮碼解碼，請改用 JSON 備份檔');
+    }
+    const compressed = base64UrlToBytes(text.slice(3));
+    const ds = new DecompressionStream('deflate-raw');
+    const writer = ds.writable.getWriter();
+    writer.write(compressed);
+    writer.close();
+    const buf = await new Response(ds.readable).arrayBuffer();
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+  if (text.startsWith('j1.')) {
+    return JSON.parse(new TextDecoder().decode(base64UrlToBytes(text.slice(3))));
+  }
+  // Allow raw JSON paste as well
+  if (text.startsWith('{')) return JSON.parse(text);
+  throw new Error('同步碼格式無法辨識，請確認完整複製');
+}
+
+function setCloudStatus(kind, msg) {
+  lastCloudState = kind;
+  lastCloudMsg = msg;
+  updateSyncUI();
+}
+
+function updateSyncUI() {
+  const cfg = getGistCfg();
+  const dot = document.getElementById('cloudStatusDot');
+  const txt = document.getElementById('cloudStatusText');
+  const btnDot = document.getElementById('syncBtnDot');
+  const controls = document.getElementById('gistConnectedControls');
+  const input = document.getElementById('gistTokenInput');
+  if (dot) dot.className = 'sync-dot' + (lastCloudState === 'idle' ? '' : ' ' + lastCloudState);
+  if (txt) txt.textContent = lastCloudMsg;
+  if (btnDot) {
+    if (cfg && cfg.token) {
+      btnDot.style.display = 'inline-block';
+      btnDot.className = 'sync-dot' + (lastCloudState === 'idle' ? ' ok' : ' ' + lastCloudState);
+    } else {
+      btnDot.style.display = 'none';
+    }
+  }
+  if (controls) controls.classList.toggle('hidden', !(cfg && cfg.token));
+  if (input && cfg && cfg.token && !input.value) input.value = cfg.token;
+}
+
+function openSyncModal() {
+  updateSyncUI();
+  document.getElementById('manualSyncMsg').textContent = '';
+  document.getElementById('syncModal').classList.remove('hidden');
+}
+
+function closeSyncModal() {
+  document.getElementById('syncModal').classList.add('hidden');
+}
+
+async function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copySyncLink() {
+  const bundle = buildSyncBundle();
+  if (Object.keys(bundle.sets).length === 0) {
+    document.getElementById('manualSyncMsg').textContent = '目前還沒有可同步的作答進度';
+    return;
+  }
+  const code = await encodeSyncPayload(bundle);
+  const baseUrl = window.location.href.split('#')[0];
+  const url = baseUrl + '#sync=' + code;
+  const ok = await copyTextSafe(url);
+  document.getElementById('syncCodeInput').value = url;
+  document.getElementById('manualSyncMsg').textContent = ok
+    ? `✔ 已複製同步連結（${url.length} 字元），傳到另一台裝置打開即可！`
+    : '已產生連結於下方文字框，請手動全選複製';
+}
+
+async function copySyncCode() {
+  const bundle = buildSyncBundle();
+  if (Object.keys(bundle.sets).length === 0) {
+    document.getElementById('manualSyncMsg').textContent = '目前還沒有可同步的作答進度';
+    return;
+  }
+  const code = await encodeSyncPayload(bundle);
+  const ok = await copyTextSafe(code);
+  document.getElementById('syncCodeInput').value = code;
+  document.getElementById('manualSyncMsg').textContent = ok
+    ? `✔ 已複製同步碼（${code.length} 字元）`
+    : '已產生同步碼於下方文字框，請手動全選複製';
+}
+
+function exportSyncFile() {
+  const bundle = buildSyncBundle();
+  const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const d = new Date();
+  const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  a.download = `pmp-2026-progress-${stamp}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  document.getElementById('manualSyncMsg').textContent = '✔ 已下載備份檔';
+}
+
+function importSyncFile(evt) {
+  const file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const bundle = JSON.parse(String(reader.result));
+      confirmAndApplyImportedBundle(bundle);
+    } catch (e) {
+      document.getElementById('manualSyncMsg').textContent = '✘ 檔案格式錯誤：' + e.message;
+    }
+    evt.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+async function importFromTextarea() {
+  const val = document.getElementById('syncCodeInput').value.trim();
+  if (!val) {
+    document.getElementById('manualSyncMsg').textContent = '請先貼上同步連結或同步碼';
+    return;
+  }
+  try {
+    const bundle = await decodeSyncPayload(val);
+    confirmAndApplyImportedBundle(bundle);
+  } catch (e) {
+    document.getElementById('manualSyncMsg').textContent = '✘ ' + e.message;
+  }
+}
+
+function confirmAndApplyImportedBundle(bundle) {
+  if (!bundle || !bundle.sets || Object.keys(bundle.sets).length === 0) {
+    alert('此同步資料中沒有有效的作答進度。');
+    return;
+  }
+  const summary = summarizeBundle(bundle);
+  if (!confirm(`偵測到跨裝置進度：\n${summary}\n\n確定要用這份進度覆蓋本機紀錄嗎？`)) return;
+  applySyncBundle(bundle, 'overwrite');
+  if (document.getElementById('quizView').classList.contains('hidden')) {
+    renderLandingResume();
+  } else {
+    const raw = localStorage.getItem(getStorageKey());
+    if (raw) {
+      state = { ...state, ...JSON.parse(raw) };
+      enterQuizView();
+    } else {
+      goHome();
+    }
+  }
+  document.getElementById('manualSyncMsg').textContent = '✔ 已還原：' + summary;
+  showToast('☁️ 已成功還原跨裝置進度！');
+  scheduleCloudPush();
+}
+
+async function checkUrlSyncHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#sync=')) return;
+  const code = hash.slice(6);
+  try {
+    const bundle = await decodeSyncPayload(code);
+    // Clear hash so refreshing later doesn't re-prompt
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    confirmAndApplyImportedBundle(bundle);
+  } catch (e) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    showToast('同步連結無效或已截斷：' + e.message, 4500);
+  }
+}
+
+async function gistApi(token, endpoint, opts = {}) {
+  const res = await fetch('https://api.github.com' + endpoint, {
+    ...opts,
+    headers: {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + token,
+      'Content-Type': 'application/json',
+      ...(opts.headers || {})
+    }
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`GitHub API ${res.status}` + (res.status === 401 ? '（Token 無效或已過期）' : (errText ? '：' + errText.slice(0, 80) : '')));
+  }
+  return res.json();
+}
+
+async function findOrCreateGistId(token, existingId) {
+  if (existingId) {
+    try {
+      const g = await gistApi(token, '/gists/' + existingId);
+      if (g && g.id) return g;
+    } catch (e) {}
+  }
+  const list = await gistApi(token, '/gists?per_page=100');
+  const found = list.find(g => g.description === GIST_DESC && g.files && g.files[GIST_FILENAME]);
+  if (found) {
+    return await gistApi(token, '/gists/' + found.id);
+  }
+  const bundle = buildSyncBundle();
+  return await gistApi(token, '/gists', {
+    method: 'POST',
+    body: JSON.stringify({
+      description: GIST_DESC,
+      public: false,
+      files: { [GIST_FILENAME]: { content: JSON.stringify(bundle) } }
+    })
+  });
+}
+
+async function connectAndSyncGist() {
+  const token = document.getElementById('gistTokenInput').value.trim();
+  if (!token) {
+    setCloudStatus('err', '請先貼上具備 gist 權限的 GitHub Token');
+    return;
+  }
+  saveGistCfg({ token, gistId: null });
+  await syncWithGist('auto');
+}
+
+function disconnectGist() {
+  if (!confirm('確定要中斷本機的雲端自動同步連結？（雲端 Gist 與本機作答紀錄皆會保留）')) return;
+  saveGistCfg(null);
+  document.getElementById('gistTokenInput').value = '';
+  setCloudStatus('idle', '已中斷雲端自動同步');
+}
+
+function scheduleCloudPush() {
+  const cfg = getGistCfg();
+  if (!cfg || !cfg.token) return;
+  clearTimeout(cloudPushTimer);
+  cloudPushTimer = setTimeout(() => { syncWithGist('push', true); }, 2500);
+}
+
+async function syncWithGist(direction = 'auto', silent = false) {
+  const cfg = getGistCfg();
+  if (!cfg || !cfg.token || cloudSyncInFlight) return;
+  cloudSyncInFlight = true;
+  if (!silent) setCloudStatus('busy', '正在與私密 GitHub Gist 同步...');
+  try {
+    const gist = await findOrCreateGistId(cfg.token, cfg.gistId);
+    if (cfg.gistId !== gist.id) {
+      cfg.gistId = gist.id;
+      saveGistCfg(cfg);
+    }
+    const remoteRaw = gist.files && gist.files[GIST_FILENAME] && gist.files[GIST_FILENAME].content;
+    let remote = null;
+    try { remote = remoteRaw ? JSON.parse(remoteRaw) : null; } catch (e) {}
+    const local = buildSyncBundle();
+
+    let pulledNewer = false;
+    let needPush = false;
+
+    if (direction === 'pull') {
+      if (remote && remote.sets && Object.keys(remote.sets).length > 0) {
+        applySyncBundle(remote, 'overwrite');
+        pulledNewer = true;
+      }
+    } else if (direction === 'push') {
+      needPush = true;
+    } else {
+      // Smart per-set timestamp merge
+      const merged = { v: 1, activeSet: currentSetId, exportedAt: Date.now(), sets: {} };
+      ['set1', 'set2'].forEach(sid => {
+        const l = local.sets[sid];
+        const r = remote && remote.sets ? remote.sets[sid] : null;
+        const lTs = l && l.updatedAt ? Number(l.updatedAt) : 0;
+        const rTs = r && r.updatedAt ? Number(r.updatedAt) : 0;
+        if (r && rTs > lTs) {
+          merged.sets[sid] = r;
+          pulledNewer = true;
+        } else if (l) {
+          merged.sets[sid] = l;
+          if (!r || lTs > rTs) needPush = true;
+        }
+      });
+      if (pulledNewer) applySyncBundle(merged, 'merge');
+    }
+
+    if (needPush) {
+      const payloadToPush = direction === 'push' ? local : buildSyncBundle();
+      await gistApi(cfg.token, '/gists/' + gist.id, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          files: { [GIST_FILENAME]: { content: JSON.stringify(payloadToPush) } }
+        })
+      });
+    }
+
+    if (pulledNewer) {
+      const inQuiz = !document.getElementById('quizView').classList.contains('hidden');
+      if (!inQuiz) {
+        renderLandingResume();
+        if (!silent) showToast('☁️ 已從雲端同步最新進度！');
+      } else {
+        const currentRaw = localStorage.getItem(getStorageKey());
+        const currentAnsCount = Object.keys(state.answers || {}).filter(k => (state.answers[k] || []).length > 0).length;
+        if (direction === 'pull' || currentAnsCount === 0 || confirm('偵測到雲端有較新的作答進度，要立即套用嗎？')) {
+          if (currentRaw) {
+            state = { ...state, ...JSON.parse(currentRaw) };
+            enterQuizView();
+          }
+          showToast('☁️ 已更新為雲端最新進度！');
+        }
+      }
+    }
+
+    const t = new Date();
+    const ts = `${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}:${String(t.getSeconds()).padStart(2,'0')}`;
+    const action = pulledNewer && needPush ? '雙向合併完成' : (pulledNewer ? '已從雲端更新' : (needPush ? '已上傳至雲端' : '已是最新進度'));
+    setCloudStatus('ok', `${action}（${ts}）`);
+  } catch (e) {
+    setCloudStatus('err', '同步失敗：' + e.message);
+    if (!silent) showToast('雲端同步失敗：' + e.message, 4200);
+  } finally {
+    cloudSyncInFlight = false;
+  }
+}
+
+// Auto-sync on tab return and page startup
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && getGistCfg() && getGistCfg().token) {
+    syncWithGist('auto', true);
+  }
+});
+(function initSyncOnBoot() {
+  const cfg = getGistCfg();
+  if (cfg && cfg.token) {
+    setCloudStatus('idle', '已連結私密 GitHub Gist，準備同步...');
+    setTimeout(() => syncWithGist('auto', true), 400);
+  }
+  setTimeout(checkUrlSyncHash, 150);
+})();
 
 document.getElementById('themeBtn').addEventListener('click', () => toggleTheme());
 document.getElementById('guideBtn').addEventListener('click', () => document.getElementById('guideModal').classList.remove('hidden'));
@@ -751,8 +1311,10 @@ document.getElementById('discardSaveBtn').addEventListener('click', () => {
   renderLandingResume();
 });
 
-function saveState() {
+function saveState(skipSync = false) {
+  if (!skipSync) state.updatedAt = Date.now();
   try { localStorage.setItem(getStorageKey(), JSON.stringify(state)); } catch (e) {}
+  if (!skipSync) scheduleCloudPush();
 }
 
 function getFilteredIds(filterKey) {
@@ -826,7 +1388,7 @@ function enterQuizView() {
 
 function goHome() {
   stopTimer();
-  saveState();
+  if (state.activeIds && state.activeIds.length > 0) saveState(true);
   document.getElementById('quizView').classList.add('hidden');
   document.getElementById('resultView').classList.add('hidden');
   document.getElementById('landingView').classList.remove('hidden');
@@ -845,7 +1407,7 @@ function startTimer() {
     if (state.secondsLeft > 0) {
       state.secondsLeft--;
       updateTimerUI();
-      if (state.secondsLeft % 10 === 0) saveState();
+      if (state.secondsLeft % 10 === 0) saveState(true);
     } else {
       stopTimer();
       alert('測驗時間到！系統將自動為您交卷並計算成績。');
@@ -1700,6 +2262,10 @@ function startWrongRetry() {
 // Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
   if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (!document.getElementById('syncModal').classList.contains('hidden')) {
+    if (e.key === 'Escape') closeSyncModal();
+    return;
+  }
   if (!document.getElementById('guideModal').classList.contains('hidden')) {
     if (e.key === 'Escape') closeGuide();
     return;
