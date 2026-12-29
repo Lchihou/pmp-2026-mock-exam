@@ -422,8 +422,8 @@
       <span id="timerText">135:00</span>
       <button id="pauseBtn" class="btn btn-sm btn-ghost" style="padding:2px 6px;">暫停</button>
     </div>
-    <button id="syncBtn" class="btn btn-sm" onclick="openSyncModal()" title="手機與電腦跨裝置同步進度">
-      <span id="syncBtnDot" class="sync-dot" style="display:none;"></span>☁️ 跨裝置同步
+    <button id="syncBtn" class="btn btn-sm" onclick="openSyncModal()" title="Google 帳號免 Token 全自動跨裝置同步">
+      <span id="syncBtnDot" class="sync-dot" style="display:none;"></span><span id="syncBtnLabel">☁️ 雲端同步</span>
     </button>
     <button id="guideBtn" class="btn btn-sm">📘 2026 考綱心法</button>
     <button id="themeBtn" class="btn btn-sm" title="切換深色／淺色模式">🌓 主題</button>
@@ -613,17 +613,49 @@
 
 <!-- SYNC MODAL -->
 <div id="syncModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSyncModal()">
-  <div class="modal" style="max-width:680px;">
+  <div class="modal" style="max-width:640px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="margin:0;">☁️ 手機 ⇄ 電腦跨裝置進度同步</h2>
+      <h2 style="margin:0;">☁️ 手機 ⇄ 電腦即時自動互通</h2>
       <button class="btn btn-sm" onclick="closeSyncModal()">關閉 ✕</button>
     </div>
 
-    <div class="sync-section">
-      <h3>⚡ 方式一：免設定一鍵同步（立即可用）</h3>
-      <p>產生包含<strong>第一回與第二回完整進度</strong>（含題目／選項洗牌順序、答案、刪除線、標記、剩餘時間）的專屬連結或同步碼，傳給自己後在另一台裝置打開即可無縫接續。</p>
+    <div class="sync-section" style="border-color:var(--primary-border); background:var(--primary-soft);">
+      <h3>⚡ Google 帳號一鍵登入（免 Token・即時秒同步）</h3>
+      <p>在手機與電腦都點一次 <strong>Google 登入</strong>（同一個帳號），之後每答一題都會即時自動互通至雲端資料庫，完全不用複製貼上或申請 Token。</p>
+
+      <div id="fbSignedOutBox" class="sync-row">
+        <button type="button" id="googleSignInBtn" class="btn btn-primary" onclick="signInWithGoogle()">
+          <span style="font-weight:900; background:#fff; color:#1d4ed8; border-radius:4px; padding:0 5px; font-size:13px;">G</span>
+          使用 Google 帳號登入並自動同步
+        </button>
+      </div>
+
+      <div id="fbSignedInBox" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--border); padding:10px 12px; border-radius:10px;">
+          <img id="fbUserPhoto" src="" alt="" style="width:32px; height:32px; border-radius:50%; object-fit:cover; display:none;" />
+          <div style="flex:1; min-width:160px;">
+            <div id="fbUserName" style="font-weight:700; font-size:14px;"></div>
+            <div id="fbUserEmail" style="font-size:12px; color:var(--text-muted);"></div>
+          </div>
+          <button type="button" class="btn btn-sm btn-warn" onclick="signOutGoogle()">登出</button>
+        </div>
+        <div class="sync-row">
+          <button type="button" class="btn btn-success btn-sm" onclick="forceCloudSync()">🔄 立即雙向同步</button>
+          <button type="button" class="btn btn-sm" onclick="forceCloudPushAll()">⬆ 上傳本機兩回進度</button>
+        </div>
+      </div>
+
+      <div class="sync-status-line">
+        <span id="cloudStatusDot" class="sync-dot"></span>
+        <span id="cloudStatusText">尚未登入 Google 帳號（目前僅存於本機瀏覽器）</span>
+      </div>
+    </div>
+
+    <details class="sync-section" style="margin-bottom:0;">
+      <summary style="cursor:pointer; font-weight:700; font-size:14px; color:var(--text-muted);">備用方式：免登入同步連結／同步碼／JSON 備份檔</summary>
+      <p style="margin-top:8px;">若暫時不想登入帳號，也可產生含<strong>第一回與第二回完整進度</strong>的連結或備份檔手動還原。</p>
       <div class="sync-row" style="margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="copySyncLink()">🔗 複製一鍵同步連結</button>
+        <button type="button" class="btn btn-sm" onclick="copySyncLink()">🔗 複製一鍵同步連結</button>
         <button type="button" class="btn btn-sm" onclick="copySyncCode()">📋 複製同步碼</button>
         <button type="button" class="btn btn-sm" onclick="exportSyncFile()">💾 下載備份檔</button>
         <label class="btn btn-sm" style="cursor:pointer;">
@@ -636,34 +668,7 @@
         <button type="button" class="btn btn-success btn-sm" onclick="importFromTextarea()">⬇ 還原貼上的進度</button>
         <span id="manualSyncMsg" style="font-size:12.5px; color:var(--text-muted);"></span>
       </div>
-    </div>
-
-    <div class="sync-section" style="margin-bottom:0;">
-      <h3>☁️ 方式二：全自動雲端同步（私人 GitHub Gist，免複製貼上）</h3>
-      <p>只要在手機和電腦各輸入一次你自己的 GitHub <strong><code>gist</code> 權限 Token</strong>，之後每次答題會自動背景同步至你的私密 Gist（Token <strong>只存在本機瀏覽器</strong>，絕不會寫入公開網頁）。</p>
-      <details style="margin-bottom:10px; font-size:12.5px; color:var(--text-muted);">
-        <summary style="cursor:pointer; font-weight:700; color:var(--primary);">點此查看 30 秒取得 Token 教學</summary>
-        <ol style="margin:6px 0 0 18px; line-height:1.7;">
-          <li>打開 <a href="https://github.com/settings/tokens/new?scopes=gist&description=PMP-2026-Sync" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">GitHub 新增 Token 頁面（已預設勾選 <code>gist</code>）</a></li>
-          <li>Expiration 建議選 <code>90 days</code> 或 <code>No expiration</code>，滑到最下方按 <strong>Generate token</strong></li>
-          <li>複製產生的 <code>ghp_...</code> 字串貼到下方（手機與電腦貼同一把即可自動找到同一個私密 Gist）</li>
-        </ol>
-      </details>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-        <input id="gistTokenInput" type="password" class="sync-input" style="flex:1; min-width:200px;" placeholder="貼上 GitHub Token（僅需 gist 權限，例如 ghp_...）" autocomplete="off" />
-        <button type="button" class="btn btn-primary btn-sm" onclick="connectAndSyncGist()">連結並立即同步</button>
-      </div>
-      <div id="gistConnectedControls" class="sync-row hidden" style="margin-top:8px;">
-        <button type="button" class="btn btn-success btn-sm" onclick="syncWithGist('auto')">🔄 立即雙向同步</button>
-        <button type="button" class="btn btn-sm" onclick="syncWithGist('push')">⬆ 本機覆蓋雲端</button>
-        <button type="button" class="btn btn-sm" onclick="syncWithGist('pull')">⬇ 雲端覆蓋本機</button>
-        <button type="button" class="btn btn-sm btn-warn" onclick="disconnectGist()">中斷連結</button>
-      </div>
-      <div class="sync-status-line">
-        <span id="cloudStatusDot" class="sync-dot"></span>
-        <span id="cloudStatusText">尚未連結雲端自動同步</span>
-      </div>
-    </div>
+    </details>
   </div>
 </div>
 
@@ -790,28 +795,11 @@ function showToast(msg, ms = 3200) {
   showToast._t = setTimeout(() => el.classList.add('hidden'), ms);
 }
 
-// ===== Cross-Device Sync Engine (Link/Code/File + Optional Private GitHub Gist) =====
-const GIST_CFG_KEY = 'pmp_2026_gist_cfg';
-const GIST_DESC = 'PMP-2026-Mock-Exam-Progress';
-const GIST_FILENAME = 'pmp_2026_progress.json';
+// ===== Cross-Device Sync Engine (Firebase Google Auth + Firestore Realtime + Link/Code/File Backup) =====
 let cloudPushTimer = null;
-let cloudSyncInFlight = false;
 let lastCloudState = 'idle'; // 'idle' | 'ok' | 'busy' | 'err'
-let lastCloudMsg = '尚未連結雲端自動同步';
-
-function getGistCfg() {
-  try {
-    const raw = localStorage.getItem(GIST_CFG_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) { return null; }
-}
-
-function saveGistCfg(cfg) {
-  try {
-    if (!cfg) localStorage.removeItem(GIST_CFG_KEY);
-    else localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg));
-  } catch (e) {}
-}
+let lastCloudMsg = '尚未登入 Google 帳號（目前僅存於本機瀏覽器）';
+let fbCurrentUser = null;
 
 function buildSyncBundle() {
   const sets = {};
@@ -933,24 +921,42 @@ function setCloudStatus(kind, msg) {
 }
 
 function updateSyncUI() {
-  const cfg = getGistCfg();
   const dot = document.getElementById('cloudStatusDot');
   const txt = document.getElementById('cloudStatusText');
   const btnDot = document.getElementById('syncBtnDot');
-  const controls = document.getElementById('gistConnectedControls');
-  const input = document.getElementById('gistTokenInput');
+  const btnLabel = document.getElementById('syncBtnLabel');
+  const signedOutBox = document.getElementById('fbSignedOutBox');
+  const signedInBox = document.getElementById('fbSignedInBox');
+  const photoEl = document.getElementById('fbUserPhoto');
+  const nameEl = document.getElementById('fbUserName');
+  const emailEl = document.getElementById('fbUserEmail');
+
   if (dot) dot.className = 'sync-dot' + (lastCloudState === 'idle' ? '' : ' ' + lastCloudState);
   if (txt) txt.textContent = lastCloudMsg;
-  if (btnDot) {
-    if (cfg && cfg.token) {
+
+  const isSignedIn = !!(fbCurrentUser && fbCurrentUser.uid);
+  if (signedOutBox) signedOutBox.classList.toggle('hidden', isSignedIn);
+  if (signedInBox) signedInBox.classList.toggle('hidden', !isSignedIn);
+  if (isSignedIn) {
+    if (nameEl) nameEl.textContent = fbCurrentUser.displayName || 'Google 使用者';
+    if (emailEl) emailEl.textContent = fbCurrentUser.email || '';
+    if (photoEl) {
+      if (fbCurrentUser.photoURL) {
+        photoEl.src = fbCurrentUser.photoURL;
+        photoEl.style.display = 'block';
+      } else {
+        photoEl.style.display = 'none';
+      }
+    }
+    if (btnDot) {
       btnDot.style.display = 'inline-block';
       btnDot.className = 'sync-dot' + (lastCloudState === 'idle' ? ' ok' : ' ' + lastCloudState);
-    } else {
-      btnDot.style.display = 'none';
     }
+    if (btnLabel) btnLabel.textContent = '已同步';
+  } else {
+    if (btnDot) btnDot.style.display = 'none';
+    if (btnLabel) btnLabel.textContent = '☁️ 雲端同步';
   }
-  if (controls) controls.classList.toggle('hidden', !(cfg && cfg.token));
-  if (input && cfg && cfg.token && !input.value) input.value = cfg.token;
 }
 
 function openSyncModal() {
@@ -1090,167 +1096,66 @@ async function checkUrlSyncHash() {
   }
 }
 
-async function gistApi(token, endpoint, opts = {}) {
-  const res = await fetch('https://api.github.com' + endpoint, {
-    ...opts,
-    headers: {
-      'Accept': 'application/vnd.github+json',
-      'Authorization': 'Bearer ' + token,
-      'Content-Type': 'application/json',
-      ...(opts.headers || {})
-    }
-  });
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`GitHub API ${res.status}` + (res.status === 401 ? '（Token 無效或已過期）' : (errText ? '：' + errText.slice(0, 80) : '')));
-  }
-  return res.json();
-}
-
-async function findOrCreateGistId(token, existingId) {
-  if (existingId) {
-    try {
-      const g = await gistApi(token, '/gists/' + existingId);
-      if (g && g.id) return g;
-    } catch (e) {}
-  }
-  const list = await gistApi(token, '/gists?per_page=100');
-  const found = list.find(g => g.description === GIST_DESC && g.files && g.files[GIST_FILENAME]);
-  if (found) {
-    return await gistApi(token, '/gists/' + found.id);
-  }
-  const bundle = buildSyncBundle();
-  return await gistApi(token, '/gists', {
-    method: 'POST',
-    body: JSON.stringify({
-      description: GIST_DESC,
-      public: false,
-      files: { [GIST_FILENAME]: { content: JSON.stringify(bundle) } }
-    })
-  });
-}
-
-async function connectAndSyncGist() {
-  const token = document.getElementById('gistTokenInput').value.trim();
-  if (!token) {
-    setCloudStatus('err', '請先貼上具備 gist 權限的 GitHub Token');
+function signInWithGoogle() {
+  if (!window.PMPCloud) {
+    setCloudStatus('err', '雲端 SDK 尚未載入完成，請稍候再試或檢查網路連線');
     return;
   }
-  saveGistCfg({ token, gistId: null });
-  await syncWithGist('auto');
+  window.PMPCloud.signIn();
 }
 
-function disconnectGist() {
-  if (!confirm('確定要中斷本機的雲端自動同步連結？（雲端 Gist 與本機作答紀錄皆會保留）')) return;
-  saveGistCfg(null);
-  document.getElementById('gistTokenInput').value = '';
-  setCloudStatus('idle', '已中斷雲端自動同步');
+function signOutGoogle() {
+  if (window.PMPCloud) window.PMPCloud.signOut();
 }
 
-function scheduleCloudPush() {
-  const cfg = getGistCfg();
-  if (!cfg || !cfg.token) return;
+function forceCloudSync() {
+  if (window.PMPCloud) window.PMPCloud.syncNow();
+}
+
+function forceCloudPushAll() {
+  if (window.PMPCloud) window.PMPCloud.pushAll();
+}
+
+function scheduleCloudPush(setId) {
+  if (!fbCurrentUser || !window.PMPCloud) return;
+  const target = setId || currentSetId;
   clearTimeout(cloudPushTimer);
-  cloudPushTimer = setTimeout(() => { syncWithGist('push', true); }, 2500);
+  cloudPushTimer = setTimeout(() => { window.PMPCloud.pushSet(target, true); }, 1000);
 }
 
-async function syncWithGist(direction = 'auto', silent = false) {
-  const cfg = getGistCfg();
-  if (!cfg || !cfg.token || cloudSyncInFlight) return;
-  cloudSyncInFlight = true;
-  if (!silent) setCloudStatus('busy', '正在與私密 GitHub Gist 同步...');
-  try {
-    const gist = await findOrCreateGistId(cfg.token, cfg.gistId);
-    if (cfg.gistId !== gist.id) {
-      cfg.gistId = gist.id;
-      saveGistCfg(cfg);
+function applyRemoteSetState(setId, remoteState, silent) {
+  if (!remoteState || !Array.isArray(remoteState.activeIds) || remoteState.activeIds.length === 0) return false;
+  const key = getStorageKey(setId);
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+  const localTs = local && local.updatedAt ? Number(local.updatedAt) : 0;
+  const remoteTs = remoteState.updatedAt ? Number(remoteState.updatedAt) : 1;
+  if (local && remoteTs <= localTs) return false;
+
+  const isViewingThisSetInQuiz = setId === currentSetId && !document.getElementById('quizView').classList.contains('hidden');
+  if (isViewingThisSetInQuiz) {
+    const localAnsCount = Object.keys(state.answers || {}).filter(k => (state.answers[k] || []).length > 0).length;
+    if (localAnsCount > 0 && !silent) {
+      if (!confirm('偵測到另一台裝置有較新的作答進度，要立即切換到最新進度嗎？')) return false;
     }
-    const remoteRaw = gist.files && gist.files[GIST_FILENAME] && gist.files[GIST_FILENAME].content;
-    let remote = null;
-    try { remote = remoteRaw ? JSON.parse(remoteRaw) : null; } catch (e) {}
-    const local = buildSyncBundle();
-
-    let pulledNewer = false;
-    let needPush = false;
-
-    if (direction === 'pull') {
-      if (remote && remote.sets && Object.keys(remote.sets).length > 0) {
-        applySyncBundle(remote, 'overwrite');
-        pulledNewer = true;
-      }
-    } else if (direction === 'push') {
-      needPush = true;
-    } else {
-      // Smart per-set timestamp merge
-      const merged = { v: 1, activeSet: currentSetId, exportedAt: Date.now(), sets: {} };
-      ['set1', 'set2'].forEach(sid => {
-        const l = local.sets[sid];
-        const r = remote && remote.sets ? remote.sets[sid] : null;
-        const lTs = l && l.updatedAt ? Number(l.updatedAt) : 0;
-        const rTs = r && r.updatedAt ? Number(r.updatedAt) : 0;
-        if (r && rTs > lTs) {
-          merged.sets[sid] = r;
-          pulledNewer = true;
-        } else if (l) {
-          merged.sets[sid] = l;
-          if (!r || lTs > rTs) needPush = true;
-        }
-      });
-      if (pulledNewer) applySyncBundle(merged, 'merge');
-    }
-
-    if (needPush) {
-      const payloadToPush = direction === 'push' ? local : buildSyncBundle();
-      await gistApi(cfg.token, '/gists/' + gist.id, {
-        method: 'PATCH',
-        body: JSON.stringify({
-          files: { [GIST_FILENAME]: { content: JSON.stringify(payloadToPush) } }
-        })
-      });
-    }
-
-    if (pulledNewer) {
-      const inQuiz = !document.getElementById('quizView').classList.contains('hidden');
-      if (!inQuiz) {
-        renderLandingResume();
-        if (!silent) showToast('☁️ 已從雲端同步最新進度！');
-      } else {
-        const currentRaw = localStorage.getItem(getStorageKey());
-        const currentAnsCount = Object.keys(state.answers || {}).filter(k => (state.answers[k] || []).length > 0).length;
-        if (direction === 'pull' || currentAnsCount === 0 || confirm('偵測到雲端有較新的作答進度，要立即套用嗎？')) {
-          if (currentRaw) {
-            state = { ...state, ...JSON.parse(currentRaw) };
-            enterQuizView();
-          }
-          showToast('☁️ 已更新為雲端最新進度！');
-        }
-      }
-    }
-
-    const t = new Date();
-    const ts = `${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}:${String(t.getSeconds()).padStart(2,'0')}`;
-    const action = pulledNewer && needPush ? '雙向合併完成' : (pulledNewer ? '已從雲端更新' : (needPush ? '已上傳至雲端' : '已是最新進度'));
-    setCloudStatus('ok', `${action}（${ts}）`);
-  } catch (e) {
-    setCloudStatus('err', '同步失敗：' + e.message);
-    if (!silent) showToast('雲端同步失敗：' + e.message, 4200);
-  } finally {
-    cloudSyncInFlight = false;
+    try { localStorage.setItem(key, JSON.stringify({ ...remoteState, updatedAt: remoteTs })); } catch (e) {}
+    state = { ...state, ...remoteState, updatedAt: remoteTs };
+    enterQuizView();
+    showToast('☁️ 已自動同步另一台裝置的最新進度！');
+    return true;
   }
+
+  try { localStorage.setItem(key, JSON.stringify({ ...remoteState, updatedAt: remoteTs })); } catch (e) {}
+  if (document.getElementById('quizView').classList.contains('hidden')) {
+    renderLandingResume();
+  } else {
+    updateSetSwitcherUI();
+  }
+  showToast(`☁️ 已自動同步${setId === 'set2' ? '第二回' : '第一回'}最新進度！`);
+  return true;
 }
 
-// Auto-sync on tab return and page startup
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && getGistCfg() && getGistCfg().token) {
-    syncWithGist('auto', true);
-  }
-});
 (function initSyncOnBoot() {
-  const cfg = getGistCfg();
-  if (cfg && cfg.token) {
-    setCloudStatus('idle', '已連結私密 GitHub Gist，準備同步...');
-    setTimeout(() => syncWithGist('auto', true), 400);
-  }
   setTimeout(checkUrlSyncHash, 150);
 })();
 
@@ -1307,14 +1212,18 @@ document.getElementById('resumeBtn').addEventListener('click', () => {
 });
 
 document.getElementById('discardSaveBtn').addEventListener('click', () => {
-  localStorage.removeItem(getStorageKey());
+  const setId = currentSetId;
+  localStorage.removeItem(getStorageKey(setId));
   renderLandingResume();
+  if (fbCurrentUser && window.PMPCloud && confirm('已清除本機紀錄，要同時清除 Google 雲端上的這回進度嗎？')) {
+    window.PMPCloud.deleteSet(setId);
+  }
 });
 
 function saveState(skipSync = false) {
   if (!skipSync) state.updatedAt = Date.now();
   try { localStorage.setItem(getStorageKey(), JSON.stringify(state)); } catch (e) {}
-  if (!skipSync) scheduleCloudPush();
+  if (!skipSync) scheduleCloudPush(currentSetId);
 }
 
 function getFilteredIds(filterKey) {
@@ -2282,6 +2191,231 @@ document.addEventListener('keydown', (e) => {
     if (order[idx]) selectOption(id, order[idx]);
   }
 });
+</script>
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithRedirect,
+    getRedirectResult,
+    onAuthStateChanged,
+    signOut
+  } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    deleteDoc,
+    onSnapshot
+  } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyAy3fZIN-C7AfYZfkodNM7svkJcpQEJSiU',
+    authDomain: 'pmp-2026-mock.firebaseapp.com',
+    projectId: 'pmp-2026-mock',
+    storageBucket: 'pmp-2026-mock.firebasestorage.app',
+    messagingSenderId: '630696698992',
+    appId: '1:630696698992:web:6f94d0c724d77e552180b5'
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+
+  let unsubs = [];
+
+  function fmtTime() {
+    const t = new Date();
+    return `${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}:${String(t.getSeconds()).padStart(2,'0')}`;
+  }
+
+  function clearListeners() {
+    unsubs.forEach(fn => { try { fn(); } catch (e) {} });
+    unsubs = [];
+  }
+
+  function buildFirestorePayload(parsedState) {
+    const clean = { ...parsedState };
+    const stateJson = JSON.stringify(clean);
+    if (stateJson.length > 65536) {
+      throw new Error('作答資料超過 64KB 限制');
+    }
+    const ansCount = Math.min(100, Math.max(0, Object.keys(clean.answers || {}).filter(k => (clean.answers[k] || []).length > 0).length));
+    const ts = Math.floor(Number(clean.updatedAt) || Date.now());
+    return {
+      stateJson,
+      updatedAt: Math.min(4102444800000, Math.max(1, ts)),
+      answeredCount: ansCount,
+      submitted: Boolean(clean.submitted),
+      schemaVersion: 1
+    };
+  }
+
+  function friendlyAuthErr(err) {
+    const code = err && err.code ? err.code : '';
+    if (code === 'auth/unauthorized-domain') {
+      return `此網域尚未授權 Google 登入（${location.hostname}），請先至 Firebase Console → Authentication → Settings → Authorized domains 加入。`;
+    }
+    if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') {
+      return '請先在 Firebase Console → Authentication → Sign-in method 啟用 Google 登入。';
+    }
+    if (code === 'auth/popup-closed-by-user') return '已取消 Google 登入視窗。';
+    return (err && err.message) ? err.message : String(err);
+  }
+
+  async function pushSet(setId, silent = false) {
+    const user = auth.currentUser;
+    if (!user || (setId !== 'set1' && setId !== 'set2')) return false;
+    let parsed = null;
+    try { parsed = JSON.parse(localStorage.getItem(getStorageKey(setId)) || 'null'); } catch (e) {}
+    if (!parsed || !Array.isArray(parsed.activeIds) || parsed.activeIds.length === 0) return false;
+    if (!silent) setCloudStatus('busy', '正在同步至 Google 雲端...');
+    try {
+      const payload = buildFirestorePayload(parsed);
+      await setDoc(doc(db, 'users', user.uid, 'examProgress', setId), payload);
+      setCloudStatus('ok', `即時自動互通中｜已同步 ${setId === 'set2' ? '第二回' : '第一回'}（${fmtTime()}）`);
+      return true;
+    } catch (e) {
+      setCloudStatus('err', '上傳失敗：' + friendlyAuthErr(e));
+      if (!silent) showToast('雲端上傳失敗：' + friendlyAuthErr(e), 4200);
+      return false;
+    }
+  }
+
+  async function pushAll() {
+    setCloudStatus('busy', '正在上傳兩回進度至雲端...');
+    const r1 = await pushSet('set1', true);
+    const r2 = await pushSet('set2', true);
+    if (r1 || r2) {
+      setCloudStatus('ok', `已上傳本機進度至雲端（${fmtTime()}）`);
+      showToast('☁️ 已將本機進度上傳至雲端！');
+    } else {
+      setCloudStatus('ok', `目前無本機進度需要上傳（${fmtTime()}）`);
+    }
+  }
+
+  async function syncNow(silent = false) {
+    const user = auth.currentUser;
+    if (!user) return;
+    if (!silent) setCloudStatus('busy', '正在雙向同步雲端與本機進度...');
+    try {
+      let pulled = false;
+      let pushed = false;
+      for (const sid of ['set1', 'set2']) {
+        const ref = doc(db, 'users', user.uid, 'examProgress', sid);
+        const snap = await getDoc(ref);
+        let local = null;
+        try { local = JSON.parse(localStorage.getItem(getStorageKey(sid)) || 'null'); } catch (e) {}
+        const localValid = local && Array.isArray(local.activeIds) && local.activeIds.length > 0;
+        const localTs = localValid && local.updatedAt ? Number(local.updatedAt) : 0;
+
+        if (snap.exists()) {
+          const data = snap.data();
+          const remoteTs = Number(data.updatedAt || 0);
+          let remoteState = null;
+          try { remoteState = data.stateJson ? JSON.parse(data.stateJson) : null; } catch (e) {}
+          if (remoteState && remoteTs > localTs) {
+            if (applyRemoteSetState(sid, remoteState, silent)) pulled = true;
+          } else if (localValid && localTs > remoteTs) {
+            await setDoc(ref, buildFirestorePayload(local));
+            pushed = true;
+          }
+        } else if (localValid) {
+          await setDoc(ref, buildFirestorePayload(local));
+          pushed = true;
+        }
+      }
+      const note = pulled && pushed ? '雙向合併完成' : (pulled ? '已同步最新雲端進度' : (pushed ? '已備份本機進度' : '兩端已是最新狀態'));
+      setCloudStatus('ok', `即時自動互通中｜${note}（${fmtTime()}）`);
+      if (!silent && !pulled) showToast('☁️ ' + note);
+    } catch (e) {
+      setCloudStatus('err', '同步失敗：' + friendlyAuthErr(e));
+      if (!silent) showToast('同步失敗：' + friendlyAuthErr(e), 4200);
+    }
+  }
+
+  async function deleteSet(setId) {
+    const user = auth.currentUser;
+    if (!user || (setId !== 'set1' && setId !== 'set2')) return;
+    try {
+      await deleteDoc(doc(db, 'users', user.uid, 'examProgress', setId));
+      showToast(`☁️ 已清除雲端${setId === 'set2' ? '第二回' : '第一回'}進度`);
+    } catch (e) {
+      showToast('清除雲端紀錄失敗：' + friendlyAuthErr(e), 4000);
+    }
+  }
+
+  function attachRealtimeListeners(user) {
+    clearListeners();
+    ['set1', 'set2'].forEach(sid => {
+      const ref = doc(db, 'users', user.uid, 'examProgress', sid);
+      const unsub = onSnapshot(ref, (snap) => {
+        if (snap.metadata && snap.metadata.hasPendingWrites) return;
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (!data || !data.stateJson) return;
+        try {
+          const remoteState = JSON.parse(data.stateJson);
+          if (applyRemoteSetState(sid, remoteState, false)) {
+            setCloudStatus('ok', `即時自動互通中｜已更新 ${sid === 'set2' ? '第二回' : '第一回'}（${fmtTime()}）`);
+          }
+        } catch (e) {}
+      }, (err) => {
+        setCloudStatus('err', '即時監聽錯誤：' + friendlyAuthErr(err));
+      });
+      unsubs.push(unsub);
+    });
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    fbCurrentUser = user || null;
+    if (user) {
+      setCloudStatus('busy', '已登入，正在對齊雲端與本機進度...');
+      attachRealtimeListeners(user);
+      await syncNow(true);
+    } else {
+      clearListeners();
+      setCloudStatus('idle', '尚未登入 Google 帳號（目前僅存於本機瀏覽器）');
+    }
+  });
+
+  getRedirectResult(auth).catch((err) => {
+    if (err) setCloudStatus('err', '登入失敗：' + friendlyAuthErr(err));
+  });
+
+  window.PMPCloud = {
+    async signIn() {
+      setCloudStatus('busy', '正在開啟 Google 登入視窗...');
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        const code = err && err.code ? err.code : '';
+        if (code === 'auth/popup-blocked') {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (e2) {
+            setCloudStatus('err', friendlyAuthErr(e2));
+          }
+        } else {
+          setCloudStatus('err', friendlyAuthErr(err));
+        }
+      }
+    },
+    async signOut() {
+      clearListeners();
+      await signOut(auth);
+      showToast('已登出 Google 帳號（本機紀錄仍保留）');
+    },
+    pushSet,
+    pushAll,
+    syncNow,
+    deleteSet
+  };
 </script>
 </body>
 </html>
